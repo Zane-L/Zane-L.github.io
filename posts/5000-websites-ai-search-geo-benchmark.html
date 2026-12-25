@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Audited 5,000 Live Websites for AI Search (GEO) Readiness: Real Numbers on /llms.txt, Accidental ChatGPT Blocks &amp; Empty JS Shells | Zane L</title>
+<meta name="description" content="Empirical pure-HTTP benchmark across 5,000 live domains measuring /llms.txt adoption, RFC-9309 AI citation bot blocks, empty SPA shells, verified broken links, and security headers.">
+<link rel="canonical" href="https://zane-l.github.io/posts/5000-websites-ai-search-geo-benchmark.html">
+<link rel="alternate" type="application/rss+xml" title="Zane L Engineering Blog RSS" href="https://zane-l.github.io/feed.xml">
+<meta property="og:title" content="I Audited 5,000 Live Websites for AI Search (GEO) Readiness: Real Numbers on /llms.txt, Accidental ChatGPT Blocks &amp; Empty JS Shells | Zane L">
+<meta property="og:description" content="Empirical pure-HTTP benchmark across 5,000 live domains measuring /llms.txt adoption, RFC-9309 AI citation bot blocks, empty SPA shells, verified broken links, and security headers.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://zane-l.github.io/posts/5000-websites-ai-search-geo-benchmark.html">
+<style>
+:root { --bg: #0f172a; --surface: #1e293b; --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.68; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: baseline; }
+.brand { font-size: 1.2rem; font-weight: 700; color: #f8fafc; }
+nav a { margin-left: 16px; color: var(--muted); font-size: 0.92rem; }
+nav a:first-child { margin-left: 0; }
+h1 { font-size: 1.9rem; line-height: 1.28; margin: 0 0 12px; color: #f8fafc; }
+h2 { margin-top: 34px; font-size: 1.38rem; color: #f8fafc; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+h3 { margin-top: 24px; font-size: 1.12rem; color: #e2e8f0; }
+.meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; margin-bottom: 18px; }
+.card h2 { border: 0; margin: 0 0 8px; padding: 0; font-size: 1.25rem; }
+.card p { margin: 0 0 10px; color: #cbd5e1; }
+pre { background: #020617; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: 0.88rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; background: rgba(51,65,85,0.55); padding: 2px 5px; border-radius: 4px; }
+pre code { background: none; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; }
+th { background: var(--surface); color: #f8fafc; }
+ul { padding-left: 22px; }
+li { margin-bottom: 6px; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 28px 0; }
+footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"I Audited 5,000 Live Websites for AI Search (GEO) Readiness: Real Numbers on /llms.txt, Accidental ChatGPT Blocks & Empty JS Shells","description":"Empirical pure-HTTP benchmark across 5,000 live domains measuring /llms.txt adoption, RFC-9309 AI citation bot blocks, empty SPA shells, verified broken links, and security headers.","datePublished":"2026-12-25","author":{"@type":"Person","name":"Zane L","url":"https://apify.com/zane_l"},"mainEntityOfPage":"https://zane-l.github.io/posts/5000-websites-ai-search-geo-benchmark.html","keywords":"seo, ai, webdev, mcp"}</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://zane-l.github.io/">Zane L · Engineering Notes</a>
+    <nav>
+      <a href="https://zane-l.github.io/">Articles</a>
+      <a href="https://apify.com/zane_l" target="_blank" rel="noopener noreferrer">Apify Store</a>
+      <a href="https://github.com/Zane-L/ai-search-geo-b2b-mcp-kit" target="_blank" rel="noopener noreferrer">MCP/n8n Kit</a>
+      <a href="https://zane-l.github.io/feed.xml">RSS</a>
+    </nav>
+  </header>
+  <main>
+<article>
+<h1>I Audited 5,000 Live Websites for AI Search (GEO) Readiness: Real Numbers on /llms.txt, Accidental ChatGPT Blocks &amp; Empty JS Shells</h1>
+<div class="meta">Published 2026-12-25 · Tags: seo, ai, webdev, mcp</div>
+<p>Everyone in SaaS, engineering, and agency circles talks about <strong>AI Search / GEO (Generative Engine Optimization)</strong> — showing up reliably inside ChatGPT Search, Perplexity, and Claude citations.</p>
+<p>Instead of recycling opinions, I wanted live measurements from the real web. I ran a lightweight, pure-HTTP audit across <strong>5,000 diverse live domains</strong> covering SaaS, DTC e-commerce, EU/APAC/LatAm regional ccTLDs, <code>.edu</code>/<code>.gov</code>/<code>.org</code>, global SMBs, and YC startups (active, acquired, and inactive).</p>
+<p>No headless browser. No paid LLM token spend. Just strict RFC-9309 <code>robots.txt</code> parsing, raw HTML inspection, <code>HEAD -&gt; GET Range</code> broken-link verification, and HTTP security header checks.</p>
+<p>Here is what came back across the <strong>2,541 active, non-WAF-blocked websites</strong>.</p>
+<h2>Headline Numbers</h2>
+<table><thead><tr><th>Metric (out of <code>2,541</code> active sites)</th><th>Result</th></tr></thead><tbody><tr><td><strong><code>/llms.txt</code> adopted</strong></td><td><code>562</code> (<strong>22.1%</strong>)</td></tr><tr><td><strong><code>/llms-full.txt</code> adopted</strong></td><td><code>140</code> (<strong>5.5%</strong>)</td></tr><tr><td><strong>Accidentally blocking AI Search bots while allowing Googlebot</strong></td><td><strong><code>92</code> sites</strong></td></tr><tr><td><strong>Empty JS SPA shells (<code>&lt;65</code> visible words in raw HTML)</strong></td><td><strong><code>209</code> sites</strong></td></tr><tr><td><strong>Sites with verified broken links</strong></td><td><strong><code>93</code> sites (<code>167</code> dead links: <code>149</code> 404s, <code>18</code> 500s)</strong></td></tr><tr><td><strong>Malformed JSON-LD syntax errors</strong></td><td><strong><code>11</code> sites</strong></td></tr><tr><td><strong><code>/.well-known/security.txt</code> present</strong></td><td><strong><code>268</code> sites</strong></td></tr><tr><td><strong>Average pillar scores</strong></td><td>SEO <strong><code>84</code></strong> · GEO <strong><code>76</code></strong> · Perf (CWV static) <strong><code>75</code></strong> · Security <strong><code>61</code></strong></td></tr></tbody></table>
+<p><em>Benchmark performance: <code>8.02</code> websites/sec (<code>623.3s</code> total) on a flat <code>345–432 MB</code> RSS (peak <code>550.2 MB</code>).</em></p>
+<h2>3 Mistakes We Kept Seeing Over and Over</h2>
+<h3>1. Blocking AI Citations When You Only Meant to Block AI Training</h3>
+<p>The most fixable issue was broad <code>robots.txt</code> rules that accidentally shut out <strong>live AI search and citation crawlers</strong> (<code>OAI-SearchBot</code>, <code>ChatGPT-User</code>, <code>PerplexityBot</code>, <code>Claude-SearchBot</code>, <code>Claude-User</code>) while leaving <code>Googlebot</code> allowed.</p>
+<p>You can opt out of model training (<code>GPTBot</code>, <code>CCBot</code>) without disappearing from live AI search answers:</p>
+<pre><code class="lang-txt">User-agent: *
+Allow: /
+
+# Allow live AI Search &amp; citation engines
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+
+# Optional: keep AI training opt-outs separate
+User-agent: GPTBot
+User-agent: CCBot
+Disallow: /
+
+Sitemap: https://yourdomain.com/sitemap.xml</code></pre>
+<h3>2. Shipping an Empty JS Shell to Non-JS Crawlers</h3>
+<p><code>209</code> active sites returned fewer than <code>65</code> visible words in raw HTML alongside multiple JavaScript bundles. Classic Googlebot renders JavaScript asynchronously, while many lightweight AI retrieval crawlers still rely heavily on raw HTML first.</p>
+<h3>3. Broken Links and Malformed JSON-LD Eroding Trust</h3>
+<p>Even after excluding anti-bot social platforms (<code>linkedin.com</code>, <code>x.com</code>, etc.), Cloudflare <code>/cdn-cgi/</code> traps, and <code>405</code> HEAD-only rejections via <code>GET Range</code> fallback, <strong><code>93</code> sites still served <code>167</code> definitively dead links</strong> (<code>404</code>/<code>500</code>). Another <code>11</code> shipped JSON syntax errors breaking their Schema.org structured data.</p>
+<h2>Self-Validated Automated Fixes</h2>
+<p>Every generated remediation artifact across the <code>2,541</code> active sites passed automated self-validation:</p>
+<ul><li><strong><code>recommendedJsonLdSnippet</code> parseable JSON-LD</strong>: <code>2,541 / 2,541</code> (100%)</li><li><strong><code>generatedLlmsTxtDraft</code> spec-valid Markdown</strong>: <code>1,979 / 1,979</code> (100%)</li><li><strong><code>recommendedRobotsTxtPatch</code> AI Search <code>ALL_ALLOWED</code></strong>: <code>2,541 / 2,541</code> (100%)</li><li><strong>White-label Markdown audit report</strong>: <code>2,541 / 2,541</code> (100%)</li></ul>
+<h2>Run This on Your Own Sites (Batch API, n8n, or MCP)</h2>
+<p>I packaged this pure-HTTP engine as two pay-per-event <strong>Apify Store Actors &amp; Standby MCP Servers</strong> (invalid, private, or unreachable domains cost <strong><code>$0</code></strong>):</p>
+<ul><li><strong><a href="https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp" target="_blank" rel="noopener noreferrer">SEO &amp; AI Search (GEO) Auditor MCP</a></strong> — Full 4-pillar audit, 19-bot RFC-9309 matrix, verified broken links, white-label client reports, and copy-paste <code>robots.txt</code> / <code>/llms.txt</code> / <code>JSON-LD</code> fixes.</li><li><strong><a href="https://apify.com/zane_l/b2b-company-enricher-mcp" target="_blank" rel="noopener noreferrer">B2B Company Enricher MCP</a></strong> — Pipe winning domains in to extract verified and Cloudflare-decoded emails, paired decision-makers, live Greenhouse/Lever/Ashby/Workable jobs, 115+ tech stacks, and DNS email health.</li></ul>
+<h3>10-Second Combined MCP Config (Claude Desktop / Cursor / Windsurf)</h3>
+<pre><code class="lang-json">{
+  &quot;mcpServers&quot;: {
+    &quot;agency-growth-stack&quot;: {
+      &quot;type&quot;: &quot;http&quot;,
+      &quot;url&quot;: &quot;https://mcp.apify.com/?tools=zane_l/seo-geo-ai-visibility-auditor-mcp,zane_l/b2b-company-enricher-mcp&quot;
+    }
+  }
+}</code></pre>
+<h3>Free Open Kit (MCP Configs &amp; 3 n8n Templates)</h3>
+<p>Grab the copy-paste MCP config and 3 import-ready n8n workflow templates here: <a href="https://github.com/Zane-L/ai-search-geo-b2b-mcp-kit" target="_blank" rel="noopener noreferrer">Zane-L/ai-search-geo-b2b-mcp-kit</a></p>
+</article>
+  </main>
+  <footer>
+    Pure-HTTP web data APIs, AI Search (GEO) benchmarks, MCP servers &amp; n8n automation by <a href="https://apify.com/zane_l" target="_blank" rel="noopener noreferrer">Zane L</a>.
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/llms.txt">llms.txt</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/sitemap.xml">sitemap.xml</a>
+  </footer>
+</div>
+</body>
+</html>
