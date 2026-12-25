@@ -6,6 +6,9 @@
 - [Building a Pure-HTTP Agency Outbound Pipeline with n8n, MCP & Zero LLM Token Spend](https://zane-l.github.io/posts/automated-agency-outbound-n8n-mcp-pipeline.html): Step-by-step architecture for a 5-node n8n workflow that audits prospects for SEO/AI Search flaws, filters actionable leads, and enriches verified decision-makers with zero headless Chrome.
 - [I Audited 5,000 Live Websites for AI Search (GEO) Readiness: Real Numbers on /llms.txt, Accidental ChatGPT Blocks & Empty JS Shells](https://zane-l.github.io/posts/5000-websites-ai-search-geo-benchmark.html): Empirical pure-HTTP benchmark across 5,000 live domains measuring /llms.txt adoption, RFC-9309 AI citation bot blocks, empty SPA shells, verified broken links, and security headers.
 
+## Free Interactive Browser Tools
+- [AI Search (GEO) Crawler Checker & /llms.txt Generator](https://zane-l.github.io/tools/ai-search-checker.html): 100% client-side RFC-9309 robots.txt evaluator for 19 bots plus /llms.txt validator and generator.
+
 ## Published Apify Store Actors & Standby MCP Servers
 - [SEO & AI Search (GEO) Auditor MCP](https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp): 4-pillar SEO + 19-bot AI Search matrix, verified broken links, white-label reports & auto-validated fixes.
 - [B2B Company Enricher MCP](https://apify.com/zane_l/b2b-company-enricher-mcp): Verified emails, paired executive LinkedIn profiles, live ATS jobs, 115+ tech stacks & DNS email health.
