@@ -1,0 +1,16 @@
+# Zane L Engineering Notes
+
+> Engineering benchmarks and pure-HTTP automation guides on AI Search (GEO), /llms.txt, remote MCP servers, B2B company enrichment, and n8n workflows.
+
+## Articles
+- [Building a Pure-HTTP Agency Outbound Pipeline with n8n, MCP & Zero LLM Token Spend](https://zane-l.github.io/posts/automated-agency-outbound-n8n-mcp-pipeline.html): Step-by-step architecture for a 5-node n8n workflow that audits prospects for SEO/AI Search flaws, filters actionable leads, and enriches verified decision-makers with zero headless Chrome.
+- [I Audited 5,000 Live Websites for AI Search (GEO) Readiness: Real Numbers on /llms.txt, Accidental ChatGPT Blocks & Empty JS Shells](https://zane-l.github.io/posts/5000-websites-ai-search-geo-benchmark.html): Empirical pure-HTTP benchmark across 5,000 live domains measuring /llms.txt adoption, RFC-9309 AI citation bot blocks, empty SPA shells, verified broken links, and security headers.
+
+## Published Apify Store Actors & Standby MCP Servers
+- [SEO & AI Search (GEO) Auditor MCP](https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp): 4-pillar SEO + 19-bot AI Search matrix, verified broken links, white-label reports & auto-validated fixes.
+- [B2B Company Enricher MCP](https://apify.com/zane_l/b2b-company-enricher-mcp): Verified emails, paired executive LinkedIn profiles, live ATS jobs, 115+ tech stacks & DNS email health.
+- Combined MCP Endpoint: https://mcp.apify.com/?tools=zane_l/seo-geo-ai-visibility-auditor-mcp,zane_l/b2b-company-enricher-mcp
+
+## Free Open Starter Kit
+- [Zane-L/ai-search-geo-b2b-mcp-kit](https://github.com/Zane-L/ai-search-geo-b2b-mcp-kit): Copy-paste MCP configs and 3 import-ready n8n workflow templates.
+- RSS Feed: https://zane-l.github.io/feed.xml
