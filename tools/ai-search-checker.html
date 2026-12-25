@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI Search (GEO) robots.txt Crawler Checker &amp; /llms.txt Generator | Zane L</title>
+<meta name="description" content="Free client-side RFC-9309 robots.txt analyzer for 19 classic &amp; AI search crawlers (ChatGPT Search, Perplexity, Claude) plus an interactive /llms.txt validator and generator. Zero sign-up.">
+<link rel="canonical" href="https://zane-l.github.io/tools/ai-search-checker.html">
+<meta property="og:title" content="Free AI Search (GEO) robots.txt Checker &amp; /llms.txt Generator">
+<meta property="og:description" content="Test if robots.txt accidentally blocks ChatGPT Search, Perplexity, or Claude — and generate a spec-clean /llms.txt in seconds. 100% browser-side.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zane-l.github.io/tools/ai-search-checker.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Free AI Search (GEO) robots.txt Checker & /llms.txt Generator","url":"https://zane-l.github.io/tools/ai-search-checker.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Zane L","url":"https://apify.com/zane_l"}}
+</script>
+<style>
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface2: #0b1220;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-dark: #0284c7;
+  --green: #34d399;
+  --green-bg: rgba(16, 185, 129, 0.14);
+  --red: #f87171;
+  --red-bg: rgba(239, 68, 68, 0.14);
+  --amber: #fbbf24;
+  --amber-bg: rgba(245, 158, 11, 0.14);
+  --border: #334155;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: baseline; }
+.brand { font-size: 1.15rem; font-weight: 700; color: #f8fafc; }
+nav a { margin-left: 16px; color: var(--muted); font-size: 0.92rem; }
+nav a:first-child { margin-left: 0; }
+nav a.active { color: var(--accent); font-weight: 600; }
+h1 { font-size: 1.95rem; line-height: 1.24; margin: 0 0 10px; color: #f8fafc; }
+h2 { font-size: 1.28rem; margin: 0 0 8px; color: #f8fafc; }
+.lead { color: #cbd5e1; margin: 0 0 22px; font-size: 1rem; }
+.tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.tab-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 10px 18px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+.tab-btn.active { background: var(--accent-dark); color: #fff; border-color: var(--accent); }
+.panel { display: none; }
+.panel.active { display: block; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin-bottom: 18px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+label { display: block; font-size: 0.88rem; color: #cbd5e1; font-weight: 600; margin-bottom: 6px; }
+textarea, input[type="text"], input[type="url"] {
+  width: 100%; background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 11px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86rem; line-height: 1.5;
+}
+textarea:focus, input:focus { outline: none; border-color: var(--accent); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+.btn { background: var(--accent-dark); color: #fff; border: 0; border-radius: 7px; padding: 8px 14px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+.btn:hover { background: #0369a1; }
+.btn-ghost { background: transparent; color: #cbd5e1; border: 1px solid var(--border); }
+.btn-ghost:hover { background: rgba(148,163,184,0.12); }
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+@media (max-width: 700px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+.kpi { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.kpi .num { font-size: 1.55rem; font-weight: 700; color: #f8fafc; line-height: 1.15; }
+.kpi .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 10px; }
+th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+th { background: var(--surface2); color: #f8fafc; font-weight: 600; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+.b-allow { background: var(--green-bg); color: var(--green); }
+.b-block { background: var(--red-bg); color: var(--red); }
+.b-warn { background: var(--amber-bg); color: var(--amber); }
+pre { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 0.83rem; margin: 10px 0 0; }
+.cta { background: linear-gradient(135deg, #0c4a6e 0%, #1e293b 70%); border: 1px solid #0284c7; border-radius: 12px; padding: 22px 24px; margin-top: 26px; }
+.cta h2 { margin-bottom: 6px; }
+.cta p { color: #cbd5e1; margin: 0 0 14px; font-size: 0.94rem; }
+.cta-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-primary { background: #38bdf8; color: #0f172a; padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; }
+.cta-primary:hover { background: #7dd3fc; text-decoration: none; }
+.cta-sec { border: 1px solid #38bdf8; color: #e0f2fe; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
+.cta-sec:hover { background: rgba(56,189,248,0.12); text-decoration: none; }
+.check-list { list-style: none; padding: 0; margin: 10px 0 0; }
+.check-list li { padding: 6px 0; border-bottom: 1px solid rgba(51,65,85,0.6); font-size: 0.9rem; display: flex; gap: 8px; align-items: baseline; }
+.status-msg { font-size: 0.82rem; color: var(--green); margin-left: 6px; }
+footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://zane-l.github.io/">Zane L · Engineering Notes</a>
+    <nav>
+      <a href="https://zane-l.github.io/">Articles</a>
+      <a href="https://zane-l.github.io/tools/ai-search-checker.html" class="active">Free GEO Tool</a>
+      <a href="https://apify.com/zane_l" target="_blank" rel="noopener noreferrer">Apify Store</a>
+      <a href="https://github.com/Zane-L/ai-search-geo-b2b-mcp-kit" target="_blank" rel="noopener noreferrer">MCP/n8n Kit</a>
+    </nav>
+  </header>
+
+  <h1>Free AI Search (GEO) Crawler Checker &amp; <code>/llms.txt</code> Generator</h1>
+  <p class="lead">Check whether your <code>robots.txt</code> accidentally blocks ChatGPT Search, Perplexity, or Claude citations using deterministic RFC-9309 longest-path-prefix rules — and validate or generate a clean <code>/llms.txt</code> file. Runs 100% locally in your browser with zero sign-up.</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="robots">1. robots.txt AI Crawler Matrix (19 Bots)</button>
+    <button class="tab-btn" data-tab="llms">2. /llms.txt Validator &amp; Generator</button>
+  </div>
+
+  <!-- TAB 1: ROBOTS.TXT -->
+  <section id="tab-robots" class="panel active">
+    <div class="card">
+      <label for="robotsInput">Paste your <code>robots.txt</code> content (RFC-9309 evaluation on target path)</label>
+      <textarea id="robotsInput" rows="10" spellcheck="false"></textarea>
+      <div class="btn-row">
+        <button class="btn" id="evalRobotsBtn">Analyze 19 Crawlers</button>
+        <button class="btn btn-ghost" data-preset="accidental">Preset: Accidental ChatGPT Block</button>
+        <button class="btn btn-ghost" data-preset="balanced">Preset: Block Training / Allow Search</button>
+        <button class="btn btn-ghost" data-preset="open">Preset: Open Default</button>
+        <input type="text" id="testPath" value="/" style="width:160px;margin-left:auto" aria-label="Test path" title="Path to evaluate">
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="num" id="kpiScore">—</div><div class="lbl">AI Search Readiness</div></div>
+      <div class="kpi"><div class="num" id="kpiSearchAllowed">—</div><div class="lbl">AI Search / Citation Allowed</div></div>
+      <div class="kpi"><div class="num" id="kpiTrainingBlocked">—</div><div class="lbl">Training Crawlers Blocked</div></div>
+      <div class="kpi"><div class="num" id="kpiClassicAllowed">—</div><div class="lbl">Classic Search Allowed</div></div>
+    </div>
+
+    <div class="card">
+      <h2>19-Bot Crawler Access Matrix</h2>
+      <table>
+        <thead>
+          <tr><th>Crawler User-Agent</th><th>Category</th><th>Owner</th><th>Access</th><th>Matched Rule</th></tr>
+        </thead>
+        <tbody id="robotsTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2 style="margin:0">Recommended Safe <code>robots.txt</code> Patch</h2>
+        <div>
+          <button class="btn" id="copyPatchBtn">Copy Safe Patch</button>
+          <span class="status-msg" id="copyPatchMsg"></span>
+        </div>
+      </div>
+      <p style="font-size:0.88rem;color:var(--muted);margin:6px 0 0">Opts out of bulk AI model-training scrapers while keeping Google, Bing, ChatGPT Search, Perplexity, and Claude live citations open.</p>
+      <pre id="safePatchPre"></pre>
+    </div>
+  </section>
+
+  <!-- TAB 2: LLMS.TXT -->
+  <section id="tab-llms" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Generate a Spec-Clean <code>/llms.txt</code></h2>
+        <div style="margin-bottom:10px">
+          <label for="llmsName">Site / Product Name</label>
+          <input type="text" id="llmsName" value="Acme Cloud">
+        </div>
+        <div style="margin-bottom:10px">
+          <label for="llmsUrl">Site Base URL</label>
+          <input type="url" id="llmsUrl" value="https://example.com">
+        </div>
+        <div style="margin-bottom:10px">
+          <label for="llmsSummary">1-Line Summary (blockquote)</label>
+          <textarea id="llmsSummary" rows="2">Fast developer platform for automated workflows, API docs, and team monitoring.</textarea>
+        </div>
+        <div style="margin-bottom:10px">
+          <label for="llmsLinks">Core Pages (one per line: <code>Title | URL | Short Description</code>)</label>
+          <textarea id="llmsLinks" rows="5">Documentation | https://example.com/docs | Getting started guides and API reference
+Pricing | https://example.com/pricing | Plans, limits, and enterprise options
+Changelog | https://example.com/changelog | Latest product releases and migration notes</textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="genLlmsBtn">Generate /llms.txt</button>
+          <button class="btn btn-ghost" id="downloadLlmsBtn">Download llms.txt</button>
+          <button class="btn btn-ghost" id="copyLlmsBtn">Copy</button>
+          <span class="status-msg" id="copyLlmsMsg"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Paste &amp; Validate Any <code>/llms.txt</code></h2>
+        <textarea id="llmsOutput" rows="12" spellcheck="false"></textarea>
+        <ul class="check-list" id="llmsChecks"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta">
+    <h2>Need to Audit 100–10,000 Domains, Find Dead Links &amp; Monitor Weekly Regressions?</h2>
+    <p>This free page checks a single pasted file locally. For live multi-domain crawling, empty React/SPA shell detection, Schema.org JSON-LD validation, verified broken-link checks, white-label client reports, and automated weekly HMAC webhook alerts — run the pure-HTTP engine via Apify Store or connect directly as an MCP Server in Claude &amp; Cursor.</p>
+    <div class="cta-links">
+      <a class="cta-primary" href="https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp" target="_blank" rel="noopener noreferrer">Bulk Audit via Apify ($8/1k · Errors $0)</a>
+      <a class="cta-sec" href="https://apify.com/zane_l/b2b-company-enricher-mcp" target="_blank" rel="noopener noreferrer">Enrich Leads &amp; Decision-Makers</a>
+      <a class="cta-sec" href="https://github.com/Zane-L/ai-search-geo-b2b-mcp-kit" target="_blank" rel="noopener noreferrer">Free n8n + MCP Starter Kit</a>
+    </div>
+  </div>
+
+  <footer>
+    100% browser-side · Zero data leaves your machine · Built by <a href="https://apify.com/zane_l" target="_blank" rel="noopener noreferrer">Zane L</a>.
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/">Read the 5,000-site GEO Benchmark</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/llms.txt">llms.txt</a>
+  </footer>
+</div>
+
+<script>
+const CRAWLERS = [
+  { ua: 'Googlebot', cat: 'Classic Search', owner: 'Google' },
+  { ua: 'Bingbot', cat: 'Classic Search', owner: 'Microsoft' },
+  { ua: 'OAI-SearchBot', cat: 'AI Search & Citation', owner: 'OpenAI (ChatGPT Search)' },
+  { ua: 'ChatGPT-User', cat: 'AI Search & Citation', owner: 'OpenAI (Live Browsing)' },
+  { ua: 'PerplexityBot', cat: 'AI Search & Citation', owner: 'Perplexity' },
+  { ua: 'Perplexity-User', cat: 'AI Search & Citation', owner: 'Perplexity (Live Fetch)' },
+  { ua: 'Claude-SearchBot', cat: 'AI Search & Citation', owner: 'Anthropic (Search)' },
+  { ua: 'Claude-User', cat: 'AI Search & Citation', owner: 'Anthropic (Live Fetch)' },
+  { ua: 'DuckAssistBot', cat: 'AI Search & Citation', owner: 'DuckDuckGo' },
+  { ua: 'YouBot', cat: 'AI Search & Citation', owner: 'You.com' },
+  { ua: 'GPTBot', cat: 'AI Model Training', owner: 'OpenAI' },
+  { ua: 'ClaudeBot', cat: 'AI Model Training', owner: 'Anthropic' },
+  { ua: 'Google-Extended', cat: 'AI Model Training', owner: 'Google Gemini' },
+  { ua: 'CCBot', cat: 'AI Model Training', owner: 'Common Crawl' },
+  { ua: 'Applebot-Extended', cat: 'AI Model Training', owner: 'Apple Intelligence' },
+  { ua: 'meta-externalagent', cat: 'AI Model Training', owner: 'Meta' },
+  { ua: 'Bytespider', cat: 'AI Model Training', owner: 'ByteDance' },
+  { ua: 'Amazonbot', cat: 'AI Model Training', owner: 'Amazon' },
+  { ua: 'cohere-ai', cat: 'AI Model Training', owner: 'Cohere' },
+];
+
+const PRESETS = {
+  accidental: `# Common mistake: blocking all AI agents also hides you from live citations
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+Disallow: /
+
+Sitemap: https://example.com/sitemap.xml`,
+  balanced: `# Recommended GEO setup: opt out of training, allow live AI search citations
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: CCBot
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml`,
+  open: `User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml`,
+};
+
+function parseRobotsGroups(text) {
+  const lines = String(text || '').replace(/\r\n/g, '\n').split('\n');
+  const groups = [];
+  let current = null;
+  let lastWasUa = false;
+  for (const rawLine of lines) {
+    const line = rawLine.replace(/#.*$/, '').trim();
+    if (!line) { lastWasUa = false; continue; }
+    const idx = line.indexOf(':');
+    if (idx === -1) continue;
+    const key = line.slice(0, idx).trim().toLowerCase();
+    const val = line.slice(idx + 1).trim();
+    if (key === 'user-agent') {
+      if (!lastWasUa || !current) {
+        current = { agents: [], rules: [] };
+        groups.push(current);
+      }
+      current.agents.push(val.toLowerCase());
+      lastWasUa = true;
+    } else if (current && (key === 'allow' || key === 'disallow')) {
+      lastWasUa = false;
+      current.rules.push({ type: key, pattern: val });
+    } else {
+      lastWasUa = false;
+    }
+  }
+  return groups;
+}
+
+function matchPattern(pattern, targetPath) {
+  if (!pattern) return false;
+  let p = pattern;
+  let endAnchor = false;
+  if (p.endsWith('$')) {
+    endAnchor = true;
+    p = p.slice(0, -1);
+  }
+  const escaped = p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*');
+  const re = new RegExp('^' + escaped + (endAnchor ? '$' : ''));
+  return re.test(targetPath);
+}
+
+function evaluateBot(groups, botUa, targetPath) {
+  const lower = botUa.toLowerCase();
+  const specific = groups.filter((g) => g.agents.some((a) => a !== '*' && lower.includes(a)));
+  const candidates = specific.length > 0 ? specific : groups.filter((g) => g.agents.includes('*'));
+  if (candidates.length === 0) return { allowed: true, rule: 'No matching group (default Allow)' };
+
+  let bestLen = -1;
+  let bestRule = null;
+  for (const g of candidates) {
+    for (const r of g.rules) {
+      if (!r.pattern) continue;
+      if (matchPattern(r.pattern, targetPath)) {
+        const score = r.pattern.length;
+        if (score > bestLen || (score === bestLen && r.type === 'allow')) {
+          bestLen = score;
+          bestRule = r;
+        }
+      }
+    }
+  }
+  if (!bestRule) return { allowed: true, rule: 'Implicit Allow (no rule matched)' };
+  return { allowed: bestRule.type === 'allow', rule: `${bestRule.type === 'allow' ? 'Allow' : 'Disallow'}: ${bestRule.pattern}` };
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function renderRobots() {
+  const text = document.getElementById('robotsInput').value;
+  let testPath = document.getElementById('testPath').value.trim() || '/';
+  if (!testPath.startsWith('/')) testPath = '/' + testPath;
+
+  const groups = parseRobotsGroups(text);
+  const tbody = document.getElementById('robotsTableBody');
+  let searchAllowed = 0, searchTotal = 0;
+  let trainingBlocked = 0, trainingTotal = 0;
+  let classicAllowed = 0, classicTotal = 0;
+
+  const rows = CRAWLERS.map((c) => {
+    const res = evaluateBot(groups, c.ua, testPath);
+    if (c.cat === 'Classic Search') { classicTotal++; if (res.allowed) classicAllowed++; }
+    if (c.cat === 'AI Search & Citation') { searchTotal++; if (res.allowed) searchAllowed++; }
+    if (c.cat === 'AI Model Training') { trainingTotal++; if (!res.allowed) trainingBlocked++; }
+
+    const isBadBlock = !res.allowed && c.cat !== 'AI Model Training';
+    const badgeClass = res.allowed ? 'b-allow' : (isBadBlock ? 'b-block' : 'b-warn');
+    const badgeText = res.allowed ? 'ALLOWED' : (isBadBlock ? 'BLOCKED (Risk)' : 'BLOCKED (Opt-Out)');
+    return `<tr>
+      <td><code>${escapeHtml(c.ua)}</code></td>
+      <td>${escapeHtml(c.cat)}</td>
+      <td>${escapeHtml(c.owner)}</td>
+      <td><span class="badge ${badgeClass}">${badgeText}</span></td>
+      <td><code>${escapeHtml(res.rule)}</code></td>
+    </tr>`;
+  });
+  tbody.innerHTML = rows.join('');
+
+  const score = Math.round(((classicAllowed / classicTotal) * 35) + ((searchAllowed / searchTotal) * 65));
+  const scoreEl = document.getElementById('kpiScore');
+  scoreEl.textContent = `${score}/100`;
+  scoreEl.style.color = score >= 90 ? 'var(--green)' : (score >= 60 ? 'var(--amber)' : 'var(--red)');
+  document.getElementById('kpiSearchAllowed').textContent = `${searchAllowed}/${searchTotal}`;
+  document.getElementById('kpiTrainingBlocked').textContent = `${trainingBlocked}/${trainingTotal}`;
+  document.getElementById('kpiClassicAllowed').textContent = `${classicAllowed}/${classicTotal}`;
+
+  const sitemapMatch = text.match(/^\s*Sitemap:\s*(\S+)/im);
+  const sitemapLine = sitemapMatch ? `Sitemap: ${sitemapMatch[1]}` : 'Sitemap: https://example.com/sitemap.xml';
+  document.getElementById('safePatchPre').textContent = `User-agent: *\nAllow: /\n\n# Opt out of bulk AI training datasets (optional)\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Google-Extended\nUser-agent: CCBot\nUser-agent: Bytespider\nDisallow: /\n\n# Explicitly allow live search & AI citation bots\nUser-agent: Googlebot\nUser-agent: Bingbot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nAllow: /\n\n${sitemapLine}`;
+}
+
+function generateLlmsTxt() {
+  const name = document.getElementById('llmsName').value.trim() || 'My Site';
+  const base = document.getElementById('llmsUrl').value.trim().replace(/\/+$/, '') || 'https://example.com';
+  const summary = document.getElementById('llmsSummary').value.trim() || 'Official documentation and product overview.';
+  const rawLinks = document.getElementById('llmsLinks').value.split('\n').map((l) => l.trim()).filter(Boolean);
+  const items = rawLinks.map((line) => {
+    const parts = line.split('|').map((s) => s.trim());
+    const t = parts[0] || 'Resource';
+    const u = parts[1] || base;
+    const d = parts[2] || '';
+    return d ? `- [${t}](${u}): ${d}` : `- [${t}](${u})`;
+  });
+  const md = `# ${name}\n\n> ${summary}\n\n## Key Pages\n${items.join('\n')}\n\n## Homepage\n- [Official Site](${base}/)\n`;
+  document.getElementById('llmsOutput').value = md;
+  validateLlmsTxt();
+}
+
+function validateLlmsTxt() {
+  const md = document.getElementById('llmsOutput').value || '';
+  const hasH1 = /^#\s+\S+/m.test(md);
+  const hasQuote = /^>\s+\S+/m.test(md);
+  const hasSection = /^##\s+\S+/m.test(md);
+  const links = md.match(/\[[^\]]+\]\(https?:\/\/[^)]+\)/g) || [];
+  const approxTokens = Math.ceil(md.length / 4);
+  const checks = [
+    [hasH1, hasH1 ? 'H1 title present (`# Name`)' : 'Missing required H1 title (`# Name`)'],
+    [hasQuote, hasQuote ? 'Summary blockquote present (`> ...`)' : 'Add a `> one-line summary` right under H1'],
+    [hasSection, hasSection ? 'Structured `##` section heading found' : 'Add at least one `## Section` heading'],
+    [links.length >= 2, `Found ${links.length} valid HTTPS Markdown link(s)` + (links.length < 2 ? ' (recommend 2+)' : '')],
+    [approxTokens > 0 && approxTokens <= 1500, `Estimated size: ~${approxTokens} tokens (compact & LLM-friendly)`],
+  ];
+  document.getElementById('llmsChecks').innerHTML = checks.map(([ok, msg]) =>
+    `<li><span class="badge ${ok ? 'b-allow' : 'b-warn'}">${ok ? 'PASS' : 'FIX'}</span><span>${escapeHtml(msg)}</span></li>`
+  ).join('');
+}
+
+// Wire tabs
+document.querySelectorAll('.tab-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+document.querySelectorAll('[data-preset]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.getElementById('robotsInput').value = PRESETS[btn.dataset.preset];
+    renderRobots();
+  });
+});
+
+document.getElementById('evalRobotsBtn').addEventListener('click', renderRobots);
+document.getElementById('robotsInput').addEventListener('input', renderRobots);
+document.getElementById('testPath').addEventListener('input', renderRobots);
+document.getElementById('copyPatchBtn').addEventListener('click', async () => {
+  await navigator.clipboard.writeText(document.getElementById('safePatchPre').textContent);
+  document.getElementById('copyPatchMsg').textContent = 'Copied!';
+  setTimeout(() => { document.getElementById('copyPatchMsg').textContent = ''; }, 1800);
+});
+
+document.getElementById('genLlmsBtn').addEventListener('click', generateLlmsTxt);
+document.getElementById('llmsOutput').addEventListener('input', validateLlmsTxt);
+document.getElementById('copyLlmsBtn').addEventListener('click', async () => {
+  await navigator.clipboard.writeText(document.getElementById('llmsOutput').value);
+  document.getElementById('copyLlmsMsg').textContent = 'Copied!';
+  setTimeout(() => { document.getElementById('copyLlmsMsg').textContent = ''; }, 1800);
+});
+document.getElementById('downloadLlmsBtn').addEventListener('click', () => {
+  const blob = new Blob([document.getElementById('llmsOutput').value], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'llms.txt';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+// Initialize defaults
+document.getElementById('robotsInput').value = PRESETS.accidental;
+renderRobots();
+generateLlmsTxt();
+</script>
+</body>
+</html>
