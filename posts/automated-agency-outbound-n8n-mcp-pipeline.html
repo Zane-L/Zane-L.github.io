@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building a Pure-HTTP Agency Outbound Pipeline with n8n, MCP &amp; Zero LLM Token Spend | Zane L</title>
+<meta name="description" content="Step-by-step architecture for a 5-node n8n workflow that audits prospects for SEO/AI Search flaws, filters actionable leads, and enriches verified decision-makers with zero headless Chrome.">
+<link rel="canonical" href="https://zane-l.github.io/posts/automated-agency-outbound-n8n-mcp-pipeline.html">
+<link rel="alternate" type="application/rss+xml" title="Zane L Engineering Blog RSS" href="https://zane-l.github.io/feed.xml">
+<meta property="og:title" content="Building a Pure-HTTP Agency Outbound Pipeline with n8n, MCP &amp; Zero LLM Token Spend | Zane L">
+<meta property="og:description" content="Step-by-step architecture for a 5-node n8n workflow that audits prospects for SEO/AI Search flaws, filters actionable leads, and enriches verified decision-makers with zero headless Chrome.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://zane-l.github.io/posts/automated-agency-outbound-n8n-mcp-pipeline.html">
+<style>
+:root { --bg: #0f172a; --surface: #1e293b; --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.68; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: baseline; }
+.brand { font-size: 1.2rem; font-weight: 700; color: #f8fafc; }
+nav a { margin-left: 16px; color: var(--muted); font-size: 0.92rem; }
+nav a:first-child { margin-left: 0; }
+h1 { font-size: 1.9rem; line-height: 1.28; margin: 0 0 12px; color: #f8fafc; }
+h2 { margin-top: 34px; font-size: 1.38rem; color: #f8fafc; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+h3 { margin-top: 24px; font-size: 1.12rem; color: #e2e8f0; }
+.meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; margin-bottom: 18px; }
+.card h2 { border: 0; margin: 0 0 8px; padding: 0; font-size: 1.25rem; }
+.card p { margin: 0 0 10px; color: #cbd5e1; }
+pre { background: #020617; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: 0.88rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; background: rgba(51,65,85,0.55); padding: 2px 5px; border-radius: 4px; }
+pre code { background: none; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; }
+th { background: var(--surface); color: #f8fafc; }
+ul { padding-left: 22px; }
+li { margin-bottom: 6px; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 28px 0; }
+footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Building a Pure-HTTP Agency Outbound Pipeline with n8n, MCP & Zero LLM Token Spend","description":"Step-by-step architecture for a 5-node n8n workflow that audits prospects for SEO/AI Search flaws, filters actionable leads, and enriches verified decision-makers with zero headless Chrome.","datePublished":"2026-12-25","author":{"@type":"Person","name":"Zane L","url":"https://apify.com/zane_l"},"mainEntityOfPage":"https://zane-l.github.io/posts/automated-agency-outbound-n8n-mcp-pipeline.html","keywords":"n8n, automation, mcp, seo"}</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://zane-l.github.io/">Zane L · Engineering Notes</a>
+    <nav>
+      <a href="https://zane-l.github.io/">Articles</a>
+      <a href="https://apify.com/zane_l" target="_blank" rel="noopener noreferrer">Apify Store</a>
+      <a href="https://github.com/Zane-L/ai-search-geo-b2b-mcp-kit" target="_blank" rel="noopener noreferrer">MCP/n8n Kit</a>
+      <a href="https://zane-l.github.io/feed.xml">RSS</a>
+    </nav>
+  </header>
+  <main>
+<article>
+<h1>Building a Pure-HTTP Agency Outbound Pipeline with n8n, MCP &amp; Zero LLM Token Spend</h1>
+<div class="meta">Published 2026-12-25 · Tags: n8n, automation, mcp, seo</div>
+<p>Generic cold outreach (&quot;Want to rank higher on Google?&quot;) rarely gets replies. What earns responses is <strong>verifiable, site-specific proof</strong> in the very first sentence:</p>
+<ul><li>A broken internal link on the homepage (<code>https://example.com/apply</code> returning HTTP <code>404</code>).</li><li>Accidental <code>robots.txt</code> rules blocking <code>OAI-SearchBot</code> and <code>PerplexityBot</code> from AI search citations while leaving <code>Googlebot</code> open.</li><li>Raw HTML exposing fewer than <code>65</code> visible words to non-JS AI crawlers.</li></ul>
+<p>Most teams try to automate this with slow headless Chrome scrapers and expensive LLM calls. Here is a lean <strong>5-node pure-HTTP pipeline</strong> using n8n and two Standby MCP / Apify Store Actors — no Chrome, no proxy bloat, and no LLM token bill.</p>
+<h2>Pipeline Architecture</h2>
+<pre><code class="lang-text">[1. Manual / Schedule Trigger]
+              │
+              ▼
+[2. Audit Prospects — SEO &amp; AI Search (GEO)]
+    csvUrl (public Google Sheet) + onlyActionableLeads: true
+    + excludeGovEduFromLeads: true + checkBrokenLinks: true
+              │
+              ▼
+[3. IF Filter: agencyOpportunityScore &gt;= 40]
+    (drops healthy, parked, dead, and .gov/.edu domains)
+              │
+              ▼
+[4. Enrich Winning Domain — B2B Company Enricher]
+    verified/CF-decoded emails + decision-makers + live ATS jobs
+    + 115+ tech stacks + DoH SPF/DMARC health
+              │
+              ▼
+[5. Merge CRM &amp; Pitch Payload]
+    Instantly / Smartlead / HubSpot / Slack / Google Sheets</code></pre>
+<h2>Why Pure-HTTP Beats Headless Chrome Here</h2>
+<table><thead><tr><th>Dimension</th><th>Headless Chrome + LLM Stack</th><th>This Pure-HTTP Pipeline</th></tr></thead><tbody><tr><td><strong>Memory per container</strong></td><td><code>2 GB – 4 GB+</code></td><td><strong><code>256 MB – 512 MB</code></strong></td></tr><tr><td><strong>API keys required</strong></td><td>OpenAI + Hunter + Apollo + proxy</td><td><strong>Zero external keys</strong> (Apify token only)</td></tr><tr><td><strong>Dead / parked / unreachable sites</strong></td><td>Still burns compute &amp; credits</td><td><strong><code>$0</code> (never billed)</strong></td></tr><tr><td><strong>Compliance</strong></td><td>High risk of brittle evasion</td><td>Public pages, DNS &amp; ATS JSON only; respects site anti-bot protections</td></tr><tr><td><strong>Reusability</strong></td><td>Custom glue script</td><td>Import-ready n8n JSON + native MCP</td></tr></tbody></table>
+<h2>Step-by-Step Setup in 5 Minutes</h2>
+<h3>1. Import the Workflow JSON</h3>
+<p>Download <a href="https://github.com/Zane-L/ai-search-geo-b2b-mcp-kit/blob/main/workflows/n8n-03-combined-agency-outbound-pipeline.json" target="_blank" rel="noopener noreferrer"><code>workflows/n8n-03-combined-agency-outbound-pipeline.json</code></a> from the free public kit and choose <strong>Workflows -&gt; Import from File</strong> in n8n.</p>
+<h3>2. Configure One Credential</h3>
+<p>Create a single <strong>HTTP Header Auth</strong> credential in n8n shared by both Apify HTTP Request nodes:</p>
+<ul><li><strong>Name</strong>: <code>Authorization</code></li><li><strong>Value</strong>: <code>Bearer YOUR_APIFY_TOKEN</code></li></ul>
+<h3>3. Point to Any Public Google Sheet</h3>
+<p>Replace <code>YOUR_SHEET_ID</code> in Node 2 with any Google Sheet shared as <em>Anyone with the link</em>. Both Actors automatically detect <code>domain</code>, <code>website</code>, <code>url</code>, or <code>email</code> columns, deduplicate rows, and block SSRF / private IPs.</p>
+<h3>4. Connect Node 5 to Your Outbound Stack</h3>
+<p>Node 5 outputs one clean, flat payload per qualified prospect containing:</p>
+<ul><li><code>domain</code>, <code>companyName</code>, <code>crmTargetEmail</code> (sales-safe, excluding <code>security@</code>/<code>dpo@</code>/<code>legal@</code> traps)</li><li><code>decisionMakers</code> (executive LinkedIn <code>/in/</code> profiles paired with real names)</li><li><code>auditGrade</code>, <code>agencyOpportunityScore</code>, <code>agencyPitchHooks</code></li><li><code>generatedLlmsTxtDraft</code> (ready to paste straight into your reply as proof of value)</li><li><code>openRolesCount</code>, <code>emailHealthScore</code></li></ul>
+<h2>Prefer Interactive Use in Claude or Cursor?</h2>
+<p>Connect both tools as a single remote MCP server:</p>
+<pre><code class="lang-json">{
+  &quot;mcpServers&quot;: {
+    &quot;agency-growth-stack&quot;: {
+      &quot;type&quot;: &quot;http&quot;,
+      &quot;url&quot;: &quot;https://mcp.apify.com/?tools=zane_l/seo-geo-ai-visibility-auditor-mcp,zane_l/b2b-company-enricher-mcp&quot;
+    }
+  }
+}</code></pre>
+<h2>Links &amp; Companion Templates</h2>
+<ul><li><strong><a href="https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp" target="_blank" rel="noopener noreferrer">SEO &amp; AI Search (GEO) Auditor MCP</a></strong> (<code>$8.00 / 1,000</code> tiered down to <code>$5.60 / 1,000</code>; <code>$0</code> on errors)</li><li><strong><a href="https://apify.com/zane_l/b2b-company-enricher-mcp" target="_blank" rel="noopener noreferrer">B2B Company Enricher MCP</a></strong> (<code>$7.00 / 1,000</code> with volume discounts; <code>$0</code> on errors)</li><li><strong>Full Kit &amp; 3 Free n8n Workflows (<code>v1.0.0</code>)</strong>: <a href="https://github.com/Zane-L/ai-search-geo-b2b-mcp-kit" target="_blank" rel="noopener noreferrer">Zane-L/ai-search-geo-b2b-mcp-kit</a></li><li><strong>Read the 5,000-Site Benchmark</strong>: <a href="https://zane-l.github.io/posts/5000-websites-ai-search-geo-benchmark.html" target="_blank" rel="noopener noreferrer">I Audited 5,000 Live Websites for AI Search (GEO) Readiness</a></li></ul>
+</article>
+  </main>
+  <footer>
+    Pure-HTTP web data APIs, AI Search (GEO) benchmarks, MCP servers &amp; n8n automation by <a href="https://apify.com/zane_l" target="_blank" rel="noopener noreferrer">Zane L</a>.
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/llms.txt">llms.txt</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/sitemap.xml">sitemap.xml</a>
+  </footer>
+</div>
+</body>
+</html>
