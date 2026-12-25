@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Zane L Engineering Notes</title>
+    <link>https://zane-l.github.io/</link>
+    <description>Empirical benchmarks and pure-HTTP guides on AI Search (GEO), MCP servers, B2B data enrichment, and n8n automation.</description>
+    <language>en-us</language>
+    <atom:link href="https://zane-l.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Building a Pure-HTTP Agency Outbound Pipeline with n8n, MCP &amp; Zero LLM Token Spend</title>
+      <link>https://zane-l.github.io/posts/automated-agency-outbound-n8n-mcp-pipeline.html</link>
+      <guid isPermaLink="true">https://zane-l.github.io/posts/automated-agency-outbound-n8n-mcp-pipeline.html</guid>
+      <pubDate>Fri, 25 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Step-by-step architecture for a 5-node n8n workflow that audits prospects for SEO/AI Search flaws, filters actionable leads, and enriches verified decision-makers with zero headless Chrome.</description>
+    </item>
+    <item>
+      <title>I Audited 5,000 Live Websites for AI Search (GEO) Readiness: Real Numbers on /llms.txt, Accidental ChatGPT Blocks &amp; Empty JS Shells</title>
+      <link>https://zane-l.github.io/posts/5000-websites-ai-search-geo-benchmark.html</link>
+      <guid isPermaLink="true">https://zane-l.github.io/posts/5000-websites-ai-search-geo-benchmark.html</guid>
+      <pubDate>Fri, 25 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Empirical pure-HTTP benchmark across 5,000 live domains measuring /llms.txt adoption, RFC-9309 AI citation bot blocks, empty SPA shells, verified broken links, and security headers.</description>
+    </item>
+  </channel>
+</rss>
