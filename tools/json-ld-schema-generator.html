@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free JSON-LD Schema Generator &amp; Validator (5 Types) | Zane L</title>
+<meta name="description" content="Free 100% browser-side JSON-LD Schema.org generator and live validator for Organization, OnlineStore, Product, FAQPage, and SoftwareApplication. Copy, download .json/.html, zero sign-up.">
+<link rel="canonical" href="https://zane-l.github.io/tools/json-ld-schema-generator.html">
+<meta property="og:title" content="Free JSON-LD Schema Generator &amp; Validator (5 Schema.org Types)">
+<meta property="og:description" content="Generate and validate clean Schema.org JSON-LD for Shopify stores, products, FAQs, organizations, and SaaS apps. 100% client-side, zero data leaves your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zane-l.github.io/tools/json-ld-schema-generator.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Free JSON-LD Schema Generator & Validator","url":"https://zane-l.github.io/tools/json-ld-schema-generator.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Client-side Schema.org JSON-LD generator and validator for Organization, OnlineStore, Product, FAQPage, and SoftwareApplication.","author":{"@type":"Person","name":"Zane L","url":"https://apify.com/zane_l"}}
+</script>
+<style>
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface2: #0b1220;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-dark: #0284c7;
+  --green: #34d399;
+  --green-bg: rgba(16, 185, 129, 0.14);
+  --red: #f87171;
+  --red-bg: rgba(239, 68, 68, 0.14);
+  --amber: #fbbf24;
+  --amber-bg: rgba(245, 158, 11, 0.14);
+  --border: #334155;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 28px 20px 64px; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: baseline; }
+.brand { font-size: 1.15rem; font-weight: 700; color: #f8fafc; }
+nav a { margin-left: 16px; color: var(--muted); font-size: 0.92rem; }
+nav a:first-child { margin-left: 0; }
+nav a.active { color: var(--accent); font-weight: 600; }
+.eyebrow { display: inline-block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.3); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+h1 { font-size: 1.95rem; line-height: 1.24; margin: 0 0 10px; color: #f8fafc; }
+h2 { font-size: 1.24rem; margin: 0 0 8px; color: #f8fafc; }
+.lead { color: #cbd5e1; margin: 0 0 22px; font-size: 1rem; }
+.tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.tab-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 10px 18px; border-radius: 8px; font-size: 0.94rem; font-weight: 600; cursor: pointer; }
+.tab-btn.active { background: var(--accent-dark); color: #fff; border-color: var(--accent); }
+.panel { display: none; }
+.panel.active { display: block; }
+.type-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.type-pill { background: var(--surface2); color: #cbd5e1; border: 1px solid var(--border); padding: 7px 14px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+.type-pill:hover { border-color: var(--accent); }
+.type-pill.active { background: rgba(56,189,248,0.16); color: var(--accent); border-color: var(--accent); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin-bottom: 18px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .field-grid { grid-template-columns: 1fr; } }
+.field { margin-bottom: 12px; }
+.field:last-child { margin-bottom: 0; }
+label { display: block; font-size: 0.84rem; color: #cbd5e1; font-weight: 600; margin-bottom: 5px; }
+.hint { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+textarea, input[type="text"], input[type="url"], input[type="email"], input[type="number"], select {
+  width: 100%; background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 9px 11px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem; line-height: 1.48;
+}
+select { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+textarea:focus, input:focus, select:focus { outline: none; border-color: var(--accent); }
+.toggle-row { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: #cbd5e1; cursor: pointer; user-select: none; }
+.toggle-row input { width: auto; accent-color: var(--accent); cursor: pointer; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.btn { background: var(--accent-dark); color: #fff; border: 0; border-radius: 7px; padding: 8px 14px; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+.btn:hover { background: #0369a1; }
+.btn-ghost { background: transparent; color: #cbd5e1; border: 1px solid var(--border); }
+.btn-ghost:hover { background: rgba(148,163,184,0.12); }
+.preview-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+pre.code-out { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto; font-size: 0.82rem; line-height: 1.5; margin: 0; min-height: 290px; max-height: 520px; white-space: pre; color: #e2e8f0; }
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+@media (max-width: 680px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+.kpi { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; }
+.kpi .num { font-size: 1.4rem; font-weight: 700; color: #f8fafc; line-height: 1.15; }
+.kpi .lbl { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; flex-shrink: 0; }
+.b-pass { background: var(--green-bg); color: var(--green); }
+.b-warn { background: var(--amber-bg); color: var(--amber); }
+.b-fail { background: var(--red-bg); color: var(--red); }
+.check-list { list-style: none; padding: 0; margin: 12px 0 0; }
+.check-list li { padding: 8px 0; border-bottom: 1px solid rgba(51,65,85,0.55); font-size: 0.88rem; display: flex; gap: 10px; align-items: baseline; }
+.check-list li:last-child { border-bottom: 0; }
+.status-msg { font-size: 0.82rem; color: var(--green); font-weight: 600; }
+.faq-note { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+.cta { background: linear-gradient(135deg, #0c4a6e 0%, #1e293b 70%); border: 1px solid #0284c7; border-radius: 12px; padding: 22px 24px; margin-top: 26px; }
+.cta h2 { margin-bottom: 6px; font-size: 1.28rem; }
+.cta p { color: #cbd5e1; margin: 0 0 14px; font-size: 0.94rem; }
+.cta-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-primary { background: #38bdf8; color: #0f172a; padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 0.89rem; display: inline-block; }
+.cta-primary:hover { background: #7dd3fc; text-decoration: none; }
+.cta-sec { border: 1px solid #38bdf8; color: #e0f2fe; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 0.89rem; display: inline-block; }
+.cta-sec:hover { background: rgba(56,189,248,0.12); text-decoration: none; }
+.mini-checks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: rgba(51,65,85,0.55); padding: 1px 5px; border-radius: 4px; }
+footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://zane-l.github.io/">Zane L · Engineering Notes</a>
+    <nav>
+      <a href="https://zane-l.github.io/">Articles</a>
+      <a href="https://zane-l.github.io/services/">Services</a>
+      <a href="https://zane-l.github.io/tools/ai-search-checker.html">Free GEO Tool</a>
+      <a href="https://apify.com/zane_l" target="_blank" rel="noopener noreferrer">Apify Store</a>
+      <a href="https://ko-fi.com/zaneailab" target="_blank" rel="noopener noreferrer">Ko-fi Shop</a>
+    </nav>
+  </header>
+
+  <span class="eyebrow">100% Client-Side · Zero Sign-Up</span>
+  <h1>Free JSON-LD Schema Generator &amp; Live Validator</h1>
+  <p class="lead">Build clean, Google &amp; AI-search-friendly Schema.org structured data for Shopify/DTC stores, products, FAQs, organizations, and SaaS apps — or paste any existing snippet to catch missing fields before deploying. Zero data leaves your browser.</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="gen">1. Schema Generator (5 Types)</button>
+    <button class="tab-btn" data-tab="val">2. Paste &amp; Validate JSON-LD</button>
+  </div>
+
+  <!-- TAB 1: GENERATOR -->
+  <section id="tab-gen" class="panel active">
+    <div class="type-pills" role="tablist" aria-label="Schema.org Type">
+      <button class="type-pill active" data-type="OnlineStore">OnlineStore</button>
+      <button class="type-pill" data-type="Product">Product</button>
+      <button class="type-pill" data-type="Organization">Organization</button>
+      <button class="type-pill" data-type="FAQPage">FAQPage</button>
+      <button class="type-pill" data-type="SoftwareApplication">SoftwareApplication</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+          <h2 id="formHeading" style="margin:0;">OnlineStore Fields</h2>
+          <button class="btn btn-ghost" id="resetSampleBtn" type="button" style="padding:5px 10px;font-size:0.78rem;">Load Sample</button>
+        </div>
+        <div id="dynamicForm"></div>
+      </div>
+
+      <div class="card">
+        <div class="preview-head">
+          <h2 style="margin:0;">Live JSON-LD Output</h2>
+          <label class="toggle-row" for="wrapScriptToggle" style="margin:0;">
+            <input type="checkbox" id="wrapScriptToggle" checked>
+            Wrap in <code>&lt;script&gt;</code> tag
+          </label>
+        </div>
+        <pre class="code-out" id="jsonLdPreview"></pre>
+        <div class="mini-checks" id="liveHealthStrip"></div>
+        <div class="btn-row">
+          <button class="btn" id="copyBtn" type="button">Copy Snippet</button>
+          <button class="btn btn-ghost" id="downloadJsonBtn" type="button">Download .json</button>
+          <button class="btn btn-ghost" id="downloadHtmlBtn" type="button">Download .html</button>
+          <button class="btn btn-ghost" id="sendToValidatorBtn" type="button">Open in Validator</button>
+          <span class="status-msg" id="copyStatus"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: VALIDATOR -->
+  <section id="tab-val" class="panel">
+    <div class="card">
+      <label for="validatorInput">Paste raw JSON-LD (<code>{ ... }</code>) or an HTML <code>&lt;script type="application/ld+json"&gt;</code> block (supports <code>@graph</code> and multiple blocks)</label>
+      <textarea id="validatorInput" rows="11" spellcheck="false" placeholder='{"@context":"https://schema.org","@type":"Product","name":"..."}'></textarea>
+      <div class="btn-row">
+        <button class="btn" id="runValidateBtn" type="button">Validate JSON-LD</button>
+        <button class="btn btn-ghost" data-val-preset="validStore" type="button">Preset: Valid OnlineStore</button>
+        <button class="btn btn-ghost" data-val-preset="brokenProduct" type="button">Preset: Broken Product</button>
+        <button class="btn btn-ghost" data-val-preset="validFaq" type="button">Preset: Valid FAQPage</button>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="num" id="valStatus">—</div><div class="lbl">Overall Status</div></div>
+      <div class="kpi"><div class="num" id="valType">—</div><div class="lbl">Detected @type</div></div>
+      <div class="kpi"><div class="num" id="valPassCount">0</div><div class="lbl">Passed Checks</div></div>
+      <div class="kpi"><div class="num" id="valIssueCount">0</div><div class="lbl">Warnings / Errors</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Validation Report</h2>
+      <ul class="check-list" id="validationResults"></ul>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta">
+    <h2>Want Us to Audit Your Live Store &amp; Ship Verified Fixes?</h2>
+    <p>A valid JSON-LD snippet is one piece of AI Search (GEO) visibility. Let us check your live <code>robots.txt</code>, 19-bot crawler access, broken links, <code>/llms.txt</code>, structured data, and top 5 Shopify competitors — zero store admin logins required.</p>
+    <div class="cta-links">
+      <a class="cta-primary" href="https://ko-fi.com/c/cb79c22fac" target="_blank" rel="noopener noreferrer">$49 Quick AI Visibility &amp; SEO Fix Brief</a>
+      <a class="cta-sec" href="https://ko-fi.com/c/5b8f79e6dc" target="_blank" rel="noopener noreferrer">$149 Full Fix Pack + 5-Competitor Brief</a>
+      <a class="cta-sec" href="https://ko-fi.com/zaneailab/tiers" target="_blank" rel="noopener noreferrer">$299/mo Growth Brand Retainer</a>
+      <a class="cta-sec" href="https://zane-l.github.io/services/">Services Overview</a>
+    </div>
+  </div>
+
+  <footer>
+    100% browser-side · Zero server retention — nothing you type or paste is uploaded or stored. · Built by <a href="https://apify.com/zane_l" target="_blank" rel="noopener noreferrer">Zane L</a>.
+    &nbsp;·&nbsp; Support: <a href="mailto:lzw6006@gmail.com">lzw6006@gmail.com</a><br>
+    <a href="https://zane-l.github.io/services/">Services</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/ai-search-checker.html">Free GEO Tool</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/ai-token-cost-calculator.html">AI Token Cost Calculator</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/privacy.html">Privacy</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/terms.html">Terms</a>
+  </footer>
+</div>
+
+<script>
+const CURRENCIES = ['USD', 'EUR', 'GBP', 'CAD', 'AUD', 'JPY', 'CNY', 'SGD'];
+const AVAILABILITIES = [
+  { value: 'InStock', label: 'InStock' },
+  { value: 'OutOfStock', label: 'OutOfStock' },
+  { value: 'PreOrder', label: 'PreOrder' },
+  { value: 'LimitedAvailability', label: 'LimitedAvailability' },
+];
+
+const SCHEMA_DEFS = {
+  OnlineStore: {
+    label: 'OnlineStore (Shopify / DTC)',
+    fields: [
+      { id: 'name', label: 'Store Name *', type: 'text', default: 'Northwind Coffee Roasters' },
+      { id: 'url', label: 'Store URL *', type: 'url', default: 'https://northwindcoffee.example' },
+      { id: 'description', label: 'Store Description', type: 'textarea', rows: 2, default: 'Small-batch single-origin coffee roasted weekly and shipped directly to your door.' },
+      { id: 'logo', label: 'Logo Image URL', type: 'url', default: 'https://northwindcoffee.example/assets/logo.png' },
+      { id: 'email', label: 'Support Email', type: 'email', default: 'support@northwindcoffee.example' },
+      { id: 'returnPolicyUrl', label: 'Return Policy URL', type: 'url', default: 'https://northwindcoffee.example/pages/returns' },
+      { id: 'currency', label: 'Accepted Currency', type: 'select', options: CURRENCIES, default: 'USD' },
+    ],
+    build(v) {
+      const obj = {
+        '@context': 'https://schema.org',
+        '@type': 'OnlineStore',
+        name: v.name,
+        url: v.url,
+      };
+      if (v.description) obj.description = v.description;
+      if (v.logo) obj.logo = v.logo;
+      if (v.email) {
+        obj.email = v.email;
+        obj.contactPoint = {
+          '@type': 'ContactPoint',
+          contactType: 'customer support',
+          email: v.email,
+        };
+      }
+      if (v.currency) obj.currenciesAccepted = v.currency;
+      if (v.returnPolicyUrl) {
+        obj.hasMerchantReturnPolicy = {
+          '@type': 'MerchantReturnPolicy',
+          url: v.returnPolicyUrl,
+        };
+      }
+      return obj;
+    },
+  },
+  Product: {
+    label: 'Product',
+    fields: [
+      { id: 'name', label: 'Product Name *', type: 'text', default: 'Pour-Over Glass Carafe (600ml)' },
+      { id: 'brand', label: 'Brand Name *', type: 'text', default: 'Northwind Coffee' },
+      { id: 'price', label: 'Price *', type: 'number', step: '0.01', default: '38.00' },
+      { id: 'currency', label: 'Currency *', type: 'select', options: CURRENCIES, default: 'USD' },
+      { id: 'availability', label: 'Availability *', type: 'select', options: AVAILABILITIES, default: 'InStock' },
+      { id: 'sku', label: 'SKU', type: 'text', default: 'NW-CARAFE-600' },
+      { id: 'image', label: 'Product Image URL *', type: 'url', default: 'https://northwindcoffee.example/images/carafe-600.jpg' },
+      { id: 'url', label: 'Product Page URL *', type: 'url', default: 'https://northwindcoffee.example/products/glass-carafe' },
+      { id: 'description', label: 'Short Description', type: 'textarea', rows: 2, default: 'Heat-resistant borosilicate glass pour-over carafe sized for 2-3 cups.' },
+    ],
+    build(v) {
+      const obj = {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: v.name,
+      };
+      if (v.image) obj.image = v.image;
+      if (v.description) obj.description = v.description;
+      if (v.sku) obj.sku = v.sku;
+      if (v.brand) obj.brand = { '@type': 'Brand', name: v.brand };
+      const offer = {
+        '@type': 'Offer',
+        url: v.url || undefined,
+        priceCurrency: v.currency || 'USD',
+        price: v.price !== '' ? String(v.price) : undefined,
+        availability: v.availability ? `https://schema.org/${v.availability}` : undefined,
+      };
+      Object.keys(offer).forEach((k) => { if (offer[k] === undefined) delete offer[k]; });
+      obj.offers = offer;
+      return obj;
+    },
+  },
+  Organization: {
+    label: 'Organization',
+    fields: [
+      { id: 'name', label: 'Organization Name *', type: 'text', default: 'Acme Labs Inc.' },
+      { id: 'url', label: 'Website URL *', type: 'url', default: 'https://acmelabs.example' },
+      { id: 'logo', label: 'Logo URL', type: 'url', default: 'https://acmelabs.example/logo.png' },
+      { id: 'description', label: 'Description', type: 'textarea', rows: 2, default: 'Developer tooling and automated observability for modern engineering teams.' },
+      { id: 'email', label: 'Contact Email', type: 'email', default: 'hello@acmelabs.example' },
+      { id: 'sameAs', label: 'Social / Profile URLs (one per line)', type: 'textarea', rows: 3, default: 'https://github.com/acme-labs\nhttps://www.linkedin.com/company/acme-labs' },
+    ],
+    build(v) {
+      const obj = {
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: v.name,
+        url: v.url,
+      };
+      if (v.logo) obj.logo = v.logo;
+      if (v.description) obj.description = v.description;
+      if (v.email) {
+        obj.contactPoint = {
+          '@type': 'ContactPoint',
+          contactType: 'customer service',
+          email: v.email,
+        };
+      }
+      const sameAs = String(v.sameAs || '').split('\n').map((s) => s.trim()).filter(Boolean);
+      if (sameAs.length) obj.sameAs = sameAs;
+      return obj;
+    },
+  },
+  FAQPage: {
+    label: 'FAQPage',
+    fields: [
+      {
+        id: 'faqLines',
+        label: 'FAQ Items (one per line: Question | Answer) *',
+        type: 'textarea',
+        rows: 7,
+        hint: 'Separate each question and answer with a pipe character `|`. Blank lines are ignored.',
+        default: `How fast do orders ship? | Most orders roast and ship within 2 business days with full tracking.
+Do you accept returns? | Yes, unopened bags and accessories can be returned within 30 days of delivery.
+Do you ship internationally? | Yes, we currently ship to the US, Canada, UK, EU, and Australia.`,
+      },
+    ],
+    build(v) {
+      const lines = String(v.faqLines || '').split('\n').map((l) => l.trim()).filter(Boolean);
+      const mainEntity = lines
+        .map((line) => {
+          const idx = line.indexOf('|');
+          if (idx === -1) return null;
+          const q = line.slice(0, idx).trim();
+          const a = line.slice(idx + 1).trim();
+          if (!q || !a) return null;
+          return {
+            '@type': 'Question',
+            name: q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: a,
+            },
+          };
+        })
+        .filter(Boolean);
+      return {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity,
+      };
+    },
+  },
+  SoftwareApplication: {
+    label: 'SoftwareApplication',
+    fields: [
+      { id: 'name', label: 'App / Tool Name *', type: 'text', default: 'AI Code Guard Pro' },
+      { id: 'operatingSystem', label: 'Operating System *', type: 'text', default: 'Windows, macOS, Linux' },
+      { id: 'applicationCategory', label: 'Application Category *', type: 'text', default: 'DeveloperApplication' },
+      { id: 'price', label: 'Price * (0 for free)', type: 'number', step: '0.01', default: '19.00' },
+      { id: 'currency', label: 'Currency *', type: 'select', options: CURRENCIES, default: 'USD' },
+      { id: 'url', label: 'Landing / Download URL *', type: 'url', default: 'https://ko-fi.com/s/f50a425b69' },
+      { id: 'description', label: 'Description', type: 'textarea', rows: 2, default: 'Local guard CLI that stops runaway LLM bills and blocks silent AI file deletions before commit.' },
+    ],
+    build(v) {
+      return {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: v.name,
+        operatingSystem: v.operatingSystem,
+        applicationCategory: v.applicationCategory,
+        url: v.url,
+        description: v.description || undefined,
+        offers: {
+          '@type': 'Offer',
+          price: v.price !== '' ? String(v.price) : '0',
+          priceCurrency: v.currency || 'USD',
+        },
+      };
+    },
+  },
+};
+
+const VALIDATOR_PRESETS = {
+  validStore: `<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "OnlineStore",
+  "name": "Northwind Coffee Roasters",
+  "url": "https://northwindcoffee.example",
+  "description": "Small-batch single-origin coffee roasted weekly.",
+  "logo": "https://northwindcoffee.example/assets/logo.png",
+  "currenciesAccepted": "USD",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "support@northwindcoffee.example"
+  },
+  "hasMerchantReturnPolicy": {
+    "@type": "MerchantReturnPolicy",
+    "url": "https://northwindcoffee.example/pages/returns"
+  }
+}
+<\/script>`,
+  brokenProduct: `{
+  "@context": "http://example.org/wrong",
+  "@type": "Product",
+  "name": "Travel Mug",
+  "offers": {
+    "@type": "Offer",
+    "price": "free",
+    "availability": "InStock"
+  }
+}`,
+  validFaq: `{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do you offer refunds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, within 30 days on unused items."
+      }
+    }
+  ]
+}`,
+};
+
+let activeType = 'OnlineStore';
+const fieldState = {};
+for (const [type, def] of Object.entries(SCHEMA_DEFS)) {
+  fieldState[type] = {};
+  for (const f of def.fields) fieldState[type][f.id] = f.default;
+}
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function isValidUrl(val) {
+  try {
+    const u = new URL(String(val).trim());
+    return u.protocol === 'https:' || u.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+function isEmpty(val) {
+  return val === undefined || val === null || String(val).trim() === '';
+}
+
+function cleanUndefined(obj) {
+  return JSON.parse(JSON.stringify(obj));
+}
+
+function renderForm() {
+  const def = SCHEMA_DEFS[activeType];
+  document.getElementById('formHeading').textContent = def.label;
+  const container = document.getElementById('dynamicForm');
+  const values = fieldState[activeType];
+
+  const html = def.fields.map((f) => {
+    const val = values[f.id] ?? '';
+    let inputHtml = '';
+    if (f.type === 'textarea') {
+      inputHtml = `<textarea id="f_${f.id}" data-field="${f.id}" rows="${f.rows || 3}">${escapeHtml(val)}</textarea>`;
+    } else if (f.type === 'select') {
+      const opts = f.options.map((o) => {
+        const ov = typeof o === 'string' ? o : o.value;
+        const ol = typeof o === 'string' ? o : o.label;
+        return `<option value="${escapeHtml(ov)}"${ov === val ? ' selected' : ''}>${escapeHtml(ol)}</option>`;
+      }).join('');
+      inputHtml = `<select id="f_${f.id}" data-field="${f.id}">${opts}</select>`;
+    } else {
+      const stepAttr = f.step ? ` step="${f.step}"` : '';
+      inputHtml = `<input type="${f.type}" id="f_${f.id}" data-field="${f.id}" value="${escapeHtml(val)}"${stepAttr}>`;
+    }
+    const hintHtml = f.hint ? `<div class="hint">${escapeHtml(f.hint)}</div>` : '';
+    return `<div class="field"><label for="f_${f.id}">${escapeHtml(f.label)}</label>${inputHtml}${hintHtml}</div>`;
+  }).join('');
+
+  container.innerHTML = html;
+  container.querySelectorAll('[data-field]').forEach((el) => {
+    const eventName = el.tagName === 'SELECT' ? 'change' : 'input';
+    el.addEventListener(eventName, () => {
+      fieldState[activeType][el.dataset.field] = el.value;
+      updatePreview();
+    });
+  });
+  updatePreview();
+}
+
+function getCurrentOutputText() {
+  const obj = cleanUndefined(SCHEMA_DEFS[activeType].build(fieldState[activeType]));
+  const json = JSON.stringify(obj, null, 2);
+  const wrap = document.getElementById('wrapScriptToggle').checked;
+  if (!wrap) return { json, output: json, obj };
+  return {
+    json,
+    output: `<script type="application/ld+json">\n${json}\n<\/script>`,
+    obj,
+  };
+}
+
+function validateSchemaObject(obj) {
+  const checks = [];
+  const add = (level, msg) => checks.push({ level, msg });
+
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+    add('fail', 'Root JSON-LD node must be an object.');
+    return { type: 'Invalid', checks };
+  }
+
+  const ctx = obj['@context'];
+  if (!ctx) {
+    add('fail', 'Missing `@context` — add `"@context": "https://schema.org"`.');
+  } else if (typeof ctx === 'string' && ctx.includes('schema.org')) {
+    add('pass', `Valid `@context`: ${ctx}`);
+  } else if (typeof ctx === 'object') {
+    add('pass', 'Object `@context` present (verify it references schema.org).');
+  } else {
+    add('warn', `Unexpected `@context` value: ${String(ctx)} (expected https://schema.org).`);
+  }
+
+  const rawType = obj['@type'];
+  const typeLabel = Array.isArray(rawType) ? rawType.join(', ') : (rawType || 'Missing');
+  if (!rawType) {
+    add('fail', 'Missing `@type` property.');
+    return { type: typeLabel, checks };
+  }
+  add('pass', `Detected `@type`: ${typeLabel}`);
+
+  const primaryType = Array.isArray(rawType) ? rawType[0] : String(rawType);
+
+  const checkUrl = (label, value, required = false) => {
+    if (isEmpty(value)) {
+      add(required ? 'fail' : 'warn', `${required ? 'Missing required' : 'Missing recommended'} `${label}` URL.`);
+    } else if (!isValidUrl(value)) {
+      add('fail', ``${label}` is not a valid HTTP/HTTPS URL: ${value}`);
+    } else {
+      add('pass', `Valid `${label}` URL.`);
+    }
+  };
+
+  if (primaryType === 'Organization') {
+    isEmpty(obj.name) ? add('fail', 'Missing required `name`.') : add('pass', `Organization `name`: ${obj.name}`);
+    checkUrl('url', obj.url, true);
+    checkUrl('logo', obj.logo, false);
+    if (!obj.description) add('warn', 'Recommended: add a concise `description` for AI answer engines.');
+    else add('pass', 'Organization `description` present.');
+    if (!obj.contactPoint && !obj.email) add('warn', 'Recommended: add `contactPoint` or `email`.');
+    else add('pass', 'Contact information present.');
+  } else if (primaryType === 'OnlineStore') {
+    isEmpty(obj.name) ? add('fail', 'Missing required `name`.') : add('pass', `OnlineStore `name`: ${obj.name}`);
+    checkUrl('url', obj.url, true);
+    checkUrl('logo', obj.logo, false);
+    if (!obj.description) add('warn', 'Recommended: add a clear `description` summarizing what your store sells.');
+    else add('pass', 'Store `description` present.');
+    if (obj.currenciesAccepted) add('pass', `Currency declared: ${obj.currenciesAccepted}`);
+    else add('warn', 'Recommended: add `currenciesAccepted` (e.g. USD).');
+    if (obj.hasMerchantReturnPolicy && obj.hasMerchantReturnPolicy.url) {
+      checkUrl('hasMerchantReturnPolicy.url', obj.hasMerchantReturnPolicy.url, false);
+    } else {
+      add('warn', 'Recommended: add `hasMerchantReturnPolicy` URL for merchant trust signals.');
+    }
+  } else if (primaryType === 'Product') {
+    isEmpty(obj.name) ? add('fail', 'Missing required `name`.') : add('pass', `Product `name`: ${obj.name}`);
+    if (!obj.image) add('fail', 'Missing required `image` URL for rich product results.');
+    else if (typeof obj.image === 'string') checkUrl('image', obj.image, true);
+    else if (Array.isArray(obj.image) && obj.image.length > 0) add('pass', `Product `image` array has ${obj.image.length} entry(s).`);
+    if (obj.brand && (obj.brand.name || typeof obj.brand === 'string')) add('pass', 'Product `brand` present.');
+    else add('warn', 'Recommended: add `brand` object with `name`.');
+    if (!obj.sku) add('warn', 'Recommended: include `sku` for catalog matching.');
+    else add('pass', `SKU present: ${obj.sku}`);
+    const offers = Array.isArray(obj.offers) ? obj.offers[0] : obj.offers;
+    if (!offers || typeof offers !== 'object') {
+      add('fail', 'Missing required `offers` object with `price` and `priceCurrency`.');
+    } else {
+      const priceNum = Number(offers.price);
+      if (isEmpty(offers.price) || Number.isNaN(priceNum) || priceNum < 0) {
+        add('fail', `Invalid or missing `offers.price`: ${offers.price ?? '(empty)'}`);
+      } else {
+        add('pass', `Valid `offers.price`: ${offers.price}`);
+      }
+      if (isEmpty(offers.priceCurrency)) add('fail', 'Missing required `offers.priceCurrency` (e.g. USD).');
+      else add('pass', `Currency: ${offers.priceCurrency}`);
+      if (!offers.availability) add('warn', 'Recommended: add `offers.availability` (e.g. https://schema.org/InStock).');
+      else if (/^https?:\/\/schema\.org\/(InStock|OutOfStock|PreOrder|LimitedAvailability|BackOrder|Discontinued)$/i.test(offers.availability)) {
+        add('pass', `Valid Schema.org availability URI: ${offers.availability}`);
+      } else {
+        add('warn', `Use full Schema.org URI for availability (e.g. https://schema.org/InStock), got: ${offers.availability}`);
+      }
+      if (offers.url) checkUrl('offers.url', offers.url, false);
+    }
+  } else if (primaryType === 'FAQPage') {
+    const entities = obj.mainEntity;
+    if (!Array.isArray(entities) || entities.length === 0) {
+      add('fail', 'Missing required `mainEntity` array of `Question` items.');
+    } else {
+      let validCount = 0;
+      entities.forEach((item, idx) => {
+        const qOk = item && !isEmpty(item.name);
+        const aOk = item && item.acceptedAnswer && !isEmpty(item.acceptedAnswer.text);
+        if (qOk && aOk) validCount++;
+        else add('fail', `FAQ item #${idx + 1} is missing `name` or `acceptedAnswer.text`.`);
+      });
+      if (validCount === entities.length) {
+        add('pass', `All ${validCount} FAQ Question/Answer pair(s) are valid.`);
+      }
+    }
+  } else if (primaryType === 'SoftwareApplication' || primaryType === 'WebApplication') {
+    isEmpty(obj.name) ? add('fail', 'Missing required `name`.') : add('pass', `App `name`: ${obj.name}`);
+    isEmpty(obj.operatingSystem) ? add('warn', 'Recommended: add `operatingSystem` (e.g. Any, Windows, macOS).') : add('pass', `OS: ${obj.operatingSystem}`);
+    isEmpty(obj.applicationCategory) ? add('warn', 'Recommended: add `applicationCategory` (e.g. DeveloperApplication).') : add('pass', `Category: ${obj.applicationCategory}`);
+    if (obj.url) checkUrl('url', obj.url, false);
+    const offer = Array.isArray(obj.offers) ? obj.offers[0] : obj.offers;
+    if (!offer || isEmpty(offer.price) || Number.isNaN(Number(offer.price))) {
+      add('warn', 'Recommended: add `offers` with numeric `price` ("0" for free) and `priceCurrency`.');
+    } else {
+      add('pass', `Offer price: ${offer.price} ${offer.priceCurrency || '(missing currency)'}`);
+      if (isEmpty(offer.priceCurrency)) add('fail', 'Missing `offers.priceCurrency`.');
+    }
+  } else {
+    // Open-ended fallback for unknown/future Schema.org types
+    add('warn', `No type-specific preset for `${primaryType}` — running generic Schema.org checks.`);
+    if (!isEmpty(obj.name) || !isEmpty(obj.headline)) add('pass', 'Title/name property present.');
+    else add('warn', 'Recommended: include `name` or `headline`.');
+    if (obj.url) checkUrl('url', obj.url, false);
+  }
+
+  return { type: typeLabel, checks };
+}
+
+function updatePreview() {
+  const { output, obj } = getCurrentOutputText();
+  document.getElementById('jsonLdPreview').textContent = output;
+  const result = validateSchemaObject(obj);
+  const fails = result.checks.filter((c) => c.level === 'fail').length;
+  const warns = result.checks.filter((c) => c.level === 'warn').length;
+  const passes = result.checks.filter((c) => c.level === 'pass').length;
+  document.getElementById('liveHealthStrip').innerHTML = `
+    <span class="badge b-pass">${passes} PASS</span>
+    ${warns ? `<span class="badge b-warn">${warns} WARN</span>` : ''}
+    ${fails ? `<span class="badge b-fail">${fails} FIX</span>` : '<span class="badge b-pass">Ready to deploy</span>'}
+  `;
+}
+
+function extractJsonBlocks(raw) {
+  const text = String(raw || '').trim();
+  if (!text) return [];
+  const scriptRegex = /<script[^>]*type=["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script>/gi;
+  const matches = [];
+  let m;
+  while ((m = scriptRegex.exec(text)) !== null) {
+    matches.push(m[1].trim());
+  }
+  return matches.length > 0 ? matches : [text];
+}
+
+function runValidation() {
+  const raw = document.getElementById('validatorInput').value;
+  const listEl = document.getElementById('validationResults');
+  const statusEl = document.getElementById('valStatus');
+  const typeEl = document.getElementById('valType');
+  const passEl = document.getElementById('valPassCount');
+  const issueEl = document.getElementById('valIssueCount');
+
+  const blocks = extractJsonBlocks(raw);
+  if (blocks.length === 0) {
+    statusEl.textContent = 'EMPTY';
+    statusEl.style.color = 'var(--amber)';
+    typeEl.textContent = '—';
+    passEl.textContent = '0';
+    issueEl.textContent = '0';
+    listEl.innerHTML = '<li><span class="badge b-warn">WAIT</span><span>Paste JSON-LD or a <code>&lt;script type="application/ld+json"&gt;</code> block above to validate.</span></li>';
+    return;
+  }
+
+  const allChecks = [];
+  const detectedTypes = [];
+  blocks.forEach((block, bi) => {
+    let parsed;
+    try {
+      parsed = JSON.parse(block);
+    } catch (err) {
+      allChecks.push({ level: 'fail', msg: `Block #${bi + 1} JSON syntax error: ${err.message}` });
+      return;
+    }
+
+    const nodes = [];
+    if (Array.isArray(parsed)) {
+      parsed.forEach((item) => nodes.push(item));
+    } else if (parsed && Array.isArray(parsed['@graph'])) {
+      parsed['@graph'].forEach((item) => {
+        nodes.push({ '@context': item['@context'] || parsed['@context'], ...item });
+      });
+    } else {
+      nodes.push(parsed);
+    }
+
+    nodes.forEach((node, ni) => {
+      if (nodes.length > 1 || blocks.length > 1) {
+        allChecks.push({ level: 'pass', msg: `— Node ${bi + 1}.${ni + 1} (${node && node['@type'] ? node['@type'] : 'unknown'}) —` });
+      }
+      const res = validateSchemaObject(node);
+      detectedTypes.push(res.type);
+      res.checks.forEach((c) => allChecks.push(c));
+    });
+  });
+
+  const passes = allChecks.filter((c) => c.level === 'pass').length;
+  const warns = allChecks.filter((c) => c.level === 'warn').length;
+  const fails = allChecks.filter((c) => c.level === 'fail').length;
+
+  passEl.textContent = String(passes);
+  issueEl.textContent = String(warns + fails);
+  typeEl.textContent = detectedTypes.length ? detectedTypes.join(', ').slice(0, 22) : 'Error';
+
+  if (fails > 0) {
+    statusEl.textContent = 'FIX NEEDED';
+    statusEl.style.color = 'var(--red)';
+  } else if (warns > 0) {
+    statusEl.textContent = 'WARNINGS';
+    statusEl.style.color = 'var(--amber)';
+  } else {
+    statusEl.textContent = 'VALID';
+    statusEl.style.color = 'var(--green)';
+  }
+
+  listEl.innerHTML = allChecks.map((c) => {
+    const cls = c.level === 'pass' ? 'b-pass' : (c.level === 'warn' ? 'b-warn' : 'b-fail');
+    const lbl = c.level === 'pass' ? 'PASS' : (c.level === 'warn' ? 'WARN' : 'FAIL');
+    return `<li><span class="badge ${cls}">${lbl}</span><span>${escapeHtml(c.msg)}</span></li>`;
+  }).join('');
+}
+
+async function copyText(text, statusId) {
+  const statusEl = document.getElementById(statusId);
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    statusEl.textContent = 'Copied!';
+    setTimeout(() => { statusEl.textContent = ''; }, 1800);
+  } catch {
+    statusEl.textContent = 'Select & copy manually';
+  }
+}
+
+function downloadFile(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 500);
+}
+
+// Tab switching
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + tab));
+}
+
+document.querySelectorAll('.tab-btn').forEach((btn) => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+// Type pills
+document.querySelectorAll('.type-pill').forEach((pill) => {
+  pill.addEventListener('click', () => {
+    activeType = pill.dataset.type;
+    document.querySelectorAll('.type-pill').forEach((p) => p.classList.toggle('active', p.dataset.type === activeType));
+    renderForm();
+  });
+});
+
+document.getElementById('resetSampleBtn').addEventListener('click', () => {
+  const def = SCHEMA_DEFS[activeType];
+  for (const f of def.fields) fieldState[activeType][f.id] = f.default;
+  renderForm();
+});
+
+document.getElementById('wrapScriptToggle').addEventListener('change', updatePreview);
+document.getElementById('copyBtn').addEventListener('click', () => copyText(getCurrentOutputText().output, 'copyStatus'));
+document.getElementById('downloadJsonBtn').addEventListener('click', () => {
+  const { json } = getCurrentOutputText();
+  downloadFile(json, `schema-${activeType.toLowerCase()}.json`, 'application/json;charset=utf-8');
+});
+document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
+  const { json } = getCurrentOutputText();
+  const snippet = `<script type="application/ld+json">\n${json}\n<\/script>\n`;
+  downloadFile(snippet, `schema-${activeType.toLowerCase()}.html`, 'text/html;charset=utf-8');
+});
+document.getElementById('sendToValidatorBtn').addEventListener('click', () => {
+  document.getElementById('validatorInput').value = getCurrentOutputText().output;
+  switchTab('val');
+  runValidation();
+});
+
+// Validator wiring
+document.getElementById('runValidateBtn').addEventListener('click', runValidation);
+document.getElementById('validatorInput').addEventListener('input', runValidation);
+document.querySelectorAll('[data-val-preset]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.getElementById('validatorInput').value = VALIDATOR_PRESETS[btn.dataset.valPreset];
+    runValidation();
+  });
+});
+
+// Init
+renderForm();
+document.getElementById('validatorInput').value = VALIDATOR_PRESETS.validStore;
+runValidation();
+</script>
+</body>
+</html>
