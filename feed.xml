@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://zane-l.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>How to Block AI Training Crawlers Without Disappearing from ChatGPT Search &amp; Perplexity (RFC-9309 Guide)</title>
+      <link>https://zane-l.github.io/posts/robots-txt-ai-training-vs-ai-search-rfc9309.html</link>
+      <guid isPermaLink="true">https://zane-l.github.io/posts/robots-txt-ai-training-vs-ai-search-rfc9309.html</guid>
+      <pubDate>Sat, 26 Dec 2026 08:00:00 GMT</pubDate>
+      <description>An RFC-9309 engineering walkthrough for separating AI training opt-outs (GPTBot, CCBot) from live AI search citation crawlers (OAI-SearchBot, PerplexityBot, Claude-SearchBot).</description>
+    </item>
+    <item>
       <title>Building a Pure-HTTP Agency Outbound Pipeline with n8n, MCP &amp; Zero LLM Token Spend</title>
       <link>https://zane-l.github.io/posts/automated-agency-outbound-n8n-mcp-pipeline.html</link>
       <guid isPermaLink="true">https://zane-l.github.io/posts/automated-agency-outbound-n8n-mcp-pipeline.html</guid>
