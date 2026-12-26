@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Multi-Turn AI Token Cost &amp; API Bill Calculator | Zane L</title>
+<meta name="description" content="Calculate how fast multi-turn AI conversation history snowballs your Claude, GPT-4o/4.1, Gemini 2.5, and DeepSeek API bills — plus exact Prompt Caching &amp; history pruning savings. 100% browser-side.">
+<link rel="canonical" href="https://zane-l.github.io/tools/ai-token-cost-calculator.html">
+<meta property="og:title" content="Free Multi-Turn AI Token Snowball &amp; API Bill Calculator">
+<meta property="og:description" content="Compare naive single-turn vs actual multi-turn snowball cost across Claude, OpenAI, Gemini, and DeepSeek with live Prompt Caching &amp; pruning savings.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zane-l.github.io/tools/ai-token-cost-calculator.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Free Multi-Turn AI Token Cost & API Bill Calculator","url":"https://zane-l.github.io/tools/ai-token-cost-calculator.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Client-side calculator for multi-turn LLM token snowballing, prompt caching discounts, sliding-window pruning, and monthly API bill projections.","author":{"@type":"Person","name":"Zane L","url":"https://apify.com/zane_l"}}
+</script>
+<style>
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface2: #0b1220;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-dark: #0284c7;
+  --green: #34d399;
+  --green-bg: rgba(16, 185, 129, 0.14);
+  --red: #f87171;
+  --red-bg: rgba(239, 68, 68, 0.14);
+  --amber: #fbbf24;
+  --amber-bg: rgba(245, 158, 11, 0.14);
+  --purple: #a78bfa;
+  --border: #334155;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: baseline; }
+.brand { font-size: 1.15rem; font-weight: 700; color: #f8fafc; }
+nav a { margin-left: 16px; color: var(--muted); font-size: 0.92rem; }
+nav a:first-child { margin-left: 0; }
+nav a.active { color: var(--accent); font-weight: 600; }
+.eyebrow { display: inline-block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--amber); background: var(--amber-bg); border: 1px solid rgba(251,191,36,0.35); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+h1 { font-size: 1.95rem; line-height: 1.24; margin: 0 0 10px; color: #f8fafc; }
+h2 { font-size: 1.24rem; margin: 0 0 8px; color: #f8fafc; }
+.lead { color: #cbd5e1; margin: 0 0 22px; font-size: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin-bottom: 18px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1.08fr; gap: 18px; align-items: start; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .grid-4 { grid-template-columns: 1fr; } }
+.control { margin-bottom: 14px; }
+.control:last-child { margin-bottom: 0; }
+.control-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
+.control-head label { font-size: 0.85rem; color: #cbd5e1; font-weight: 600; margin: 0; }
+.control-head input[type="number"] {
+  width: 96px; background: var(--surface2); color: #f8fafc; border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84rem; text-align: right;
+}
+input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+select, input.full-num {
+  width: 100%; background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 9px 11px; font-size: 0.88rem;
+}
+select:focus, input:focus { outline: none; border-color: var(--accent); }
+.custom-rates { display: none; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; padding: 10px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; }
+.custom-rates.visible { display: grid; }
+.custom-rates label { font-size: 0.78rem; color: var(--muted); display: block; margin-bottom: 4px; }
+.custom-rates input { width: 100%; background: var(--bg); color: #f8fafc; border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84rem; }
+.toggle-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-top: 14px; }
+.toggle-line { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.86rem; font-weight: 600; color: #f8fafc; cursor: pointer; }
+.toggle-line input { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+.mini-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { background: var(--surface); border: 1px solid var(--border); color: #cbd5e1; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; cursor: pointer; }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+@media (max-width: 780px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.kpi.alert { border-color: var(--red); background: linear-gradient(180deg, rgba(239,68,68,0.14) 0%, var(--surface) 75%); }
+.kpi.ok { border-color: rgba(52,211,153,0.45); }
+.kpi .num { font-size: 1.55rem; font-weight: 800; color: #f8fafc; line-height: 1.15; }
+.kpi .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+.kpi .sub { font-size: 0.78rem; margin-top: 6px; font-weight: 600; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }
+.b-green { background: var(--green-bg); color: var(--green); }
+.b-amber { background: var(--amber-bg); color: var(--amber); }
+.b-red { background: var(--red-bg); color: var(--red); }
+.b-blue { background: rgba(56,189,248,0.16); color: var(--accent); }
+.savings-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+.savings-card.best { border-color: var(--green); background: linear-gradient(180deg, rgba(16,185,129,0.10) 0%, var(--surface2) 80%); }
+.savings-card .stitle { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+.savings-card .sval { font-size: 1.32rem; font-weight: 800; color: #f8fafc; }
+.savings-card .smeta { font-size: 0.78rem; color: var(--green); margin-top: 4px; }
+.savings-card .smeta.muted { color: var(--muted); }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
+.legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+.bar-chart { display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow-y: auto; padding-right: 4px; }
+.bar-row { display: grid; grid-template-columns: 58px 1fr 78px; gap: 10px; align-items: center; font-size: 0.78rem; }
+.bar-lbl { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.bar-track { background: var(--surface2); border: 1px solid rgba(51,65,85,0.6); border-radius: 6px; height: 16px; overflow: hidden; display: flex; }
+.bar-seg-in { background: #38bdf8; height: 100%; transition: width 0.2s ease; }
+.bar-seg-hist { background: #f59e0b; height: 100%; transition: width 0.2s ease; }
+.bar-seg-out { background: #a78bfa; height: 100%; transition: width 0.2s ease; }
+.bar-val { text-align: right; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 680px; }
+th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+th { background: var(--surface2); color: #f8fafc; font-weight: 600; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: rgba(56,189,248,0.06); }
+tbody tr.selected-row { background: rgba(56,189,248,0.12); outline: 1px solid rgba(56,189,248,0.45); }
+td.num-cell { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.note { font-size: 0.8rem; color: var(--muted); margin: 10px 0 0; }
+.cta { background: linear-gradient(135deg, #0c4a6e 0%, #1e293b 70%); border: 1px solid #0284c7; border-radius: 12px; padding: 22px 24px; margin-top: 26px; }
+.cta h2 { margin-bottom: 6px; font-size: 1.28rem; }
+.cta p { color: #cbd5e1; margin: 0 0 14px; font-size: 0.94rem; }
+.cta-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-primary { background: #38bdf8; color: #0f172a; padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 0.89rem; display: inline-block; }
+.cta-primary:hover { background: #7dd3fc; text-decoration: none; }
+.cta-sec { border: 1px solid #38bdf8; color: #e0f2fe; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 0.89rem; display: inline-block; }
+.cta-sec:hover { background: rgba(56,189,248,0.12); text-decoration: none; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.87em; background: rgba(51,65,85,0.55); padding: 1px 5px; border-radius: 4px; }
+footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://zane-l.github.io/">Zane L · Engineering Notes</a>
+    <nav>
+      <a href="https://zane-l.github.io/">Articles</a>
+      <a href="https://zane-l.github.io/services/">Services</a>
+      <a href="https://zane-l.github.io/tools/ai-search-checker.html">Free GEO Tool</a>
+      <a href="https://apify.com/zane_l" target="_blank" rel="noopener noreferrer">Apify Store</a>
+      <a href="https://ko-fi.com/zaneailab" target="_blank" rel="noopener noreferrer">Ko-fi Shop</a>
+    </nav>
+  </header>
+
+  <span class="eyebrow">API Bill Reality Check · Zero Sign-Up</span>
+  <h1>Multi-Turn AI Token Snowball &amp; API Bill Calculator</h1>
+  <p class="lead">Every turn in a stateless LLM chat resends the entire prior conversation history. See your real <strong>N&times; snowball multiplier</strong>, compare <strong>Claude, GPT-4o/4.1, Gemini 2.5 &amp; DeepSeek</strong> side by side, and model exact savings from <strong>Prompt Caching</strong> and <strong>Sliding-Window History Pruning</strong>.</p>
+
+  <!-- KPI ROW -->
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="num" id="kpiSessionCost">$0.00</div>
+      <div class="lbl">Unpruned Cost / Session</div>
+      <div class="sub" id="kpiNaiveSub" style="color:var(--muted);">vs $0.00 naive single-turn</div>
+    </div>
+    <div class="kpi">
+      <div class="num" id="kpiMultiplier" style="color:var(--amber);">1.0×</div>
+      <div class="lbl">Snowball Multiplier</div>
+      <div class="sub" id="kpiTokenSub" style="color:var(--muted);">0 total tokens/session</div>
+    </div>
+    <div class="kpi" id="kpiMonthlyCard">
+      <div class="num" id="kpiMonthlyCost">$0.00</div>
+      <div class="lbl">Projected Monthly Bill (Unpruned)</div>
+      <div class="sub" id="kpiBudgetBadge"></div>
+    </div>
+    <div class="kpi ok">
+      <div class="num" id="kpiBestSavings" style="color:var(--green);">$0.00</div>
+      <div class="lbl">Max Monthly Savings (Cache + Prune)</div>
+      <div class="sub" id="kpiBestPct" style="color:var(--green);">0% reduction</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <!-- CONTROLS -->
+    <div class="card">
+      <h2>Workload Parameters</h2>
+
+      <div class="control">
+        <label for="modelSelect" style="font-size:0.85rem;color:#cbd5e1;font-weight:600;display:block;margin-bottom:5px;">Active Model (Click any table row to switch)</label>
+        <select id="modelSelect"></select>
+        <div class="custom-rates" id="customRatesBox">
+          <div>
+            <label for="customInRate">Input $/1M tokens</label>
+            <input type="number" id="customInRate" min="0" step="0.01" value="3.00">
+          </div>
+          <div>
+            <label for="customOutRate">Output $/1M tokens</label>
+            <input type="number" id="customOutRate" min="0" step="0.01" value="15.00">
+          </div>
+        </div>
+      </div>
+
+      <div class="control">
+        <div class="control-head">
+          <label for="turnsNum">Conversation Turns (1–50)</label>
+          <input type="number" id="turnsNum" min="1" max="50" value="15">
+        </div>
+        <input type="range" id="turnsRange" min="1" max="50" value="15">
+      </div>
+
+      <div class="control">
+        <div class="control-head">
+          <label for="sysNum">System Prompt Tokens</label>
+          <input type="number" id="sysNum" min="0" max="50000" step="100" value="2000">
+        </div>
+        <input type="range" id="sysRange" min="0" max="20000" step="200" value="2000">
+      </div>
+
+      <div class="control">
+        <div class="control-head">
+          <label for="userNum">User Input Tokens / Turn</label>
+          <input type="number" id="userNum" min="10" max="20000" step="50" value="600">
+        </div>
+        <input type="range" id="userRange" min="50" max="8000" step="50" value="600">
+      </div>
+
+      <div class="control">
+        <div class="control-head">
+          <label for="asstNum">Assistant Output Tokens / Turn</label>
+          <input type="number" id="asstNum" min="10" max="20000" step="50" value="800">
+        </div>
+        <input type="range" id="asstRange" min="50" max="8000" step="50" value="800">
+      </div>
+
+      <div class="control">
+        <div class="control-head">
+          <label for="sessionsNum">Daily Sessions</label>
+          <input type="number" id="sessionsNum" min="1" max="10000" value="10">
+        </div>
+        <input type="range" id="sessionsRange" min="1" max="200" value="10">
+      </div>
+
+      <div class="control">
+        <div class="control-head">
+          <label for="daysNum">Monthly Days</label>
+          <input type="number" id="daysNum" min="1" max="31" value="30">
+        </div>
+        <input type="range" id="daysRange" min="1" max="31" value="30">
+      </div>
+
+      <div class="control">
+        <div class="control-head">
+          <label for="budgetNum">Monthly Budget Alert (<code>--budget</code>, USD)</label>
+          <input type="number" id="budgetNum" min="1" max="100000" step="10" value="200">
+        </div>
+      </div>
+
+      <div class="toggle-box">
+        <label class="toggle-line" for="cacheToggle">
+          <span>Prompt Caching (Input Read Discount)</span>
+          <input type="checkbox" id="cacheToggle" checked>
+        </label>
+        <div class="control" style="margin-top:10px;margin-bottom:4px;">
+          <div class="control-head">
+            <label for="cachePctNum">Cache Read Discount (%)</label>
+            <input type="number" id="cachePctNum" min="0" max="95" value="90">
+          </div>
+          <input type="range" id="cachePctRange" min="0" max="95" value="90">
+        </div>
+        <div class="mini-presets">
+          <button class="chip" type="button" data-cache="90">Anthropic (90%)</button>
+          <button class="chip" type="button" data-cache="75">GPT-4.1 / Gemini (75%)</button>
+          <button class="chip" type="button" data-cache="50">GPT-4o (50%)</button>
+        </div>
+
+        <hr style="border:0;border-top:1px solid var(--border);margin:12px 0;">
+
+        <div class="control" style="margin-bottom:0;">
+          <div class="control-head">
+            <label for="pruneNum">History Pruning Window (Keep Last K Turns)</label>
+            <input type="number" id="pruneNum" min="1" max="20" value="4">
+          </div>
+          <input type="range" id="pruneRange" min="1" max="20" value="4">
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: PER-TURN SNOWBALL BAR CHART -->
+    <div class="card">
+      <h2>Per-Turn Cost Snowball (Turn 1 → Turn <span id="chartTurnsLabel">15</span>)</h2>
+      <p style="font-size:0.84rem;color:var(--muted);margin:0 0 10px;">Shows marginal cost per turn for <strong id="chartModelName" style="color:#f8fafc;">Claude Sonnet 4</strong> — notice how re-sent history dominates by Turn 5+.</p>
+      <div class="chart-legend">
+        <span><span class="legend-dot" style="background:#38bdf8;"></span>Fresh System + User Input</span>
+        <span><span class="legend-dot" style="background:#f59e0b;"></span>Re-sent History Snowball</span>
+        <span><span class="legend-dot" style="background:#a78bfa;"></span>Assistant Output</span>
+      </div>
+      <div class="bar-chart" id="barChart"></div>
+      <p class="note">Formula: on turn <em>t</em>, unpruned input = <code>system + t×userIn + (t−1)×assistantOut</code>. Prompt caching discounts prior prefix reads on turns <code>t ≥ 2</code> (read-only estimate; excludes optional cache-write surcharge). Verify exact vendor rates before budgeting.</p>
+    </div>
+  </div>
+
+  <!-- SIDE-BY-SIDE OPTIMIZATION -->
+  <div class="card">
+    <h2>Monthly Bill: Unpruned vs Prompt Caching vs History Pruning</h2>
+    <div class="grid-4">
+      <div class="savings-card">
+        <div class="stitle">Unpruned Baseline</div>
+        <div class="sval" id="optBase">$0.00</div>
+        <div class="smeta muted" id="optBaseMeta">Full history every turn</div>
+      </div>
+      <div class="savings-card" id="cardCacheOnly">
+        <div class="stitle">Prompt Caching Only (<span id="optCachePct">90</span>%)</div>
+        <div class="sval" id="optCache">$0.00</div>
+        <div class="smeta" id="optCacheMeta">Saves $0.00/mo</div>
+      </div>
+      <div class="savings-card">
+        <div class="stitle">Sliding Window (Last <span id="optPruneK">4</span> Turns)</div>
+        <div class="sval" id="optPrune">$0.00</div>
+        <div class="smeta" id="optPruneMeta">Saves $0.00/mo</div>
+      </div>
+      <div class="savings-card best">
+        <div class="stitle">Cache + Window Combined</div>
+        <div class="sval" id="optBoth">$0.00</div>
+        <div class="smeta" id="optBothMeta">Saves $0.00/mo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODEL COMPARISON TABLE -->
+  <div class="card">
+    <h2>Cross-Model Cost Comparison (Same Exact Workload)</h2>
+    <p style="font-size:0.84rem;color:var(--muted);margin:0 0 12px;">Illustrative list rates (USD per 1M tokens). Click any row to load that model above, or choose <strong>Custom / Override Rates</strong> for any new or enterprise-negotiated model.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Input / 1M</th>
+            <th>Output / 1M</th>
+            <th>Session (Unpruned)</th>
+            <th>Monthly (Unpruned)</th>
+            <th>Monthly (Cached)</th>
+            <th>Snowball</th>
+            <th>vs Budget</th>
+          </tr>
+        </thead>
+        <tbody id="modelTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <h2>Stop Runaway AI Bills &amp; Silent Code Deletions Locally</h2>
+    <p>Calculators catch the math — local guardrails catch the mistakes. Ship <strong>AI Code Guard Pro</strong> (zero-cloud single-device license with pre-commit budget &amp; deletion guards) or drop our <strong>10-in-1 n8n + MCP Automation Pack</strong> straight into your stack.</p>
+    <div class="cta-links">
+      <a class="cta-primary" href="https://ko-fi.com/s/f50a425b69" target="_blank" rel="noopener noreferrer">$19 AI Code Guard Pro (Lifetime)</a>
+      <a class="cta-sec" href="https://ko-fi.com/s/bd93bcbed6" target="_blank" rel="noopener noreferrer">$29 10-in-1 n8n + MCP Automation Pack</a>
+      <a class="cta-sec" href="https://zane-l.github.io/services/">Services Overview</a>
+    </div>
+  </div>
+
+  <footer>
+    100% browser-side · Zero server retention — calculations run locally and nothing is stored or transmitted. · Built by <a href="https://apify.com/zane_l" target="_blank" rel="noopener noreferrer">Zane L</a>.
+    &nbsp;·&nbsp; Support: <a href="mailto:lzw6006@gmail.com">lzw6006@gmail.com</a><br>
+    <a href="https://zane-l.github.io/services/">Services</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/ai-search-checker.html">Free GEO Tool</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/json-ld-schema-generator.html">JSON-LD Schema Generator</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/privacy.html">Privacy</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/terms.html">Terms</a>
+  </footer>
+</div>
+
+<script>
+// Open-extensible model pricing registry (USD per 1M tokens)
+const MODELS = [
+  { id: 'claude-sonnet-4', name: 'Claude Sonnet 4', provider: 'Anthropic', input: 3.00, output: 15.00, defaultCachePct: 90 },
+  { id: 'claude-opus-4.5', name: 'Claude Opus 4.5', provider: 'Anthropic', input: 5.00, output: 25.00, defaultCachePct: 90 },
+  { id: 'claude-haiku-3.5', name: 'Claude Haiku 3.5', provider: 'Anthropic', input: 0.80, output: 4.00, defaultCachePct: 90 },
+  { id: 'gpt-4o', name: 'GPT-4o', provider: 'OpenAI', input: 2.50, output: 10.00, defaultCachePct: 50 },
+  { id: 'gpt-4.1', name: 'GPT-4.1', provider: 'OpenAI', input: 2.00, output: 8.00, defaultCachePct: 75 },
+  { id: 'gemini-2.5-pro', name: 'Gemini 2.5 Pro', provider: 'Google', input: 1.25, output: 10.00, defaultCachePct: 75 },
+  { id: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash', provider: 'Google', input: 0.30, output: 2.50, defaultCachePct: 75 },
+  { id: 'deepseek-v3', name: 'DeepSeek V3', provider: 'DeepSeek', input: 0.27, output: 1.10, defaultCachePct: 74 },
+  { id: 'deepseek-r1', name: 'DeepSeek R1', provider: 'DeepSeek', input: 0.55, output: 2.19, defaultCachePct: 75 },
+  { id: 'custom', name: 'Custom / Override Rates', provider: 'Custom', input: 3.00, output: 15.00, defaultCachePct: 90 },
+];
+
+const fmtUsd = (val) => {
+  if (!Number.isFinite(val)) return '$0.00';
+  if (val > 0 && val < 0.01) return '$' + val.toFixed(4);
+  if (val < 10) return '$' + val.toFixed(3);
+  return '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+};
+
+const fmtInt = (val) => Math.round(val).toLocaleString('en-US');
+
+function getEffectiveModel(modelId) {
+  const base = MODELS.find((m) => m.id === modelId) || MODELS[0];
+  if (base.id !== 'custom') return base;
+  const inRate = Math.max(0, Number(document.getElementById('customInRate').value) || 0);
+  const outRate = Math.max(0, Number(document.getElementById('customOutRate').value) || 0);
+  return { ...base, input: inRate, output: outRate };
+}
+
+function calcWorkload(model, params, opts = {}) {
+  const { turns, sys, userIn, asstOut } = params;
+  const useCache = Boolean(opts.useCache);
+  const cacheDiscount = Math.min(0.95, Math.max(0, (opts.cachePct || 0) / 100));
+  const pruneK = opts.pruneK != null ? Math.max(0, opts.pruneK) : null;
+
+  const inRate = model.input / 1_000_000;
+  const outRate = model.output / 1_000_000;
+  const cachedInRate = inRate * (1 - cacheDiscount);
+
+  let totalCost = 0;
+  let totalInputTokens = 0;
+  let totalOutputTokens = 0;
+  const perTurn = [];
+
+  for (let t = 1; t <= turns; t++) {
+    const priorTurns = pruneK === null ? (t - 1) : Math.min(t - 1, pruneK);
+    const historyTokens = priorTurns * (userIn + asstOut);
+    const freshSystemTokens = (useCache && t >= 2) ? 0 : sys;
+    const cachedSystemTokens = (useCache && t >= 2) ? sys : 0;
+    const freshHistoryTokens = useCache ? 0 : historyTokens;
+    const cachedHistoryTokens = useCache ? historyTokens : 0;
+
+    const freshInCost = (freshSystemTokens + userIn) * inRate + cachedSystemTokens * cachedInRate;
+    const histCost = freshHistoryTokens * inRate + cachedHistoryTokens * cachedInRate;
+    const outCost = asstOut * outRate;
+    const turnCost = freshInCost + histCost + outCost;
+
+    totalInputTokens += sys + userIn + historyTokens;
+    totalOutputTokens += asstOut;
+    totalCost += turnCost;
+
+    perTurn.push({
+      turn: t,
+      freshInCost,
+      histCost,
+      outCost,
+      total: turnCost,
+      inputTokens: sys + userIn + historyTokens,
+    });
+  }
+
+  // Naive single-turn estimate (forgetting accumulated history)
+  const naiveSessionCost = turns * ((sys + userIn) * inRate + asstOut * outRate);
+  const multiplier = naiveSessionCost > 0 ? totalCost / naiveSessionCost : 1;
+
+  return {
+    sessionCost: totalCost,
+    naiveSessionCost,
+    multiplier,
+    totalInputTokens,
+    totalOutputTokens,
+    totalTokens: totalInputTokens + totalOutputTokens,
+    perTurn,
+  };
+}
+
+function getParams() {
+  return {
+    modelId: document.getElementById('modelSelect').value,
+    turns: Math.min(50, Math.max(1, parseInt(document.getElementById('turnsNum').value, 10) || 1)),
+    sys: Math.max(0, parseInt(document.getElementById('sysNum').value, 10) || 0),
+    userIn: Math.max(0, parseInt(document.getElementById('userNum').value, 10) || 0),
+    asstOut: Math.max(0, parseInt(document.getElementById('asstNum').value, 10) || 0),
+    dailySessions: Math.max(1, parseInt(document.getElementById('sessionsNum').value, 10) || 1),
+    monthlyDays: Math.min(31, Math.max(1, parseInt(document.getElementById('daysNum').value, 10) || 30)),
+    budget: Math.max(1, Number(document.getElementById('budgetNum').value) || 200),
+    cacheEnabled: document.getElementById('cacheToggle').checked,
+    cachePct: Math.min(95, Math.max(0, Number(document.getElementById('cachePctNum').value) || 0)),
+    pruneK: Math.min(50, Math.max(1, parseInt(document.getElementById('pruneNum').value, 10) || 4)),
+  };
+}
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function renderAll() {
+  const p = getParams();
+  const model = getEffectiveModel(p.modelId);
+  const monthlyMult = p.dailySessions * p.monthlyDays;
+
+  document.getElementById('customRatesBox').classList.toggle('visible', p.modelId === 'custom');
+
+  const unpruned = calcWorkload(model, p, { useCache: false, cachePct: 0, pruneK: null });
+  const cached = calcWorkload(model, p, { useCache: p.cacheEnabled, cachePct: p.cachePct, pruneK: null });
+  const pruned = calcWorkload(model, p, { useCache: false, cachePct: 0, pruneK: p.pruneK });
+  const both = calcWorkload(model, p, { useCache: p.cacheEnabled, cachePct: p.cachePct, pruneK: p.pruneK });
+
+  const moBase = unpruned.sessionCost * monthlyMult;
+  const moCache = cached.sessionCost * monthlyMult;
+  const moPrune = pruned.sessionCost * monthlyMult;
+  const moBoth = both.sessionCost * monthlyMult;
+
+  const savedCache = Math.max(0, moBase - moCache);
+  const savedPrune = Math.max(0, moBase - moPrune);
+  const savedBoth = Math.max(0, moBase - moBoth);
+
+  // KPI cards
+  document.getElementById('kpiSessionCost').textContent = fmtUsd(unpruned.sessionCost);
+  document.getElementById('kpiNaiveSub').textContent = `vs ${fmtUsd(unpruned.naiveSessionCost)} naive single-turn`;
+  document.getElementById('kpiMultiplier').textContent = `${unpruned.multiplier.toFixed(1)}×`;
+  document.getElementById('kpiMultiplier').style.color = unpruned.multiplier >= 3 ? 'var(--red)' : (unpruned.multiplier >= 1.8 ? 'var(--amber)' : 'var(--green)');
+  document.getElementById('kpiTokenSub').textContent = `${fmtInt(unpruned.totalTokens)} total tokens/session`;
+
+  document.getElementById('kpiMonthlyCost').textContent = fmtUsd(moBase);
+  const monthlyCard = document.getElementById('kpiMonthlyCard');
+  const budgetBadge = document.getElementById('kpiBudgetBadge');
+  if (moBase > p.budget) {
+    monthlyCard.classList.add('alert');
+    monthlyCard.classList.remove('ok');
+    const overPct = ((moBase / p.budget - 1) * 100).toFixed(0);
+    budgetBadge.innerHTML = `<span class="badge b-red">OVER BUDGET +${overPct}%</span>`;
+  } else {
+    monthlyCard.classList.remove('alert');
+    monthlyCard.classList.add('ok');
+    budgetBadge.innerHTML = `<span class="badge b-green">Within $${fmtInt(p.budget)} budget</span>`;
+  }
+
+  const bestPct = moBase > 0 ? ((savedBoth / moBase) * 100).toFixed(0) : '0';
+  document.getElementById('kpiBestSavings').textContent = fmtUsd(savedBoth);
+  document.getElementById('kpiBestPct').textContent = `${bestPct}% reduction (${fmtUsd(moBoth)}/mo)`;
+
+  // Optimization cards
+  document.getElementById('optBase').textContent = fmtUsd(moBase);
+  document.getElementById('optBaseMeta').textContent = `${fmtInt(unpruned.totalInputTokens)} in / ${fmtInt(unpruned.totalOutputTokens)} out per session`;
+  document.getElementById('optCachePct').textContent = p.cacheEnabled ? String(p.cachePct) : 'OFF';
+  document.getElementById('optCache').textContent = fmtUsd(moCache);
+  document.getElementById('optCacheMeta').textContent = p.cacheEnabled
+    ? `Saves ${fmtUsd(savedCache)}/mo (${moBase > 0 ? Math.round((savedCache / moBase) * 100) : 0}%)`
+    : 'Toggle caching ON to compare';
+  document.getElementById('optCacheMeta').className = p.cacheEnabled ? 'smeta' : 'smeta muted';
+
+  document.getElementById('optPruneK').textContent = String(p.pruneK);
+  document.getElementById('optPrune').textContent = fmtUsd(moPrune);
+  document.getElementById('optPruneMeta').textContent = `Saves ${fmtUsd(savedPrune)}/mo (${moBase > 0 ? Math.round((savedPrune / moBase) * 100) : 0}%)`;
+
+  document.getElementById('optBoth').textContent = fmtUsd(moBoth);
+  document.getElementById('optBothMeta').textContent = `Saves ${fmtUsd(savedBoth)}/mo (${bestPct}%)`;
+
+  // Pure CSS horizontal bar chart (unpruned per-turn snowball)
+  document.getElementById('chartTurnsLabel').textContent = String(p.turns);
+  document.getElementById('chartModelName').textContent = model.name;
+  const maxTurnCost = Math.max(...unpruned.perTurn.map((t) => t.total), 0.000001);
+  document.getElementById('barChart').innerHTML = unpruned.perTurn.map((t) => {
+    const wFresh = ((t.freshInCost / maxTurnCost) * 100).toFixed(2);
+    const wHist = ((t.histCost / maxTurnCost) * 100).toFixed(2);
+    const wOut = ((t.outCost / maxTurnCost) * 100).toFixed(2);
+    const tip = `Turn ${t.turn}: ${fmtInt(t.inputTokens)} input tokens | Fresh ${fmtUsd(t.freshInCost)} + History ${fmtUsd(t.histCost)} + Out ${fmtUsd(t.outCost)}`;
+    return `<div class="bar-row" title="${escapeHtml(tip)}">
+      <div class="bar-lbl">Turn ${t.turn}</div>
+      <div class="bar-track">
+        <div class="bar-seg-in" style="width:${wFresh}%"></div>
+        <div class="bar-seg-hist" style="width:${wHist}%"></div>
+        <div class="bar-seg-out" style="width:${wOut}%"></div>
+      </div>
+      <div class="bar-val">${fmtUsd(t.total)}</div>
+    </div>`;
+  }).join('');
+
+  // Cross-model table
+  const tbody = document.getElementById('modelTableBody');
+  tbody.innerHTML = MODELS.map((m) => {
+    const eff = getEffectiveModel(m.id);
+    const u = calcWorkload(eff, p, { useCache: false, cachePct: 0, pruneK: null });
+    const c = calcWorkload(eff, p, { useCache: p.cacheEnabled, cachePct: p.cachePct, pruneK: null });
+    const moU = u.sessionCost * monthlyMult;
+    const moC = c.sessionCost * monthlyMult;
+    const over = moU > p.budget;
+    const badge = over
+      ? `<span class="badge b-red">Over (+$${fmtInt(moU - p.budget)})</span>`
+      : `<span class="badge b-green">OK</span>`;
+    const cls = m.id === p.modelId ? ' class="selected-row"' : '';
+    return `<tr data-model-id="${escapeHtml(m.id)}"${cls}>
+      <td><strong>${escapeHtml(m.name)}</strong> <span style="color:var(--muted);font-size:0.78rem;">${escapeHtml(m.provider)}</span></td>
+      <td class="num-cell">$${eff.input.toFixed(2)}</td>
+      <td class="num-cell">$${eff.output.toFixed(2)}</td>
+      <td class="num-cell">${fmtUsd(u.sessionCost)}</td>
+      <td class="num-cell"><strong>${fmtUsd(moU)}</strong></td>
+      <td class="num-cell" style="color:var(--green);">${fmtUsd(moC)}</td>
+      <td class="num-cell">${u.multiplier.toFixed(1)}×</td>
+      <td>${badge}</td>
+    </tr>`;
+  }).join('');
+
+  tbody.querySelectorAll('tr[data-model-id]').forEach((row) => {
+    row.addEventListener('click', () => {
+      document.getElementById('modelSelect').value = row.dataset.modelId;
+      renderAll();
+    });
+  });
+}
+
+function bindSyncPair(rangeId, numId) {
+  const rangeEl = document.getElementById(rangeId);
+  const numEl = document.getElementById(numId);
+  rangeEl.addEventListener('input', () => {
+    numEl.value = rangeEl.value;
+    renderAll();
+  });
+  numEl.addEventListener('input', () => {
+    const v = Number(numEl.value);
+    if (Number.isFinite(v)) {
+      rangeEl.value = String(Math.min(Number(rangeEl.max), Math.max(Number(rangeEl.min), v)));
+    }
+    renderAll();
+  });
+}
+
+// Populate model selector
+const modelSelect = document.getElementById('modelSelect');
+modelSelect.innerHTML = MODELS.map((m) =>
+  `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)} — $${m.input.toFixed(2)} in / $${m.output.toFixed(2)} out</option>`
+).join('');
+
+// Bind controls
+bindSyncPair('turnsRange', 'turnsNum');
+bindSyncPair('sysRange', 'sysNum');
+bindSyncPair('userRange', 'userNum');
+bindSyncPair('asstRange', 'asstNum');
+bindSyncPair('sessionsRange', 'sessionsNum');
+bindSyncPair('daysRange', 'daysNum');
+bindSyncPair('cachePctRange', 'cachePctNum');
+bindSyncPair('pruneRange', 'pruneNum');
+
+modelSelect.addEventListener('change', renderAll);
+document.getElementById('budgetNum').addEventListener('input', renderAll);
+document.getElementById('cacheToggle').addEventListener('change', renderAll);
+document.getElementById('customInRate').addEventListener('input', renderAll);
+document.getElementById('customOutRate').addEventListener('input', renderAll);
+
+document.querySelectorAll('[data-cache]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.getElementById('cacheToggle').checked = true;
+    document.getElementById('cachePctNum').value = btn.dataset.cache;
+    document.getElementById('cachePctRange').value = btn.dataset.cache;
+    renderAll();
+  });
+});
+
+// Init
+renderAll();
+</script>
+</body>
+</html>
