@@ -3,11 +3,14 @@
 > Engineering benchmarks and pure-HTTP automation guides on AI Search (GEO), /llms.txt, remote MCP servers, B2B company enrichment, and n8n workflows.
 
 ## Articles
+- [How to Block AI Training Crawlers Without Disappearing from ChatGPT Search & Perplexity (RFC-9309 Guide)](https://zane-l.github.io/posts/robots-txt-ai-training-vs-ai-search-rfc9309.html): An RFC-9309 engineering walkthrough for separating AI training opt-outs (GPTBot, CCBot) from live AI search citation crawlers (OAI-SearchBot, PerplexityBot, Claude-SearchBot).
 - [Building a Pure-HTTP Agency Outbound Pipeline with n8n, MCP & Zero LLM Token Spend](https://zane-l.github.io/posts/automated-agency-outbound-n8n-mcp-pipeline.html): Step-by-step architecture for a 5-node n8n workflow that audits prospects for SEO/AI Search flaws, filters actionable leads, and enriches verified decision-makers with zero headless Chrome.
 - [I Audited 5,000 Live Websites for AI Search (GEO) Readiness: Real Numbers on /llms.txt, Accidental ChatGPT Blocks & Empty JS Shells](https://zane-l.github.io/posts/5000-websites-ai-search-geo-benchmark.html): Empirical pure-HTTP benchmark across 5,000 live domains measuring /llms.txt adoption, RFC-9309 AI citation bot blocks, empty SPA shells, verified broken links, and security headers.
 
 ## Free Interactive Browser Tools
 - [AI Search (GEO) Crawler Checker & /llms.txt Generator](https://zane-l.github.io/tools/ai-search-checker.html): 100% client-side RFC-9309 robots.txt evaluator for 19 bots plus /llms.txt validator and generator.
+- [JSON-LD Schema Generator & Validator](https://zane-l.github.io/tools/json-ld-schema-generator.html): 100% client-side Schema.org generator and validator for Organization, OnlineStore, Product, FAQPage, and SoftwareApplication.
+- [Multi-Turn AI Token Cost & API Bill Calculator](https://zane-l.github.io/tools/ai-token-cost-calculator.html): 100% client-side multi-turn token snowball calculator with Prompt Caching discounts, sliding-window pruning, and cross-model comparison (Claude, GPT-4o/4.1, Gemini 2.5, DeepSeek).
 
 ## Services & Done-For-You Briefs
 - [AI Visibility Briefs & White-Label Growth Intelligence](https://zane-l.github.io/services/): Zero-subscription one-off Shopify & DTC store packs ($49 Quick Fix Brief, $149 Full Fix Pack + 5-Competitor Price & Stockout Brief) and recurring AI Growth & Competitor Intelligence retainers ($299/mo Growth Brand, $999/mo Multi-Brand/Scale, $1,500+/mo Agency White-Label).
