@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Block AI Training Crawlers Without Disappearing from ChatGPT Search &amp; Perplexity (RFC-9309 Guide) | Zane L</title>
+<meta name="description" content="An RFC-9309 engineering walkthrough for separating AI training opt-outs (GPTBot, CCBot) from live AI search citation crawlers (OAI-SearchBot, PerplexityBot, Claude-SearchBot).">
+<link rel="canonical" href="https://zane-l.github.io/posts/robots-txt-ai-training-vs-ai-search-rfc9309.html">
+<link rel="alternate" type="application/rss+xml" title="Zane L Engineering Blog RSS" href="https://zane-l.github.io/feed.xml">
+<meta property="og:title" content="How to Block AI Training Crawlers Without Disappearing from ChatGPT Search &amp; Perplexity (RFC-9309 Guide) | Zane L">
+<meta property="og:description" content="An RFC-9309 engineering walkthrough for separating AI training opt-outs (GPTBot, CCBot) from live AI search citation crawlers (OAI-SearchBot, PerplexityBot, Claude-SearchBot).">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://zane-l.github.io/posts/robots-txt-ai-training-vs-ai-search-rfc9309.html">
+<style>
+:root { --bg: #0f172a; --surface: #1e293b; --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.68; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: baseline; }
+.brand { font-size: 1.2rem; font-weight: 700; color: #f8fafc; }
+nav a { margin-left: 16px; color: var(--muted); font-size: 0.92rem; }
+nav a:first-child { margin-left: 0; }
+h1 { font-size: 1.9rem; line-height: 1.28; margin: 0 0 12px; color: #f8fafc; }
+h2 { margin-top: 34px; font-size: 1.38rem; color: #f8fafc; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+h3 { margin-top: 24px; font-size: 1.12rem; color: #e2e8f0; }
+.meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; margin-bottom: 18px; }
+.card h2 { border: 0; margin: 0 0 8px; padding: 0; font-size: 1.25rem; }
+.card p { margin: 0 0 10px; color: #cbd5e1; }
+pre { background: #020617; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: 0.88rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; background: rgba(51,65,85,0.55); padding: 2px 5px; border-radius: 4px; }
+pre code { background: none; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; }
+th { background: var(--surface); color: #f8fafc; }
+ul { padding-left: 22px; }
+li { margin-bottom: 6px; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 28px 0; }
+footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Block AI Training Crawlers Without Disappearing from ChatGPT Search & Perplexity (RFC-9309 Guide)","description":"An RFC-9309 engineering walkthrough for separating AI training opt-outs (GPTBot, CCBot) from live AI search citation crawlers (OAI-SearchBot, PerplexityBot, Claude-SearchBot).","datePublished":"2026-12-26","author":{"@type":"Person","name":"Zane L","url":"https://apify.com/zane_l"},"mainEntityOfPage":"https://zane-l.github.io/posts/robots-txt-ai-training-vs-ai-search-rfc9309.html","keywords":"seo, webdev, ai, mcp"}</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://zane-l.github.io/">Zane L · Engineering Notes</a>
+    <nav>
+      <a href="https://zane-l.github.io/">Articles</a>
+      <a href="https://zane-l.github.io/services/">Services</a>
+      <a href="https://zane-l.github.io/tools/ai-search-checker.html">Free GEO Tool</a>
+      <a href="https://apify.com/zane_l" target="_blank" rel="noopener noreferrer">Apify Store</a>
+      <a href="https://ko-fi.com/zaneailab" target="_blank" rel="noopener noreferrer">Ko-fi Shop</a>
+      <a href="https://github.com/Zane-L/ai-search-geo-b2b-mcp-kit" target="_blank" rel="noopener noreferrer">MCP/n8n Kit</a>
+      <a href="https://zane-l.github.io/feed.xml">RSS</a>
+    </nav>
+  </header>
+  <main>
+<article>
+<h1>How to Block AI Training Crawlers Without Disappearing from ChatGPT Search &amp; Perplexity (RFC-9309 Guide)</h1>
+<div class="meta">Published 2026-12-26 · Tags: seo, webdev, ai, mcp</div>
+<p>When we ran a pure-HTTP audit across <strong>5,000 live domains</strong> in our <a href="https://zane-l.github.io/posts/5000-websites-ai-search-geo-benchmark.html" target="_blank" rel="noopener noreferrer">AI Search (GEO) Readiness Benchmark</a>, <strong>92 out of 2,541 active, non-WAF-blocked websites</strong> had the exact same self-inflicted bug: they left <code>Googlebot</code> completely open, yet accidentally blocked live AI search citation crawlers in <code>robots.txt</code>.</p>
+<p>In almost every case, engineering or legal teams wanted to opt out of <strong>AI model training</strong> (<code>GPTBot</code>, <code>CCBot</code>). Instead, they copied a generic blocklist, misunderstood <strong>RFC 9309</strong> group-matching rules, and locked out <strong>real-time retrieval and citation bots</strong> (<code>OAI-SearchBot</code>, <code>ChatGPT-User</code>, <code>PerplexityBot</code>, <code>Claude-SearchBot</code>, <code>Claude-User</code>) that power live answers and referral links.</p>
+<p>Here is the copy-paste <code>robots.txt</code> fix, followed by the exact RFC-9309 parsing rules and verification script you need so your configuration does what you actually intended.</p>
+<h2>The Copy-Paste Production <code>robots.txt</code> Template</h2>
+<p>If your goal is to allow traditional search engines <strong>and</strong> live AI search citations while opting out of bulk AI training crawls, keep those user-agent groups explicitly separated:</p>
+<pre><code class="lang-txt"># Default policy for standard crawlers
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+Disallow: /checkout/
+
+# 1. Explicitly allow live AI Search &amp; citation fetchers
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+Disallow: /checkout/
+
+# 2. Opt out of bulk AI training crawlers separately
+User-agent: GPTBot
+User-agent: CCBot
+User-agent: Google-Extended
+Disallow: /
+
+Sitemap: https://yourdomain.com/sitemap.xml</code></pre>
+<p>Notice the repeated <code>Disallow: /admin/</code> lines inside the AI search group. That repetition is not clutter — <strong>RFC 9309 requires it</strong>, and skipping it is one of the most common <code>robots.txt</code> bugs in production.</p>
+<h2>AI Training Crawlers vs. AI Search Citation Crawlers</h2>
+<p>Treating &quot;AI bots&quot; as a single monolith breaks discovery. Modern AI platforms separate offline pre-training scrapers from live search indexers and user-triggered retrieval agents:</p>
+<table><thead><tr><th>Bot User-Agent</th><th>Role</th><th>What Happens If You <code>Disallow: /</code></th></tr></thead><tbody><tr><td><strong><code>GPTBot</code></strong></td><td>OpenAI training crawler</td><td>Opts pages out of OpenAI training corpora without removing live search</td></tr><tr><td><strong><code>CCBot</code></strong></td><td>Common Crawl dataset</td><td>Opts out of public Common Crawl snapshots used across open datasets</td></tr><tr><td><strong><code>Google-Extended</code></strong></td><td>Google Gemini training token</td><td>Signals training opt-out without blocking <code>Googlebot</code> web search indexing</td></tr><tr><td><strong><code>OAI-SearchBot</code></strong></td><td>ChatGPT Search indexing</td><td>Pages drop out of ChatGPT Search results and linked citations</td></tr><tr><td><strong><code>ChatGPT-User</code></strong></td><td>User-triggered live fetch</td><td>Assistant cannot fetch live docs/pricing when a user pastes or triggers a lookup</td></tr><tr><td><strong><code>PerplexityBot</code></strong></td><td>Perplexity search index</td><td>Reduces or eliminates direct page retrieval and citation snippets</td></tr><tr><td><strong><code>Claude-SearchBot</code></strong></td><td>Claude search indexing</td><td>Excludes your domain from Claude web search retrieval</td></tr><tr><td><strong><code>Claude-User</code></strong></td><td>User-triggered Claude fetch</td><td>Blocks real-time page reads during user-initiated queries</td></tr></tbody></table>
+<h2>4 RFC-9309 Traps That Silently Break Your <code>robots.txt</code></h2>
+<p><a href="https://www.rfc-editor.org/rfc/rfc9309" target="_blank" rel="noopener noreferrer">RFC 9309</a> (the formal Robots Exclusion Protocol standard) is deceptively strict. Most accidental AI search blocks come from one of four parser behaviors:</p>
+<h3>Trap 1: Assuming <code>User-agent: *</code> Rules Merge Into Named Groups</h3>
+<p>Under RFC 9309 Section 2.2.1, a crawler matches <strong>only the most specific <code>User-agent</code> group</strong> whose product token matches its user-agent string (case-insensitively). It falls back to <code>User-agent: *</code> <strong>only if no specific group matches</strong>.</p>
+<p>Consider what happens if a developer writes:</p>
+<pre><code class="lang-txt">User-agent: *
+Disallow: /private/
+
+User-agent: PerplexityBot
+Allow: /docs/</code></pre>
+<p>Because <code>PerplexityBot</code> now has its own explicit group, it <strong>completely ignores</strong> <code>Disallow: /private/</code> from the <code>*</code> group. Conversely, if a wildcard security rule appears in <code>User-agent: *</code> with <code>Disallow: /</code> (common on staging subdomains or strict firewalls) and you only add <code>Allow: /</code> for <code>Googlebot</code>, <code>OAI-SearchBot</code> inherits the wildcard <code>Disallow: /</code> and disappears from AI search.</p>
+<h3>Trap 2: Confusing Longest-Match Precedence (<code>Allow</code> vs. <code>Disallow</code>)</h3>
+<p>RFC 9309 Section 2.2.2 does <strong>not</strong> evaluate rules top-to-bottom. It picks the matching rule with the <strong>longest character path</strong>. If <code>Allow</code> and <code>Disallow</code> tie in length, <strong><code>Allow</code> wins</strong>.</p>
+<pre><code class="lang-txt"># Broken mental model: top-to-bottom does NOT apply
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /blog/drafts/
+Allow: /blog/drafts/preview.html</code></pre>
+<p>Here <code>/blog/drafts/preview.html</code> beats <code>/blog/drafts/</code>, which beats <code>/</code>. Appending <code>Disallow: /</code> below <code>Allow: /</code> has the exact same length (<code>1</code>), so <code>Allow: /</code> still wins—catching teams off guard when they append rules instead of replacing them.</p>
+<h3>Trap 3: Breaking a Group With a Blank Line</h3>
+<p>In RFC 9309, blank lines separate groups. Adding a blank line between two <code>User-agent:</code> directives creates an empty first group with zero rules, which parsers treat as unrestricted <code>Allow: /</code>:</p>
+<pre><code class="lang-txt"># BUG: Blank line detaches GPTBot from Disallow: /
+User-agent: GPTBot
+
+User-agent: CCBot
+Disallow: /</code></pre>
+<p>Keep consecutive <code>User-agent:</code> lines adjacent with <strong>zero blank lines</strong> above their <code>Allow</code>/<code>Disallow</code> block.</p>
+<h3>Trap 4: Non-2xx Status Codes on <code>/robots.txt</code></h3>
+<p>RFC 9309 Section 2.3.1 treats <code>5xx</code> responses on <code>/robots.txt</code> as a <strong>full crawl halt</strong>, whereas <code>4xx</code> responses (including <code>404</code>) default to <strong>unrestricted allow</strong>—unless your edge WAF intercepts bot user-agents with a <code>403</code> challenge page. Serve <code>/robots.txt</code> as <code>HTTP 200</code> (<code>text/plain; charset=utf-8</code>) directly without triggering anti-bot protections.</p>
+<h2>Copy-Paste Node.js RFC-9309 Self-Test Script</h2>
+<p>Before deploying a <code>robots.txt</code> change, run a quick zero-dependency check against your local file or live origin. Save this as <code>check-robots.mjs</code> (Node 18+):</p>
+<pre><code class="lang-javascript">const url = process.argv[2] || 'https://yourdomain.com/robots.txt';
+const bots = ['Googlebot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Claude-SearchBot', 'GPTBot', 'CCBot'];
+
+function parseRobots(text) {
+  const groups = [];
+  let current = null;
+  let seenRule = false;
+  for (const rawLine of text.replace(/\r\n/g, '\n').split('\n')) {
+    const line = rawLine.split('#')[0].trim();
+    if (!line) {
+      current = null;
+      seenRule = false;
+      continue;
+    }
+    const idx = line.indexOf(':');
+    if (idx === -1) continue;
+    const key = line.slice(0, idx).trim().toLowerCase();
+    const val = line.slice(idx + 1).trim();
+    if (key === 'user-agent') {
+      if (!current || seenRule) {
+        current = { agents: [], rules: [] };
+        groups.push(current);
+        seenRule = false;
+      }
+      current.agents.push(val.toLowerCase());
+    } else if ((key === 'allow' || key === 'disallow') &amp;&amp; current) {
+      seenRule = true;
+      current.rules.push({ type: key, path: val });
+    }
+  }
+  return groups;
+}
+
+function isAllowed(groups, bot, targetPath = '/') {
+  const token = bot.toLowerCase();
+  const specific = groups.filter((g) =&gt; g.agents.some((a) =&gt; a !== '*' &amp;&amp; token.includes(a)));
+  const matched = specific.length ? specific : groups.filter((g) =&gt; g.agents.includes('*'));
+  let best = { len: -1, type: 'allow' };
+  for (const g of matched) {
+    for (const r of g.rules) {
+      if (!r.path) continue;
+      if (targetPath.startsWith(r.path.replace(/\*$/, ''))) {
+        if (r.path.length &gt; best.len || (r.path.length === best.len &amp;&amp; r.type === 'allow')) {
+          best = { len: r.path.length, type: r.type };
+        }
+      }
+    }
+  }
+  return best.type === 'allow';
+}
+
+const text = await (await fetch(url)).text();
+const groups = parseRobots(text);
+console.table(bots.map((bot) =&gt; ({ bot, rootAllowed: isAllowed(groups, bot, '/') })));</code></pre>
+<p>Run it with <code>node check-robots.mjs https://yourdomain.com/robots.txt</code> and verify that <code>OAI-SearchBot</code>, <code>PerplexityBot</code>, and <code>Claude-SearchBot</code> report <code>true</code> while <code>GPTBot</code> and <code>CCBot</code> report <code>false</code>.</p>
+<h2>Automate Continuous Auditing Across Domains (MCP &amp; n8n)</h2>
+<p>Checking one <code>robots.txt</code> manually takes a minute; checking <strong>dozens of client domains, SaaS docs subdomains, or outbound prospect lists</strong> every week requires automation—alongside <code>/llms.txt</code> validation, raw-HTML word-count checks (to catch empty JS shells), and broken-link verification.</p>
+<p>We packaged our pure-HTTP RFC-9309 matrix (covering 19 search and AI bots) inside <strong><a href="https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp" target="_blank" rel="noopener noreferrer">SEO &amp; AI Search (GEO) Auditor MCP</a></strong> (see also the pre-configured <strong><a href="https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp/examples/chatgpt-perplexity-robots-txt-checker" target="_blank" rel="noopener noreferrer">ChatGPT &amp; Perplexity robots.txt Checker</a></strong> example). It runs in 512MB containers with no headless Chrome and <code>$0</code> billing on unreachable domains, and outputs a ready-to-paste <code>robots.txt</code> patch whenever it detects an accidental AI search block.</p>
+<h3>10-Second Remote MCP Setup (Claude Desktop / Cursor)</h3>
+<pre><code class="lang-json">{
+  &quot;mcpServers&quot;: {
+    &quot;seo-geo-auditor&quot;: {
+      &quot;type&quot;: &quot;http&quot;,
+      &quot;url&quot;: &quot;https://mcp.apify.com/?tools=zane_l/seo-geo-ai-visibility-auditor-mcp&quot;
+    }
+  }
+}</code></pre>
+<p>If you are building an agency audit-to-outbound workflow, pair it with <strong><a href="https://apify.com/zane_l/b2b-company-enricher-mcp" target="_blank" rel="noopener noreferrer">B2B Company Enricher MCP</a></strong> and our 3 free n8n workflow templates in <strong><a href="https://github.com/Zane-L/ai-search-geo-b2b-mcp-kit" target="_blank" rel="noopener noreferrer">Zane-L/ai-search-geo-b2b-mcp-kit</a></strong> so every domain flagged with a <code>robots.txt</code> AI search block automatically gets enriched with sales-safe decision-maker contacts and a ready-to-send fix snippet.</p>
+<h2>Test Locally or Order a Done-For-You Fix Brief</h2>
+<ul><li><strong>Free browser self-check (zero sign-up):</strong> Test any <code>robots.txt</code> and generate a clean <code>/llms.txt</code> in seconds at <strong><a href="https://zane-l.github.io/tools/ai-search-checker.html" target="_blank" rel="noopener noreferrer">AI Search (GEO) Crawler Checker</a></strong>.</li><li><strong>Prefer copy-paste fixes without building a pipeline?</strong> Order a zero-subscription <strong><a href="https://ko-fi.com/c/cb79c22fac" target="_blank" rel="noopener noreferrer">Quick AI Visibility Brief ($49)</a></strong>, a <strong><a href="https://ko-fi.com/c/5b8f79e6dc" target="_blank" rel="noopener noreferrer">Full Fix Pack + 5-Competitor Brief ($149)</a></strong>, or explore weekly monitoring at <strong><a href="https://zane-l.github.io/services/" target="_blank" rel="noopener noreferrer">zane-l.github.io/services/</a></strong>.</li><li><strong>Want the full automation pack?</strong> Grab the <strong><a href="https://ko-fi.com/s/bd93bcbed6" target="_blank" rel="noopener noreferrer">10-in-1 n8n + MCP Agency Pack ($29)</a></strong> or <strong><a href="https://ko-fi.com/s/f50a425b69" target="_blank" rel="noopener noreferrer">AI Code Guard Pro ($19)</a></strong>.</li></ul>
+</article>
+  </main>
+  <footer>
+    Pure-HTTP web data APIs, AI Search (GEO) benchmarks, MCP servers &amp; n8n automation by <a href="https://apify.com/zane_l" target="_blank" rel="noopener noreferrer">Zane L</a>.
+    &nbsp;·&nbsp; Support: <a href="mailto:lzw6006@gmail.com">lzw6006@gmail.com</a><br>
+    <a href="https://zane-l.github.io/services/">Services</a>
+    &nbsp;·&nbsp; <a href="https://ko-fi.com/zaneailab" target="_blank" rel="noopener noreferrer">Ko-fi Checkout</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/privacy.html">Privacy Policy</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/terms.html">Terms &amp; Refunds</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/llms.txt">llms.txt</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/sitemap.xml">sitemap.xml</a>
+  </footer>
+</div>
+</body>
+</html>
