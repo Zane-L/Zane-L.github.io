@@ -9,6 +9,9 @@
 ## Free Interactive Browser Tools
 - [AI Search (GEO) Crawler Checker & /llms.txt Generator](https://zane-l.github.io/tools/ai-search-checker.html): 100% client-side RFC-9309 robots.txt evaluator for 19 bots plus /llms.txt validator and generator.
 
+## Services & Done-For-You Briefs
+- [AI Visibility Briefs & White-Label Growth Intelligence](https://zane-l.github.io/services/): Zero-subscription one-off Shopify & DTC store packs ($49 Quick Fix Brief, $149 Full Fix Pack + 5-Competitor Price & Stockout Brief) and recurring AI Growth & Competitor Intelligence retainers ($299/mo Growth Brand, $999/mo Multi-Brand/Scale, $1,500+/mo Agency White-Label).
+
 ## Published Apify Store Actors & Standby MCP Servers
 - [SEO & AI Search (GEO) Auditor MCP](https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp): 4-pillar SEO + 19-bot AI Search matrix, verified broken links, white-label reports & auto-validated fixes.
 - [B2B Company Enricher MCP](https://apify.com/zane_l/b2b-company-enricher-mcp): Verified emails, paired executive LinkedIn profiles, live ATS jobs, 115+ tech stacks & DNS email health.
