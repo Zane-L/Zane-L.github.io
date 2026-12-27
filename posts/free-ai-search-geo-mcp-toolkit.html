@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Free AI Search (GEO), Unit Economics &amp; MCP Toolkit: 10 Client-Side Utilities + 3 Pure-HTTP Servers | Zane L</title>
+<meta name="description" content="How we built a zero-login, client-side browser toolkit (4 live now, expanding to 10), a mobile-first /stack/ hub, and 3 pure-HTTP Apify Standby MCP servers for SEO/GEO engineers, B2B teams, and Shopify brands.">
+<link rel="canonical" href="https://zane-l.github.io/posts/free-ai-search-geo-mcp-toolkit.html">
+<link rel="alternate" type="application/rss+xml" title="Zane L Engineering Blog RSS" href="https://zane-l.github.io/feed.xml">
+<meta property="og:title" content="The Free AI Search (GEO), Unit Economics &amp; MCP Toolkit: 10 Client-Side Utilities + 3 Pure-HTTP Servers | Zane L">
+<meta property="og:description" content="How we built a zero-login, client-side browser toolkit (4 live now, expanding to 10), a mobile-first /stack/ hub, and 3 pure-HTTP Apify Standby MCP servers for SEO/GEO engineers, B2B teams, and Shopify brands.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://zane-l.github.io/posts/free-ai-search-geo-mcp-toolkit.html">
+<style>
+:root { --bg: #0f172a; --surface: #1e293b; --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.68; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: baseline; }
+.brand { font-size: 1.2rem; font-weight: 700; color: #f8fafc; }
+nav a { margin-left: 16px; color: var(--muted); font-size: 0.92rem; }
+nav a:first-child { margin-left: 0; }
+h1 { font-size: 1.9rem; line-height: 1.28; margin: 0 0 12px; color: #f8fafc; }
+h2 { margin-top: 34px; font-size: 1.38rem; color: #f8fafc; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+h3 { margin-top: 24px; font-size: 1.12rem; color: #e2e8f0; }
+.meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; margin-bottom: 18px; }
+.card h2 { border: 0; margin: 0 0 8px; padding: 0; font-size: 1.25rem; }
+.card p { margin: 0 0 10px; color: #cbd5e1; }
+pre { background: #020617; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: 0.88rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; background: rgba(51,65,85,0.55); padding: 2px 5px; border-radius: 4px; }
+pre code { background: none; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.92rem; }
+th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; }
+th { background: var(--surface); color: #f8fafc; }
+ul { padding-left: 22px; }
+li { margin-bottom: 6px; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 28px 0; }
+footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The Free AI Search (GEO), Unit Economics & MCP Toolkit: 10 Client-Side Utilities + 3 Pure-HTTP Servers","description":"How we built a zero-login, client-side browser toolkit (4 live now, expanding to 10), a mobile-first /stack/ hub, and 3 pure-HTTP Apify Standby MCP servers for SEO/GEO engineers, B2B teams, and Shopify brands.","datePublished":"2026-12-27","author":{"@type":"Person","name":"Zane L","url":"https://apify.com/zane_l"},"mainEntityOfPage":"https://zane-l.github.io/posts/free-ai-search-geo-mcp-toolkit.html","keywords":"mcp, seo, ai, webdev"}</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://zane-l.github.io/">Zane L · Engineering Notes</a>
+    <nav>
+      <a href="https://zane-l.github.io/">Articles</a>
+      <a href="https://zane-l.github.io/services/">Services</a>
+      <a href="https://zane-l.github.io/stack/">Stack Hub</a>
+      <a href="https://zane-l.github.io/tools/ai-search-checker.html">Free GEO Tool</a>
+      <a href="https://apify.com/zane_l" target="_blank" rel="noopener noreferrer">Apify Store</a>
+      <a href="https://ko-fi.com/zaneailab" target="_blank" rel="noopener noreferrer">Ko-fi Shop</a>
+      <a href="https://github.com/Zane-L/ai-search-geo-b2b-mcp-kit" target="_blank" rel="noopener noreferrer">MCP/n8n Kit</a>
+      <a href="https://zane-l.github.io/feed.xml">RSS</a>
+    </nav>
+  </header>
+  <main>
+<article>
+<h1>The Free AI Search (GEO), Unit Economics &amp; MCP Toolkit: 10 Client-Side Utilities + 3 Pure-HTTP Servers</h1>
+<div class="meta">Published 2026-12-27 · Tags: mcp, seo, ai, webdev</div>
+<p>When we published our <a href="https://zane-l.github.io/posts/5000-websites-ai-search-geo-benchmark.html?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">5,000-site AI Search (GEO) Readiness Benchmark</a>, <strong>92 out of 2,541 active, non-WAF-blocked websites</strong> accidentally blocked live AI search citation crawlers in <code>robots.txt</code>, <strong>209</strong> shipped empty JavaScript SPA shells with fewer than 65 visible words in raw HTML, <strong>93</strong> carried <code>167</code> verified broken links, and only <strong>562 (22.1%)</strong> served <code>/llms.txt</code>.</p>
+<p>Yet when developers and Shopify operators clicked through to fix those gaps, they hit an unnecessary wall: almost every tool on the web demanded an account signup, a credit card trial, or a heavy browser extension just to check one <code>robots.txt</code>, generate one JSON-LD block, or calculate multi-turn LLM token costs.</p>
+<p>So we built a zero-signup, strictly client-side browser toolkit paired with a mobile-first short-link hub and three pure-HTTP Apify Standby MCP servers — designed so you can solve single-site tasks in seconds in the browser and scale batch workflows over MCP or n8n without headless Chrome.</p>
+<h2>1. The <code>/stack/</code> Hub: Solving Broken Attribution on Mobile &amp; Shorts</h2>
+<p>Short-form developer videos and social feeds share one painful UX constraint: clickable links are restricted inside video descriptions and comments. Viewers watching a 45-second breakdown on mobile need <strong>one short, memorable URL</strong> they can type or tap once to reach every tool, config, and example.</p>
+<p>That is why we launched the <strong><a href="https://zane-l.github.io/stack/?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">Zane AI Lab Quick Stack Hub (<code>/stack/</code>)</a></strong> — a static, dark-mode-first directory hosted at zero infrastructure cost on GitHub Pages. It groups four layers on one screen:</p>
+<ul><li><strong>Zero-signup browser utilities</strong> for instant single-domain diagnosis and unit-economics math.</li><li><strong>One-off briefs and automation packs</strong> without forced recurring subscriptions.</li><li><strong>Three pure-HTTP Apify Standby MCP servers</strong> with pre-verified <code>/examples/</code> landing pages.</li><li><strong>Automatic UTM attribution pass-through</strong>: appending <code>?v=VIDEO_ID</code> (or <code>?src=LABEL</code>) dynamically tags every outbound card with <code>utm_content</code>, so creators and operators always know which piece of content drove a tool run or workflow clone.</li></ul>
+<h2>2. Inside Our 10-Tool Client-Side Toolkit Expansion (4 Live, 6 Rolling Out)</h2>
+<p>Every utility runs <strong>100% inside the browser</strong> using plain HTML, CSS, and vanilla JavaScript. Nothing is uploaded to a third-party server, no API keys are required, and every page exports clean copy-paste Markdown, JSON, or HTML.</p>
+<h3>Live Right Now (4 Production Tools)</h3>
+<p>1. <strong><a href="https://zane-l.github.io/tools/ai-search-checker.html?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">AI Search (GEO) Crawler Checker &amp; <code>/llms.txt</code> Generator</a></strong> — Evaluates any <code>robots.txt</code> against RFC-9309 precedence rules for 19 search and AI bots (separating offline training opt-outs like <code>GPTBot</code>/<code>CCBot</code> from live citation crawlers like <code>OAI-SearchBot</code>/<code>PerplexityBot</code>/<code>Claude-SearchBot</code>), validates existing <code>/llms.txt</code> files, and outputs copy-paste patch blocks. 2. <strong><a href="https://zane-l.github.io/tools/shopify-margin-calculator.html?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">Shopify &amp; DTC Net Margin, ROAS &amp; Break-Even CPA Calculator</a></strong> — Models true unit economics across COGS, 3PL shipping, payment fees, return rates, and 6 store presets. Includes a 10%–20% competitor discount matrix showing how steep promos shift your break-even ROAS and CPA, plus one-click Markdown brief export. 3. <strong><a href="https://zane-l.github.io/tools/json-ld-schema-generator.html?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">JSON-LD Schema Generator &amp; Live Validator</a></strong> — Generates and syntax-validates structured data for <code>Organization</code>, <code>OnlineStore</code>, <code>Product</code>, <code>FAQPage</code>, and <code>SoftwareApplication</code>, ready to drop into <code>&lt;script type=&quot;application/ld+json&quot;&gt;</code> tags without trailing-comma errors. 4. <strong><a href="https://zane-l.github.io/tools/ai-token-cost-calculator.html?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">Multi-Turn AI Token Cost &amp; API Bill Calculator</a></strong> — Visualizes the quadratic context snowball across multi-turn agent loops, compares Prompt Caching discounts and sliding-window pruning strategies, and benchmarks per-run costs across Claude, GPT-4o/4.1, Gemini 2.5, and DeepSeek models.</p>
+<h3>Next 6 Utilities in the 10-Tool Suite Roadmap</h3>
+<p>To complete our <strong>10-tool pure-frontend suite</strong> linked from <strong><a href="https://zane-l.github.io/stack/?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer"><code>/stack/</code></a></strong>, we are rolling out six focused companion calculators and validators on the same zero-upload client-side architecture:</p>
+<p>| # | Planned Utility | Core Problem Solved | Status | | :-: | :--- | :--- | :---: | | 5 | <strong>RFC-9309 <code>robots.txt</code> Diff &amp; Patch Builder</strong> | Visually compare before/after bot access rules before pushing to production | Rolling out via <code>/stack/</code> | | 6 | <strong>HTTP Security &amp; Crawler Header Checker</strong> | Inspect CSP, HSTS, X-Robots-Tag, and accidental <code>noindex</code> header flags | Rolling out via <code>/stack/</code> | | 7 | <strong>UTM Campaign Link &amp; Attribution Matrix Builder</strong> | Generate consistent <code>utm_source</code>/<code>utm_medium</code>/<code>utm_campaign</code> links with CSV export | Rolling out via <code>/stack/</code> | | 8 | <strong>SPF / DMARC / MX Cold-Email Health Planner</strong> | Validate policy strings (<code>p=quarantine</code>/<code>p=reject</code>) before outbound campaigns | Rolling out via <code>/stack/</code> | | 9 | <strong>Freelance / Agency Retainer Quote Calculator</strong> | Price white-label GEO audits and recurring monitoring margins accurately | Rolling out via <code>/stack/</code> | | 10 | <strong>Prompt Caching &amp; Context Window Break-Even Estimator</strong> | Decide exact cache TTL and turn depth where prompt caching beats raw input billing | Rolling out via <code>/stack/</code> |</p>
+<h2>3. Scaling Beyond Single Sites: 3 Pure-HTTP Apify Standby MCP Servers</h2>
+<p>Browser tools are ideal when checking one domain or modeling one SKU. When you need to audit <strong>50 agency prospects</strong>, enrich <strong>verified decision-makers</strong>, or track <strong>competitor Shopify catalogs weekly</strong>, plug our three 512MB pure-HTTP Apify Standby MCP servers straight into Claude Desktop, Cursor, or n8n. All three run with zero headless Chrome and <code>$0</code> billing on unreachable or invalid domains.</p>
+<table><thead><tr><th>MCP Server</th><th>What It Automates</th><th>Verified Example Landing Page</th></tr></thead><tbody><tr><td><strong><a href="https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">SEO &amp; AI Search (GEO) Auditor MCP</a></strong> (<code>$8/1k</code> tiered)</td><td>4-pillar SEO/GEO audit, 19-bot RFC-9309 matrix, verified broken links, white-label client Markdown reports &amp; validated patches</td><td><strong><a href="https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp/examples/chatgpt-perplexity-robots-txt-checker?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">ChatGPT &amp; Perplexity robots.txt Checker</a></strong> · <strong><a href="https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp/examples/free-llms-txt-draft-generator?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer"><code>llms.txt</code> Draft Generator</a></strong> · <strong><a href="https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp/examples/agency-broken-link-geo-pitch-finder?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">Agency Broken-Link Pitch Finder</a></strong></td></tr><tr><td><strong><a href="https://apify.com/zane_l/b2b-company-enricher-mcp?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">B2B Company Enricher MCP</a></strong> (<code>$7/1k</code> tiered)</td><td>Cloudflare-decoded verified emails, paired executive LinkedIn profiles, live Greenhouse/Lever/Ashby jobs, 115+ tech stacks &amp; DNS health</td><td><strong><a href="https://apify.com/zane_l/b2b-company-enricher-mcp/examples/shopify-dtc-brand-lead-enricher?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">Shopify DTC Brand Lead Enricher</a></strong> · <strong><a href="https://apify.com/zane_l/b2b-company-enricher-mcp/examples/eu-impressum-vat-director-extractor?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">EU Impressum &amp; VAT Extractor</a></strong> · <strong><a href="https://apify.com/zane_l/b2b-company-enricher-mcp/examples/greenhouse-ashby-hiring-radar?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">Greenhouse &amp; Ashby Hiring Radar</a></strong></td></tr><tr><td><strong><a href="https://apify.com/zane_l/shopify-dtc-store-price-radar-mcp?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">Shopify &amp; DTC Store Price Change Radar MCP</a></strong> (<code>$8/1k</code> tiered)</td><td>Public <code>/products.json</code> monitoring, min/median/max pricing, discount &amp; stockout rates, 30+ app stacks &amp; KV diff alerts (<code>265–421ms</code> AWS smoke tests)</td><td>Store overview &amp; API/MCP docs (ID <code>96GJojk7BbrkAQvH3</code>)</td></tr></tbody></table>
+<h3>Copy-Paste 3-Server Remote MCP Config (Claude Desktop / Cursor)</h3>
+<pre><code class="lang-json">{
+  &quot;mcpServers&quot;: {
+    &quot;zane-growth-mcp-stack&quot;: {
+      &quot;type&quot;: &quot;http&quot;,
+      &quot;url&quot;: &quot;https://mcp.apify.com/?tools=zane_l/seo-geo-ai-visibility-auditor-mcp,zane_l/b2b-company-enricher-mcp,zane_l/shopify-dtc-store-price-radar-mcp&quot;
+    }
+  }
+}</code></pre>
+<p>Pair this config with our open n8n workflow templates in <strong><a href="https://github.com/Zane-L/ai-search-geo-b2b-mcp-kit?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">Zane-L/ai-search-geo-b2b-mcp-kit</a></strong> and the architecture walkthrough in our <a href="https://zane-l.github.io/posts/automated-agency-outbound-n8n-mcp-pipeline.html?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">5-node pure-HTTP n8n + MCP outbound guide</a>.</p>
+<h2>4. Bookmark One Link, Skip the Bloat</h2>
+<ul><li><strong>Start free in your browser:</strong> <strong><a href="https://zane-l.github.io/stack/?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">Zane AI Lab Quick Stack Hub (<code>/stack/</code>)</a></strong></li><li><strong>Prefer ready-to-paste agency packs or store briefs?</strong> Compare zero-subscription options at <strong><a href="https://zane-l.github.io/services/?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">zane-l.github.io/services/</a></strong> — including the <strong><a href="https://ko-fi.com/s/bd93bcbed6?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">10-in-1 n8n + MCP Agency Pack ($29)</a></strong>, <strong><a href="https://ko-fi.com/s/f50a425b69?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">AI Code Guard Pro ($19)</a></strong>, and <strong><a href="https://ko-fi.com/c/cb79c22fac?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">Quick AI Visibility Brief ($49)</a></strong>.</li><li><strong>Read the previous deep-dive:</strong> <a href="https://zane-l.github.io/posts/robots-txt-ai-training-vs-ai-search-rfc9309.html?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=day4_toolkit" target="_blank" rel="noopener noreferrer">How to Block AI Training Crawlers Without Disappearing from ChatGPT Search &amp; Perplexity (RFC-9309 Guide)</a>.</li></ul>
+<p>Which single browser calculator or validator would save your team the most time each week? Bookmark <code>/stack/</code> to catch each new release as tools 5 through 10 go live.</p>
+</article>
+  </main>
+  <footer>
+    Pure-HTTP web data APIs, AI Search (GEO) benchmarks, MCP servers &amp; n8n automation by <a href="https://apify.com/zane_l" target="_blank" rel="noopener noreferrer">Zane L</a>.
+    &nbsp;·&nbsp; Support: <a href="mailto:lzw6006@gmail.com">lzw6006@gmail.com</a><br>
+    <a href="https://zane-l.github.io/services/">Services</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/stack/">Stack Hub</a>
+    &nbsp;·&nbsp; <a href="https://ko-fi.com/zaneailab" target="_blank" rel="noopener noreferrer">Ko-fi Checkout</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/privacy.html">Privacy Policy</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/terms.html">Terms &amp; Refunds</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/llms.txt">llms.txt</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/sitemap.xml">sitemap.xml</a>
+  </footer>
+</div>
+</body>
+</html>
