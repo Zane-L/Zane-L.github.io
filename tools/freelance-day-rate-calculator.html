@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Freelance &amp; Agency Day-Rate &amp; Project Quote Calculator | Zane L</title>
+<meta name="description" content="Calculate your sustainable freelance or agency day rate, effective hourly rate, tax &amp; overhead buffer, and 3-tier fixed project quote (Core, Recommended, Rush). 100% browser-side, zero sign-up.">
+<link rel="canonical" href="https://zane-l.github.io/tools/freelance-day-rate-calculator.html">
+<meta property="og:title" content="Free Freelance &amp; Agency Day-Rate &amp; Project Quote Calculator">
+<meta property="og:description" content="Reverse-engineer your real day rate from take-home income, taxes, non-billable sales time, and overhead — plus copy a client-ready 3-tier quote.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zane-l.github.io/tools/freelance-day-rate-calculator.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Free Freelance & Agency Day-Rate & Project Quote Calculator","url":"https://zane-l.github.io/tools/freelance-day-rate-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Client-side calculator for freelance and agency consultants to determine survival day rates, target day rates, effective hourly rates, and 3-tier fixed-fee project quotes.","author":{"@type":"Person","name":"Zane L","url":"https://apify.com/zane_l"}}
+</script>
+<style>
+:root,
+html[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface2: #0b1220;
+  --text: #e2e8f0;
+  --heading: #f8fafc;
+  --body-soft: #cbd5e1;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-dark: #0284c7;
+  --green: #34d399;
+  --green-bg: rgba(16, 185, 129, 0.14);
+  --red: #f87171;
+  --red-bg: rgba(239, 68, 68, 0.14);
+  --amber: #fbbf24;
+  --amber-bg: rgba(245, 158, 11, 0.14);
+  --purple: #a78bfa;
+  --border: #334155;
+  --cta-bg: linear-gradient(135deg, #0c4a6e 0%, #1e293b 70%);
+  --cta-border: #0284c7;
+  --cta-sec-text: #e0f2fe;
+}
+html[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface2: #f1f5f9;
+  --text: #0f172a;
+  --heading: #020617;
+  --body-soft: #334155;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-dark: #0369a1;
+  --green: #059669;
+  --green-bg: rgba(5, 150, 105, 0.12);
+  --red: #dc2626;
+  --red-bg: rgba(220, 38, 38, 0.10);
+  --amber: #b45309;
+  --amber-bg: rgba(217, 119, 6, 0.12);
+  --purple: #6d28d9;
+  --border: #cbd5e1;
+  --cta-bg: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 75%);
+  --cta-border: #0284c7;
+  --cta-sec-text: #0f172a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 28px 20px 64px; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+.brand { font-size: 1.15rem; font-weight: 700; color: var(--heading); }
+.header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+nav a { margin-left: 14px; color: var(--muted); font-size: 0.9rem; }
+nav a:first-child { margin-left: 0; }
+nav a.active { color: var(--accent); font-weight: 600; }
+.theme-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 4px 11px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+.theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+.eyebrow { display: inline-block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); background: var(--green-bg); border: 1px solid rgba(52,211,153,0.35); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+h1 { font-size: 1.95rem; line-height: 1.24; margin: 0 0 10px; color: var(--heading); }
+h2 { font-size: 1.2rem; margin: 0 0 10px; color: var(--heading); }
+h3 { font-size: 1.02rem; margin: 16px 0 6px; color: var(--heading); }
+.lead { color: var(--body-soft); margin: 0 0 22px; font-size: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin-bottom: 18px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1.05fr; gap: 18px; align-items: start; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .field-grid { grid-template-columns: 1fr; } }
+.control { margin-bottom: 10px; }
+.control label { display: block; font-size: 0.81rem; color: var(--body-soft); font-weight: 600; margin-bottom: 4px; }
+.control input, .control select {
+  width: 100%; background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86rem;
+}
+.control select { font-family: inherit; }
+input:focus, select:focus { outline: none; border-color: var(--accent); }
+.mini-presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.chip { background: var(--surface2); border: 1px solid var(--border); color: var(--body-soft); padding: 5px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+.chip:hover, .chip.active { border-color: var(--accent); color: var(--accent); }
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+@media (max-width: 780px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.kpi.ok { border-color: rgba(52,211,153,0.45); }
+.kpi .num { font-size: 1.5rem; font-weight: 800; color: var(--heading); line-height: 1.15; }
+.kpi .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+.kpi .sub { font-size: 0.76rem; margin-top: 5px; font-weight: 600; color: var(--muted); }
+.bar-wrap { margin-top: 12px; }
+.bar-label { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; }
+.stack-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--surface2); border: 1px solid var(--border); }
+.seg-take { background: #10b981; }
+.seg-tax { background: #f59e0b; }
+.seg-ops { background: #0ea5e9; }
+.seg-margin { background: #a78bfa; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 7px; font-size: 0.74rem; color: var(--muted); }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+.quote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+@media (max-width: 640px) { .quote-grid { grid-template-columns: 1fr; } }
+.q-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 13px; }
+.q-card.rec { border-color: var(--accent); background: linear-gradient(180deg, rgba(56,189,248,0.10) 0%, var(--surface2) 70%); }
+.q-label { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.q-card.rec .q-label { color: var(--accent); }
+.q-price { font-size: 1.45rem; font-weight: 800; color: var(--heading); margin: 4px 0; }
+.q-desc { font-size: 0.77rem; color: var(--body-soft); margin: 0; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; align-items: center; }
+.btn { background: var(--accent-dark); color: #fff; border: 0; border-radius: 7px; padding: 8px 14px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.btn:hover { filter: brightness(1.1); }
+.btn-ghost { background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 7px 12px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.status-msg { font-size: 0.82rem; color: var(--green); font-weight: 600; }
+.insight-box { background: var(--surface2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 11px 14px; margin-top: 14px; font-size: 0.84rem; color: var(--body-soft); }
+.cta { background: var(--cta-bg); border: 1px solid var(--cta-border); border-radius: 12px; padding: 22px 24px; margin-top: 22px; }
+.cta p { color: var(--body-soft); margin: 0 0 14px; font-size: 0.94rem; }
+.cta-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-primary { background: #38bdf8; color: #0f172a; padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; display: inline-block; }
+.cta-primary:hover { background: #7dd3fc; text-decoration: none; }
+.cta-sec { border: 1px solid var(--border); background: var(--surface); color: var(--cta-sec-text); padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; display: inline-block; }
+.cta-sec:hover { border-color: var(--accent); text-decoration: none; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86em; background: var(--surface2); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; }
+footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.86rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://zane-l.github.io/">Zane L · Engineering Notes</a>
+    <div class="header-right">
+      <nav>
+        <a href="https://zane-l.github.io/">Articles</a>
+        <a href="https://zane-l.github.io/services/">Services</a>
+        <a href="https://zane-l.github.io/stack/">Stack Hub</a>
+        <a href="https://zane-l.github.io/tools/saas-roi-pricing-calculator.html">SaaS Pricing</a>
+        <a href="https://zane-l.github.io/tools/freelance-day-rate-calculator.html" class="active">Day-Rate Calc</a>
+        <a href="https://apify.com/zane_l" target="_blank" rel="noopener noreferrer">Apify</a>
+        <a href="https://ko-fi.com/zaneailab" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark or light theme">Light mode</button>
+    </div>
+  </header>
+
+  <span class="eyebrow">100% Browser-Side · Zero Sign-Up · Free Consultant Tool</span>
+  <h1>Freelance &amp; Agency Day-Rate &amp; Project Quote Calculator</h1>
+  <p class="lead">Stop underpricing fixed-fee projects by dividing a salary by 2,080 hours. Factor in <strong>taxes, overhead, vacation, non-billable sales time &amp; profit margin</strong> to generate your true day rate and a copy-paste 3-tier client proposal.</p>
+
+  <div class="kpi-row">
+    <div class="kpi ok">
+      <div class="num" id="kpiTargetDay">$0</div>
+      <div class="lbl">Target Day Rate</div>
+      <div class="sub" id="kpiHourly">$0/hr effective</div>
+    </div>
+    <div class="kpi">
+      <div class="num" id="kpiMinDay">$0</div>
+      <div class="lbl">Survival Floor / Day</div>
+      <div class="sub">Zero profit margin</div>
+    </div>
+    <div class="kpi">
+      <div class="num" id="kpiBillDays">0</div>
+      <div class="lbl">Billable Days / Year</div>
+      <div class="sub" id="kpiGrossTarget">$0 annual revenue</div>
+    </div>
+    <div class="kpi ok">
+      <div class="num" id="kpiProjQuote">$0</div>
+      <div class="lbl">Recommended Quote</div>
+      <div class="sub" id="kpiDeposit">50% deposit: $0</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Annual Targets &amp; Project Scope</h2>
+      <div class="mini-presets" id="presetBar">
+        <button class="chip active" type="button" data-preset="dev">Solo AI / Dev</button>
+        <button class="chip" type="button" data-preset="design">Design Studio</button>
+        <button class="chip" type="button" data-preset="seo">SEO / Growth</button>
+        <button class="chip" type="button" data-preset="agency">n8n / MCP Agency</button>
+        <button class="chip" type="button" data-preset="fractional">Fractional CTO</button>
+      </div>
+      <div class="field-grid">
+        <div class="control">
+          <label for="takeHome">Target Net Take-Home ($/yr)</label>
+          <input type="number" id="takeHome" value="110000" min="10000" step="5000">
+        </div>
+        <div class="control">
+          <label for="taxPct">Effective Tax Reserve (%)</label>
+          <input type="number" id="taxPct" value="28" min="0" max="60" step="1">
+        </div>
+        <div class="control">
+          <label for="overhead">Annual Software &amp; Ops ($/yr)</label>
+          <input type="number" id="overhead" value="12000" min="0" step="500">
+        </div>
+        <div class="control">
+          <label for="marginPct">Business Profit Buffer (%)</label>
+          <input type="number" id="marginPct" value="15" min="0" max="60" step="1">
+        </div>
+        <div class="control">
+          <label for="offWeeks">Vacation, Holidays &amp; Sick (wks/yr)</label>
+          <input type="number" id="offWeeks" value="5" min="0" max="20" step="1">
+        </div>
+        <div class="control">
+          <label for="nonBillPct">Non-Billable Admin &amp; Sales (%)</label>
+          <input type="number" id="nonBillPct" value="30" min="0" max="75" step="1">
+        </div>
+        <div class="control">
+          <label for="hrsDay">Billable Hours / Day</label>
+          <input type="number" id="hrsDay" value="7" min="1" max="12" step="0.5">
+        </div>
+        <div class="control">
+          <label for="scopeDays">Project Effort (Billable Days)</label>
+          <input type="number" id="scopeDays" value="6" min="0.5" max="120" step="0.5">
+        </div>
+        <div class="control">
+          <label for="rushMult">Rush / Priority Multiplier</label>
+          <select id="rushMult">
+            <option value="1.0">1.0× Standard Timeline</option>
+            <option value="1.25" selected>1.25× Fast-Track (+25%)</option>
+            <option value="1.5">1.5× Urgent / Weekend (+50%)</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="depositPct">Upfront Deposit (%)</label>
+          <input type="number" id="depositPct" value="50" min="0" max="100" step="5">
+        </div>
+      </div>
+
+      <div class="bar-wrap">
+        <div class="bar-label">
+          <span>Annual Revenue Allocation</span>
+          <span id="barGrossLabel">$0</span>
+        </div>
+        <div class="stack-bar">
+          <div class="seg-take" id="segTake" style="width:0%"></div>
+          <div class="seg-tax" id="segTax" style="width:0%"></div>
+          <div class="seg-ops" id="segOps" style="width:0%"></div>
+          <div class="seg-margin" id="segMargin" style="width:0%"></div>
+        </div>
+        <div class="legend">
+          <span><i class="dot seg-take"></i>Take-Home</span>
+          <span><i class="dot seg-tax"></i>Taxes</span>
+          <span><i class="dot seg-ops"></i>Overhead</span>
+          <span><i class="dot seg-margin"></i>Profit Buffer</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Client-Ready 3-Tier Project Quote</h2>
+      <p style="font-size:0.84rem;color:var(--muted);margin:0;">Presenting 3 anchored options consistently lifts average deal size over sending one take-it-or-leave-it number.</p>
+      <div class="quote-grid">
+        <div class="q-card">
+          <div class="q-label">Option A · Core</div>
+          <div class="q-price" id="qCore">$0</div>
+          <p class="q-desc" id="qCoreDesc">Essential scope, async handoff, 1 revision round.</p>
+        </div>
+        <div class="q-card rec">
+          <div class="q-label">Option B · Recommended</div>
+          <div class="q-price" id="qRec">$0</div>
+          <p class="q-desc" id="qRecDesc">Full scope + QA, docs &amp; 14-day support.</p>
+        </div>
+        <div class="q-card">
+          <div class="q-label">Option C · Priority</div>
+          <div class="q-price" id="qRush">$0</div>
+          <p class="q-desc" id="qRushDesc">Fast-track delivery + live walkthrough &amp; bonus audit.</p>
+        </div>
+      </div>
+      <div class="insight-box" id="insightBox">Calculating sustainable utilization...</div>
+      <div class="btn-row">
+        <button class="btn" id="copyQuoteBtn" type="button">Copy Proposal Quote (Markdown)</button>
+        <button class="btn-ghost" id="resetBtn" type="button">Reset Preset</button>
+        <span class="status-msg" id="copyMsg" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPLETION-STATE UTM CTA -->
+  <div class="cta">
+    <h2>Productize Your Consulting Hours With Ready-Made Automation &amp; MCP Packs</h2>
+    <p>Higher day rates come from shipping faster than billable-hour competitors. Drop our <strong>10-in-1 n8n + MCP Agency Pack ($29)</strong>, <strong>AI Code Guard Pro ($19)</strong>, or white-label <strong>B2B Enricher MCP</strong> into client engagements and keep 100% of the margin.</p>
+    <div class="cta-links">
+      <a class="cta-primary" href="https://ko-fi.com/s/bd93bcbed6?utm_source=freelance_rate_calc&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">$29 10-in-1 n8n + MCP Pack</a>
+      <a class="cta-sec" href="https://ko-fi.com/s/f50a425b69?utm_source=freelance_rate_calc&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">$19 AI Code Guard Pro</a>
+      <a class="cta-sec" href="https://ko-fi.com/c/cb79c22fac?utm_source=freelance_rate_calc&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">$49 Quick GEO Brief</a>
+      <a class="cta-sec" href="https://apify.com/zane_l/b2b-company-enricher-mcp?utm_source=freelance_rate_calc&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">B2B Enricher MCP (Apify)</a>
+    </div>
+  </div>
+
+  <article class="card" style="margin-top:20px;">
+    <h2>Why 50%–70% Utilization Is Normal for Solo Consultants</h2>
+    <p>With 52 weeks/year, taking 5 weeks off leaves 47 working weeks (235 weekdays). Once you reserve 30% of working hours for sales, proposals, invoicing, and maintenance, only <strong>~164 days/year</strong> generate client revenue. Dividing gross required revenue by 260 weekdays is the #1 reason freelancers burn out below market rate.</p>
+  </article>
+
+  <footer>
+    100% browser-side · Zero server retention — your income &amp; quotes stay on your device. · Built by <a href="https://apify.com/zane_l?utm_source=freelance_rate_calc&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">Zane L</a>.
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/stack/">Free Stack Hub</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/saas-roi-pricing-calculator.html">SaaS Pricing</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/shopify-margin-calculator.html">Shopify Margin</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/ai-token-cost-calculator.html">AI Token Calc</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/privacy.html">Privacy</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/terms.html">Terms</a>
+  </footer>
+</div>
+
+<script>
+const PRESETS = {
+  dev:        { takeHome: 110000, taxPct: 28, overhead: 12000, marginPct: 15, offWeeks: 5, nonBillPct: 30, hrsDay: 7, scopeDays: 6,  rushMult: '1.25', depositPct: 50 },
+  design:     { takeHome: 95000,  taxPct: 26, overhead: 10000, marginPct: 15, offWeeks: 5, nonBillPct: 32, hrsDay: 7, scopeDays: 8,  rushMult: '1.25', depositPct: 50 },
+  seo:        { takeHome: 90000,  taxPct: 27, overhead: 9000,  marginPct: 18, offWeeks: 4, nonBillPct: 35, hrsDay: 7, scopeDays: 4,  rushMult: '1.25', depositPct: 50 },
+  agency:     { takeHome: 150000, taxPct: 30, overhead: 24000, marginPct: 22, offWeeks: 4, nonBillPct: 35, hrsDay: 7, scopeDays: 10, rushMult: '1.25', depositPct: 50 },
+  fractional: { takeHome: 180000, taxPct: 32, overhead: 14000, marginPct: 20, offWeeks: 6, nonBillPct: 28, hrsDay: 6, scopeDays: 8,  rushMult: '1.5',  depositPct: 50 },
+};
+
+const IDS = ['takeHome', 'taxPct', 'overhead', 'marginPct', 'offWeeks', 'nonBillPct', 'hrsDay', 'scopeDays', 'rushMult', 'depositPct'];
+let activePreset = 'dev';
+const num = (id) => Math.max(0, Number(document.getElementById(id).value) || 0);
+const fmtUsd = (n) => '$' + Math.round(n).toLocaleString('en-US');
+const roundNice = (n) => Math.ceil(n / 50) * 50;
+
+function calc() {
+  const takeHome = num('takeHome');
+  const taxPct = Math.min(0.75, num('taxPct') / 100);
+  const overhead = num('overhead');
+  const marginPct = Math.min(0.75, num('marginPct') / 100);
+  const offWeeks = Math.min(30, num('offWeeks'));
+  const nonBillPct = Math.min(0.85, num('nonBillPct') / 100);
+  const hrsDay = Math.max(1, num('hrsDay'));
+  const scopeDays = Math.max(0.5, num('scopeDays'));
+  const rushMult = Math.max(1, Number(document.getElementById('rushMult').value) || 1.25);
+  const depositPct = Math.min(100, num('depositPct'));
+
+  const workWeeks = Math.max(1, 52 - offWeeks);
+  const billDays = Math.max(1, workWeeks * 5 * (1 - nonBillPct));
+
+  const preTaxIncome = takeHome / Math.max(0.1, 1 - taxPct);
+  const taxReserve = preTaxIncome - takeHome;
+  const survivalGross = preTaxIncome + overhead;
+  const targetGross = survivalGross / Math.max(0.1, 1 - marginPct);
+  const profitBuffer = targetGross - survivalGross;
+
+  const minDay = survivalGross / billDays;
+  const targetDay = targetGross / billDays;
+  const effHourly = targetDay / hrsDay;
+
+  const recQuote = roundNice(targetDay * scopeDays);
+  const coreQuote = roundNice(recQuote * 0.8);
+  const rushQuote = roundNice(recQuote * rushMult);
+  const depositAmt = Math.round(recQuote * (depositPct / 100));
+
+  return { takeHome, taxReserve, overhead, profitBuffer, targetGross, billDays, minDay, targetDay, effHourly, scopeDays, coreQuote, recQuote, rushQuote, depositPct, depositAmt, rushMult };
+}
+
+function render() {
+  const r = calc();
+  document.getElementById('kpiTargetDay').textContent = fmtUsd(r.targetDay);
+  document.getElementById('kpiHourly').textContent = fmtUsd(r.effHourly) + '/hr effective';
+  document.getElementById('kpiMinDay').textContent = fmtUsd(r.minDay);
+  document.getElementById('kpiBillDays').textContent = Math.round(r.billDays) + ' d';
+  document.getElementById('kpiGrossTarget').textContent = fmtUsd(r.targetGross) + ' / yr gross';
+  document.getElementById('kpiProjQuote').textContent = fmtUsd(r.recQuote);
+  document.getElementById('kpiDeposit').textContent = r.depositPct + '% deposit: ' + fmtUsd(r.depositAmt);
+
+  const g = Math.max(r.targetGross, 1);
+  document.getElementById('barGrossLabel').textContent = fmtUsd(r.targetGross) + ' / yr';
+  document.getElementById('segTake').style.width = ((r.takeHome / g) * 100).toFixed(1) + '%';
+  document.getElementById('segTax').style.width = ((r.taxReserve / g) * 100).toFixed(1) + '%';
+  document.getElementById('segOps').style.width = ((r.overhead / g) * 100).toFixed(1) + '%';
+  document.getElementById('segMargin').style.width = ((r.profitBuffer / g) * 100).toFixed(1) + '%';
+
+  document.getElementById('qCore').textContent = fmtUsd(r.coreQuote);
+  document.getElementById('qRec').textContent = fmtUsd(r.recQuote);
+  document.getElementById('qRush').textContent = fmtUsd(r.rushQuote);
+  document.getElementById('qRecDesc').textContent = 'Full ' + r.scopeDays + '-day scope + QA, docs & 14-day support (' + r.depositPct + '% upfront).';
+  document.getElementById('qRushDesc').textContent = 'Priority delivery (' + r.rushMult + '×) + live walkthrough & bonus audit.';
+
+  document.getElementById('insightBox').innerHTML =
+    '<strong>Pricing Guardrail:</strong> Never quote below <strong>' + fmtUsd(r.minDay) + '/day</strong> (zero profit buffer). ' +
+    'For a ' + r.scopeDays + '-day project, anchor with <strong>' + fmtUsd(r.rushQuote) + '</strong> Priority so <strong>' + fmtUsd(r.recQuote) + '</strong> Recommended feels like the clear value pick.';
+}
+
+function buildQuoteMarkdown() {
+  const r = calc();
+  return [
+    '## Project Investment Options (' + r.scopeDays + ' Billable Days)',
+    '',
+    '| Option | Fixed Fee | Deposit (' + r.depositPct + '%) | Scope Summary |',
+    '| :--- | ---: | ---: | :--- |',
+    '| Option A · Core | ' + fmtUsd(r.coreQuote) + ' | ' + fmtUsd(r.coreQuote * r.depositPct / 100) + ' | Essential deliverable, async handoff, 1 revision |',
+    '| **Option B · Recommended** | **' + fmtUsd(r.recQuote) + '** | **' + fmtUsd(r.depositAmt) + '** | Full scope + QA, documentation & 14-day support |',
+    '| Option C · Priority | ' + fmtUsd(r.rushQuote) + ' | ' + fmtUsd(r.rushQuote * r.depositPct / 100) + ' | Fast-track (' + r.rushMult + '×), live walkthrough & bonus audit |',
+    '',
+    '- Payment terms: ' + r.depositPct + '% to book start date, balance due upon handoff.',
+    '- Generated locally via https://zane-l.github.io/tools/freelance-day-rate-calculator.html',
+  ].join('\n');
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (_) {}
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function showMsg(txt) {
+  const el = document.getElementById('copyMsg');
+  el.textContent = txt;
+  setTimeout(() => { el.textContent = ''; }, 2400);
+}
+
+const themeBtn = document.getElementById('themeToggle');
+function applyTheme(theme) {
+  const safe = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', safe);
+  themeBtn.textContent = safe === 'dark' ? 'Light mode' : 'Dark mode';
+  try { localStorage.setItem('zl_theme', safe); } catch (_) {}
+}
+try {
+  const saved = localStorage.getItem('zl_theme');
+  if (saved === 'light' || saved === 'dark') applyTheme(saved);
+} catch (_) {}
+themeBtn.addEventListener('click', () => {
+  applyTheme((document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark');
+});
+
+function applyPreset(key) {
+  const p = PRESETS[key];
+  if (!p) return;
+  activePreset = key;
+  IDS.forEach((id) => { document.getElementById(id).value = p[id]; });
+  document.querySelectorAll('#presetBar .chip').forEach((c) => c.classList.toggle('active', c.dataset.preset === key));
+  render();
+}
+
+IDS.forEach((id) => document.getElementById(id).addEventListener('input', render));
+document.querySelectorAll('#presetBar .chip').forEach((btn) => btn.addEventListener('click', () => applyPreset(btn.dataset.preset)));
+document.getElementById('resetBtn').addEventListener('click', () => applyPreset(activePreset));
+document.getElementById('copyQuoteBtn').addEventListener('click', async () => {
+  showMsg((await copyText(buildQuoteMarkdown())) ? 'Copied 3-tier Markdown quote!' : 'Copy blocked — select manually');
+});
+
+render();
+</script>
+</body>
+</html>
