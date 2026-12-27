@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Claude Desktop &amp; Cursor mcp.json Config Generator | Zane L</title>
+<meta name="description" content="Generate valid mcp.json configs for Claude Desktop, Cursor, VS Code &amp; Windsurf in one click. Toggle remote HTTP Apify MCP servers (GEO Auditor, B2B Enricher, Shopify Price Radar) plus local stdio servers — 100% browser-side.">
+<link rel="canonical" href="https://zane-l.github.io/tools/mcp-config-generator.html">
+<meta property="og:title" content="Free Claude Desktop &amp; Cursor mcp.json Config Generator">
+<meta property="og:description" content="One-click Model Context Protocol (MCP) JSON generator with presets for Apify Standby HTTP MCPs, local stdio tools, custom servers, and OS config paths. Zero sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zane-l.github.io/tools/mcp-config-generator.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Free Claude Desktop & Cursor mcp.json Config Generator","url":"https://zane-l.github.io/tools/mcp-config-generator.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Client-side MCP config generator for Claude Desktop, Cursor, VS Code, and Windsurf with one-click presets for Apify Standby HTTP MCP servers and local stdio servers.","author":{"@type":"Person","name":"Zane L","url":"https://apify.com/zane_l"}}
+</script>
+<style>
+:root,
+html[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface2: #0b1220;
+  --text: #e2e8f0;
+  --heading: #f8fafc;
+  --body-soft: #cbd5e1;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-dark: #0284c7;
+  --green: #34d399;
+  --green-bg: rgba(16, 185, 129, 0.14);
+  --red: #f87171;
+  --red-bg: rgba(239, 68, 68, 0.14);
+  --amber: #fbbf24;
+  --amber-bg: rgba(245, 158, 11, 0.14);
+  --border: #334155;
+  --cta-bg: linear-gradient(135deg, #0c4a6e 0%, #1e293b 70%);
+  --cta-border: #0284c7;
+  --cta-sec-text: #e0f2fe;
+}
+html[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface2: #f1f5f9;
+  --text: #0f172a;
+  --heading: #020617;
+  --body-soft: #334155;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-dark: #0369a1;
+  --green: #059669;
+  --green-bg: rgba(5, 150, 105, 0.12);
+  --red: #dc2626;
+  --red-bg: rgba(220, 38, 38, 0.10);
+  --amber: #b45309;
+  --amber-bg: rgba(217, 119, 6, 0.12);
+  --border: #cbd5e1;
+  --cta-bg: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 75%);
+  --cta-border: #0284c7;
+  --cta-sec-text: #0f172a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1090px; margin: 0 auto; padding: 28px 20px 64px; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+.brand { font-size: 1.15rem; font-weight: 700; color: var(--heading); }
+.header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+nav a { margin-left: 14px; color: var(--muted); font-size: 0.9rem; }
+nav a:first-child { margin-left: 0; }
+nav a.active { color: var(--accent); font-weight: 600; }
+.theme-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 4px 11px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+.theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+.eyebrow { display: inline-block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); background: var(--green-bg); border: 1px solid rgba(52,211,153,0.35); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+h1 { font-size: 1.95rem; line-height: 1.24; margin: 0 0 10px; color: var(--heading); }
+h2 { font-size: 1.2rem; margin: 0 0 10px; color: var(--heading); }
+h3 { font-size: 1.01rem; margin: 15px 0 6px; color: var(--heading); }
+.lead { color: var(--body-soft); margin: 0 0 22px; font-size: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin-bottom: 18px; }
+.grid-2 { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 18px; align-items: start; }
+@media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 560px) { .field-grid { grid-template-columns: 1fr; } }
+.mini-presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+.chip { background: var(--surface2); border: 1px solid var(--border); color: var(--body-soft); padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+.chip:hover, .chip.active { border-color: var(--accent); color: var(--accent); background: rgba(56,189,248,0.1); }
+.server-item { display: flex; align-items: flex-start; gap: 10px; background: var(--surface2); border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; }
+.server-item:hover { border-color: var(--accent); }
+.server-item.featured { border-color: rgba(56,189,248,0.55); }
+.server-item input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent); flex-shrink: 0; }
+.server-title { font-weight: 700; color: var(--heading); font-size: 0.86rem; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.server-desc { font-size: 0.77rem; color: var(--muted); margin-top: 2px; }
+.badge { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 0.69rem; font-weight: 700; }
+.b-blue { background: rgba(56,189,248,0.16); color: var(--accent); }
+.b-green { background: var(--green-bg); color: var(--green); }
+.b-amber { background: var(--amber-bg); color: var(--amber); }
+.control { margin-bottom: 10px; }
+.control label { display: block; font-size: 0.8rem; color: var(--body-soft); font-weight: 600; margin-bottom: 4px; }
+.control input, .control select {
+  width: 100%; background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.83rem;
+}
+.control select { font-family: inherit; }
+input:focus, select:focus { outline: none; border-color: var(--accent); }
+.output-box { width: 100%; min-height: 360px; background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.81rem; line-height: 1.5; white-space: pre; overflow: auto; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; align-items: center; }
+.btn { background: var(--accent-dark); color: #fff; border: 0; border-radius: 7px; padding: 8px 14px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.btn:hover { filter: brightness(1.1); }
+.btn-ghost { background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 7px 12px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-danger { background: transparent; color: var(--red); border: 1px solid rgba(248,113,113,0.4); border-radius: 6px; padding: 4px 8px; font-size: 0.74rem; cursor: pointer; }
+.status-msg { font-size: 0.82rem; color: var(--green); font-weight: 600; }
+.path-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-top: 12px; font-size: 0.79rem; color: var(--body-soft); }
+.path-box div { margin-bottom: 4px; }
+.path-box div:last-child { margin-bottom: 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85em; background: var(--surface2); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+.cta { background: var(--cta-bg); border: 1px solid var(--cta-border); border-radius: 12px; padding: 22px 24px; margin-top: 22px; }
+.cta p { color: var(--body-soft); margin: 0 0 14px; font-size: 0.94rem; }
+.cta-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-primary { background: #38bdf8; color: #0f172a; padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; display: inline-block; }
+.cta-primary:hover { background: #7dd3fc; text-decoration: none; }
+.cta-sec { border: 1px solid var(--border); background: var(--surface); color: var(--cta-sec-text); padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; display: inline-block; }
+.cta-sec:hover { border-color: var(--accent); text-decoration: none; }
+footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.86rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://zane-l.github.io/">Zane L · Engineering Notes</a>
+    <div class="header-right">
+      <nav>
+        <a href="https://zane-l.github.io/">Articles</a>
+        <a href="https://zane-l.github.io/services/">Services</a>
+        <a href="https://zane-l.github.io/stack/">Stack Hub</a>
+        <a href="https://zane-l.github.io/tools/ai-token-cost-calculator.html">Token Calc</a>
+        <a href="https://zane-l.github.io/tools/mcp-config-generator.html" class="active">MCP Config</a>
+        <a href="https://apify.com/zane_l" target="_blank" rel="noopener noreferrer">Apify</a>
+        <a href="https://ko-fi.com/zaneailab" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark or light theme">Light mode</button>
+    </div>
+  </header>
+
+  <span class="eyebrow">100% Browser-Side · Zero Secrets Stored · Free MCP Tool</span>
+  <h1>Claude Desktop &amp; Cursor <code>mcp.json</code> Config Generator</h1>
+  <p class="lead">Select pure-HTTP <strong>Apify Standby MCP actors</strong> and local stdio servers to generate a valid, copy-paste <code>mcp.json</code> config for <strong>Claude Desktop, Cursor, VS Code &amp; Windsurf</strong>. Placeholders keep your tokens safe locally.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>1. Target Client &amp; Transport Mode</h2>
+      <div class="mini-presets" id="clientBar">
+        <button class="chip active" type="button" data-client="claude">Claude Desktop</button>
+        <button class="chip" type="button" data-client="cursor">Cursor</button>
+        <button class="chip" type="button" data-client="vscode">VS Code</button>
+        <button class="chip" type="button" data-client="windsurf">Windsurf</button>
+      </div>
+      <div class="field-grid">
+        <div class="control">
+          <label for="apifyMode">Apify MCP Connection Mode</label>
+          <select id="apifyMode">
+            <option value="combined">Combined HTTP Endpoint (Recommended)</option>
+            <option value="individual">Individual HTTP Server Entries</option>
+            <option value="npx">npx mcp-remote Bridge (Legacy stdio)</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="authStyle">Authorization Header Placeholder</label>
+          <select id="authStyle">
+            <option value="placeholder">Bearer &lt;YOUR_APIFY_TOKEN&gt;</option>
+            <option value="env">Bearer ${APIFY_TOKEN} (env syntax)</option>
+            <option value="none">Omit headers (use OAuth prompt)</option>
+          </select>
+        </div>
+      </div>
+
+      <h3>Pure-HTTP Apify MCP Actors (Zero Headless Chrome)</h3>
+      <div id="apifyList"></div>
+
+      <h3>Popular Local stdio MCP Servers</h3>
+      <div id="localList"></div>
+
+      <h3>Add Custom MCP Server</h3>
+      <div class="field-grid">
+        <div class="control">
+          <label for="customName">Server Key Name</label>
+          <input type="text" id="customName" placeholder="my-crm-mcp">
+        </div>
+        <div class="control">
+          <label for="customType">Transport</label>
+          <select id="customType">
+            <option value="http">Remote HTTP URL</option>
+            <option value="stdio">Local stdio Command</option>
+          </select>
+        </div>
+      </div>
+      <div class="control">
+        <label for="customTarget">URL or Command + Args (space-separated)</label>
+        <input type="text" id="customTarget" placeholder="https://example.com/mcp or npx -y @scope/server">
+      </div>
+      <button class="btn-ghost" type="button" id="addCustomBtn">+ Add Server to Config</button>
+      <div id="customAddedList" style="margin-top:8px;"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+        <h2 style="margin:0;">2. Generated <code id="fileNameLabel">claude_desktop_config.json</code></h2>
+        <span class="badge b-green" id="serverCountBadge">3 servers</span>
+      </div>
+      <div class="output-box" id="outputBox" aria-label="Generated MCP JSON config"></div>
+      <div class="btn-row">
+        <button class="btn" type="button" id="copyBtn">Copy JSON</button>
+        <button class="btn-ghost" type="button" id="downloadBtn">Download JSON</button>
+        <span class="status-msg" id="copyMsg" role="status" aria-live="polite"></span>
+      </div>
+      <div class="path-box" id="pathBox"></div>
+      <p style="font-size:0.78rem;color:var(--muted);margin:10px 0 0;"><strong>Security reminder:</strong> Never paste real API keys into web tools or commit populated configs to public Git repos. Keep <code>&lt;YOUR_APIFY_TOKEN&gt;</code> until pasting locally on your machine.</p>
+    </div>
+  </div>
+
+  <!-- COMPLETION-STATE UTM CTA -->
+  <div class="cta">
+    <h2>Connect All 3 Apify MCP Actors or Grab the Full n8n + MCP Pack</h2>
+    <p>Each actor runs pure HTTP with zero headless Chrome overhead. Pair them with our import-ready <strong>10-in-1 n8n + MCP Agency Pack ($29)</strong> or add <strong>AI Code Guard Pro ($19)</strong> to keep agent edits safe.</p>
+    <div class="cta-links">
+      <a class="cta-primary" href="https://ko-fi.com/s/bd93bcbed6?utm_source=mcp_config_gen&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">$29 10-in-1 n8n + MCP Pack</a>
+      <a class="cta-sec" href="https://ko-fi.com/s/f50a425b69?utm_source=mcp_config_gen&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">$19 AI Code Guard Pro</a>
+      <a class="cta-sec" href="https://apify.com/zane_l/b2b-company-enricher-mcp?utm_source=mcp_config_gen&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">B2B Enricher MCP</a>
+      <a class="cta-sec" href="https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp?utm_source=mcp_config_gen&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">SEO &amp; GEO Auditor MCP</a>
+      <a class="cta-sec" href="https://apify.com/zane_l/shopify-dtc-store-price-radar-mcp?utm_source=mcp_config_gen&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">Shopify Price Radar MCP</a>
+    </div>
+  </div>
+
+  <footer>
+    100% browser-side · Zero server retention — no API tokens are collected, sent, or saved. · Built by <a href="https://apify.com/zane_l?utm_source=mcp_config_gen&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">Zane L</a>.
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/stack/">Free Stack Hub</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/ai-token-cost-calculator.html">AI Token Calc</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/robots-txt-ai-generator.html">robots.txt Gen</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/csv-json-cleaner.html">CSV Cleaner</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/privacy.html">Privacy</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/terms.html">Terms</a>
+  </footer>
+</div>
+
+<script>
+const APIFY_ACTORS = [
+  {
+    key: 'b2b-company-enricher-mcp',
+    slug: 'zane_l/b2b-company-enricher-mcp',
+    title: 'B2B Company Enricher MCP',
+    desc: 'Verified emails, executive LinkedIn profiles, live ATS jobs, 115+ tech stacks & DNS health.',
+    checked: true,
+  },
+  {
+    key: 'seo-geo-ai-visibility-auditor-mcp',
+    slug: 'zane_l/seo-geo-ai-visibility-auditor-mcp',
+    title: 'SEO & AI Search (GEO) Auditor MCP',
+    desc: '4-pillar audit, 19-bot crawler matrix, verified broken links & auto-validated fixes.',
+    checked: true,
+  },
+  {
+    key: 'shopify-dtc-store-price-radar-mcp',
+    slug: 'zane_l/shopify-dtc-store-price-radar-mcp',
+    title: 'Shopify & DTC Store Price Radar MCP',
+    desc: 'Public /products.json price diffs, stockout ratios & 32+ Shopify App stack detection.',
+    checked: true,
+  },
+];
+
+const LOCAL_SERVERS = [
+  {
+    key: 'filesystem',
+    title: 'Filesystem (Local Folder Access)',
+    desc: 'Official @modelcontextprotocol/server-filesystem for safe scoped directory access.',
+    command: 'npx',
+    args: ['-y', '@modelcontextprotocol/server-filesystem', '/path/to/allowed-folder'],
+    checked: false,
+  },
+  {
+    key: 'memory',
+    title: 'Memory (Knowledge Graph)',
+    desc: 'Persistent local knowledge graph memory across chat sessions.',
+    command: 'npx',
+    args: ['-y', '@modelcontextprotocol/server-memory'],
+    checked: false,
+  },
+  {
+    key: 'sequential-thinking',
+    title: 'Sequential Thinking',
+    desc: 'Structured step-by-step reasoning tool for complex debugging and planning.',
+    command: 'npx',
+    args: ['-y', '@modelcontextprotocol/server-sequential-thinking'],
+    checked: false,
+  },
+  {
+    key: 'github',
+    title: 'GitHub MCP',
+    desc: 'Inspect repos, pull requests, and issues (uses placeholder token env var).',
+    command: 'npx',
+    args: ['-y', '@modelcontextprotocol/server-github'],
+    env: { GITHUB_PERSONAL_ACCESS_TOKEN: '<YOUR_GITHUB_TOKEN>' },
+    checked: false,
+  },
+];
+
+const CLIENT_META = {
+  claude: {
+    file: 'claude_desktop_config.json',
+    rootKey: 'mcpServers',
+    paths: [
+      '<strong>macOS:</strong> <code>~/Library/Application Support/Claude/claude_desktop_config.json</code>',
+      '<strong>Windows:</strong> <code>%APPDATA%\\Claude\\claude_desktop_config.json</code>',
+    ],
+  },
+  cursor: {
+    file: 'mcp.json',
+    rootKey: 'mcpServers',
+    paths: [
+      '<strong>Project:</strong> <code>.cursor/mcp.json</code>',
+      '<strong>Global:</strong> <code>~/.cursor/mcp.json</code>',
+    ],
+  },
+  vscode: {
+    file: 'mcp.json',
+    rootKey: 'servers',
+    paths: [
+      '<strong>Workspace:</strong> <code>.vscode/mcp.json</code> (uses top-level <code>"servers"</code> key)',
+      '<strong>Note:</strong> Remote entries include <code>"type": "http"</code>.',
+    ],
+  },
+  windsurf: {
+    file: 'mcp_config.json',
+    rootKey: 'mcpServers',
+    paths: [
+      '<strong>Config path:</strong> <code>~/.codeium/windsurf/mcp_config.json</code>',
+    ],
+  },
+};
+
+let activeClient = 'claude';
+const customServers = [];
+
+function getAuthHeader() {
+  const style = document.getElementById('authStyle').value;
+  if (style === 'env') return { Authorization: 'Bearer ${APIFY_TOKEN}' };
+  if (style === 'none') return null;
+  return { Authorization: 'Bearer <YOUR_APIFY_TOKEN>' };
+}
+
+function buildConfig() {
+  const meta = CLIENT_META[activeClient] || CLIENT_META.claude;
+  const apifyMode = document.getElementById('apifyMode').value;
+  const headers = getAuthHeader();
+  const servers = {};
+
+  const selectedApify = APIFY_ACTORS.filter((a) => a.checked);
+  if (selectedApify.length > 0) {
+    if (apifyMode === 'combined') {
+      const url = 'https://mcp.apify.com/?tools=' + selectedApify.map((a) => a.slug).join(',');
+      const entry = activeClient === 'vscode' ? { type: 'http', url } : { url };
+      if (headers) entry.headers = headers;
+      servers['apify-zane-lab'] = entry;
+    } else if (apifyMode === 'individual') {
+      selectedApify.forEach((a) => {
+        const url = 'https://mcp.apify.com/?tools=' + a.slug;
+        const entry = activeClient === 'vscode' ? { type: 'http', url } : { url };
+        if (headers) entry.headers = headers;
+        servers[a.key] = entry;
+      });
+    } else {
+      const url = 'https://mcp.apify.com/?tools=' + selectedApify.map((a) => a.slug).join(',');
+      const args = ['-y', 'mcp-remote', url];
+      if (headers) args.push('--header', 'Authorization:' + headers.Authorization);
+      servers['apify-zane-lab'] = { command: 'npx', args };
+    }
+  }
+
+  LOCAL_SERVERS.filter((s) => s.checked).forEach((s) => {
+    const entry = { command: s.command, args: s.args };
+    if (s.env) entry.env = s.env;
+    servers[s.key] = entry;
+  });
+
+  customServers.forEach((c) => {
+    if (c.type === 'http') {
+      const entry = activeClient === 'vscode' ? { type: 'http', url: c.target } : { url: c.target };
+      servers[c.name] = entry;
+    } else {
+      const parts = c.target.split(/\s+/).filter(Boolean);
+      servers[c.name] = { command: parts[0] || 'npx', args: parts.slice(1) };
+    }
+  });
+
+  const payload = {};
+  payload[meta.rootKey] = servers;
+  return { meta, count: Object.keys(servers).length, json: JSON.stringify(payload, null, 2) + '\n' };
+}
+
+function renderLists() {
+  const apifyWrap = document.getElementById('apifyList');
+  apifyWrap.innerHTML = APIFY_ACTORS.map((a, i) =>
+    '<label class="server-item featured">' +
+      '<input type="checkbox" data-apify="' + i + '"' + (a.checked ? ' checked' : '') + '>' +
+      '<div>' +
+        '<div class="server-title">' + a.title + ' <span class="badge b-blue">HTTP MCP</span></div>' +
+        '<div class="server-desc"><code>' + a.slug + '</code> — ' + a.desc + '</div>' +
+      '</div>' +
+    '</label>'
+  ).join('');
+  apifyWrap.querySelectorAll('input[data-apify]').forEach((cb) => {
+    cb.addEventListener('change', () => {
+      APIFY_ACTORS[Number(cb.dataset.apify)].checked = cb.checked;
+      renderOutput();
+    });
+  });
+
+  const localWrap = document.getElementById('localList');
+  localWrap.innerHTML = LOCAL_SERVERS.map((s, i) =>
+    '<label class="server-item">' +
+      '<input type="checkbox" data-local="' + i + '"' + (s.checked ? ' checked' : '') + '>' +
+      '<div>' +
+        '<div class="server-title">' + s.title + ' <span class="badge b-amber">stdio</span></div>' +
+        '<div class="server-desc">' + s.desc + '</div>' +
+      '</div>' +
+    '</label>'
+  ).join('');
+  localWrap.querySelectorAll('input[data-local]').forEach((cb) => {
+    cb.addEventListener('change', () => {
+      LOCAL_SERVERS[Number(cb.dataset.local)].checked = cb.checked;
+      renderOutput();
+    });
+  });
+
+  const customWrap = document.getElementById('customAddedList');
+  customWrap.innerHTML = customServers.map((c, i) =>
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--border);border-radius:7px;margin-top:6px;font-size:0.79rem;">' +
+      '<span><code>' + c.name + '</code> (' + c.type + ')</span>' +
+      '<button type="button" class="btn-danger" data-del-custom="' + i + '">Remove</button>' +
+    '</div>'
+  ).join('');
+  customWrap.querySelectorAll('button[data-del-custom]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      customServers.splice(Number(btn.dataset.delCustom), 1);
+      renderLists();
+      renderOutput();
+    });
+  });
+}
+
+function renderOutput() {
+  const { meta, count, json } = buildConfig();
+  document.getElementById('fileNameLabel').textContent = meta.file;
+  document.getElementById('serverCountBadge').textContent = count + ' server' + (count === 1 ? '' : 's');
+  document.getElementById('outputBox').textContent = json;
+  document.getElementById('pathBox').innerHTML = meta.paths.map((p) => '<div>' + p + '</div>').join('');
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (_) {}
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function showMsg(txt) {
+  const el = document.getElementById('copyMsg');
+  el.textContent = txt;
+  setTimeout(() => { el.textContent = ''; }, 2400);
+}
+
+const themeBtn = document.getElementById('themeToggle');
+function applyTheme(theme) {
+  const safe = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', safe);
+  themeBtn.textContent = safe === 'dark' ? 'Light mode' : 'Dark mode';
+  try { localStorage.setItem('zl_theme', safe); } catch (_) {}
+}
+try {
+  const saved = localStorage.getItem('zl_theme');
+  if (saved === 'light' || saved === 'dark') applyTheme(saved);
+} catch (_) {}
+themeBtn.addEventListener('click', () => {
+  applyTheme((document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark');
+});
+
+document.querySelectorAll('#clientBar .chip').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    activeClient = btn.dataset.client;
+    document.querySelectorAll('#clientBar .chip').forEach((c) => c.classList.toggle('active', c === btn));
+    renderOutput();
+  });
+});
+document.getElementById('apifyMode').addEventListener('change', renderOutput);
+document.getElementById('authStyle').addEventListener('change', renderOutput);
+document.getElementById('addCustomBtn').addEventListener('click', () => {
+  const name = document.getElementById('customName').value.trim().replace(/[^a-zA-Z0-9_-]/g, '-');
+  const type = document.getElementById('customType').value;
+  const target = document.getElementById('customTarget').value.trim();
+  if (!name || !target) { showMsg('Enter both name and URL/command'); return; }
+  customServers.push({ name, type, target });
+  document.getElementById('customName').value = '';
+  document.getElementById('customTarget').value = '';
+  renderLists();
+  renderOutput();
+});
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  showMsg((await copyText(buildConfig().json)) ? 'Copied MCP JSON!' : 'Copy blocked — select manually');
+});
+document.getElementById('downloadBtn').addEventListener('click', () => {
+  const { meta, json } = buildConfig();
+  const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = meta.file;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showMsg('Downloaded ' + meta.file + '!');
+});
+
+renderLists();
+renderOutput();
+</script>
+</body>
+</html>
