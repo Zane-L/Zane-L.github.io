@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zane AI Lab · Free Tools, MCP APIs &amp; Creator Stack Hub</title>
+<meta name="description" content="One fast mobile-first hub for Zane AI Lab: 4 free browser-side calculators &amp; GEO tools, 5 zero-subscription Ko-fi packs, 3 Apify MCP actors, and verified AI video/voice tools.">
+<link rel="canonical" href="https://zane-l.github.io/stack/">
+<meta property="og:title" content="Zane AI Lab · Free Tools, MCP APIs &amp; AI Creator Stack Hub">
+<meta property="og:description" content="Jump straight to our 4 free client-side tools, Ko-fi packs ($19–$299/mo), Apify MCP servers, and verified AI SaaS tools.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zane-l.github.io/stack/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"Zane AI Lab · Free Tools, MCP APIs & Creator Stack Hub","url":"https://zane-l.github.io/stack/","description":"Mobile-first directory aggregating 4 free client-side tools, 5 Ko-fi digital products and retainers, 3 Apify MCP actors, and recommended AI SaaS tools.","author":{"@type":"Person","name":"Zane L","url":"https://apify.com/zane_l"}}
+</script>
+<style>
+:root,
+html[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface2: #0b1220;
+  --text: #e2e8f0;
+  --heading: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --green: #34d399;
+  --green-bg: rgba(16, 185, 129, 0.14);
+  --amber: #fbbf24;
+  --amber-bg: rgba(245, 158, 11, 0.14);
+  --purple: #a78bfa;
+  --purple-bg: rgba(167, 139, 250, 0.14);
+  --border: #334155;
+  --hover-border: #38bdf8;
+}
+html[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface2: #f1f5f9;
+  --text: #0f172a;
+  --heading: #020617;
+  --muted: #475569;
+  --accent: #0284c7;
+  --green: #059669;
+  --green-bg: rgba(5, 150, 105, 0.12);
+  --amber: #b45309;
+  --amber-bg: rgba(217, 119, 6, 0.12);
+  --purple: #6d28d9;
+  --purple-bg: rgba(109, 40, 217, 0.10);
+  --border: #cbd5e1;
+  --hover-border: #0284c7;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.48; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 620px; margin: 0 auto; padding: 18px 16px 52px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+.home-link { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+.home-link:hover { color: var(--accent); }
+.theme-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 4px 11px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+.theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+.hero { text-align: center; padding: 8px 4px 18px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+.avatar { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, #0284c7, #38bdf8); color: #0f172a; font-weight: 900; font-size: 1.25rem; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+h1 { font-size: 1.42rem; margin: 0 0 6px; color: var(--heading); line-height: 1.25; }
+.bio { font-size: 0.9rem; color: var(--muted); margin: 0 auto; max-width: 480px; }
+.ref-pill { display: none; margin-top: 10px; font-size: 0.75rem; font-weight: 600; color: var(--accent); background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.3); padding: 3px 10px; border-radius: 999px; }
+.jump-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 14px 0 4px; }
+.jump-nav a { font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+.jump-nav a:hover { border-color: var(--accent); color: var(--accent); }
+.section-title { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 22px 0 10px; display: flex; justify-content: space-between; align-items: center; }
+.stack-list { display: flex; flex-direction: column; gap: 9px; }
+.link-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; transition: border-color 0.14s ease, transform 0.14s ease; }
+.link-card:hover { border-color: var(--hover-border); transform: translateY(-1px); }
+.link-card.featured { border-color: var(--accent); background: linear-gradient(135deg, rgba(2,132,199,0.14), var(--surface) 65%); }
+.link-main { min-width: 0; }
+.link-title { font-size: 0.96rem; font-weight: 700; color: var(--heading); margin: 0 0 2px; }
+.link-desc { font-size: 0.8rem; color: var(--muted); margin: 0; }
+.pill { flex-shrink: 0; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.p-free { background: var(--green-bg); color: var(--green); }
+.p-usd { background: rgba(56,189,248,0.14); color: var(--accent); }
+.p-amber { background: var(--amber-bg); color: var(--amber); }
+.p-purple { background: var(--purple-bg); color: var(--purple); }
+.sub-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.sub-links a { font-size: 0.72rem; color: var(--accent); background: var(--surface2); border: 1px solid var(--border); padding: 2px 8px; border-radius: 6px; }
+.sub-links a:hover { border-color: var(--accent); text-decoration: underline; }
+.disclosure { font-size: 0.74rem; color: var(--muted); margin: 6px 0 0; line-height: 1.45; }
+details { margin-top: 22px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; font-size: 0.82rem; color: var(--muted); }
+summary { cursor: pointer; font-weight: 700; color: var(--heading); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82em; background: var(--surface2); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; color: var(--text); word-break: break-all; }
+footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border); text-align: center; font-size: 0.78rem; color: var(--muted); }
+footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="home-link" href="https://zane-l.github.io/">← Zane L Blog</a>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark or light theme">Light mode</button>
+  </div>
+
+  <div class="hero">
+    <div class="avatar" aria-hidden="true">ZL</div>
+    <h1>Zane AI Lab · Quick Stack Hub</h1>
+    <p class="bio">From YouTube Shorts &amp; guides: 4 free browser tools, zero-subscription Ko-fi packs, Apify MCP APIs &amp; the verified AI creator stack.</p>
+    <div class="ref-pill" id="refPill"></div>
+    <nav class="jump-nav" aria-label="Quick section jump">
+      <a href="#free-tools">4 Free Tools</a>
+      <a href="#kofi-shop">Ko-fi ($19–$299)</a>
+      <a href="#apify-mcp">3 Apify MCPs</a>
+      <a href="#ai-saas">AI Video/Voice Stack</a>
+    </nav>
+  </div>
+
+  <!-- 1. 4 FREE CLIENT-SIDE TOOLS -->
+  <div class="section-title" id="free-tools">
+    <span>Free Browser Tools (Zero Sign-Up)</span>
+    <span>4 Live</span>
+  </div>
+  <div class="stack-list">
+    <a class="link-card featured" data-utm="1" href="https://zane-l.github.io/tools/ai-search-checker.html?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts">
+      <div class="link-main">
+        <div class="link-title">AI Search (GEO) Checker &amp; /llms.txt Generator</div>
+        <div class="link-desc">RFC-9309 check for 19 AI &amp; search bots + copy-paste patch</div>
+      </div>
+      <span class="pill p-free">FREE</span>
+    </a>
+    <a class="link-card" data-utm="1" href="https://zane-l.github.io/tools/shopify-margin-calculator.html?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts">
+      <div class="link-main">
+        <div class="link-title">Shopify &amp; DTC Net Margin + Break-Even ROAS Calc</div>
+        <div class="link-desc">COGS, 3PL, fees, returns, BE CPA &amp; 10%–20% discount matrix</div>
+      </div>
+      <span class="pill p-free">FREE</span>
+    </a>
+    <a class="link-card" data-utm="1" href="https://zane-l.github.io/tools/ai-token-cost-calculator.html?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts">
+      <div class="link-main">
+        <div class="link-title">Multi-Turn AI Token Snowball &amp; API Bill Calc</div>
+        <div class="link-desc">Claude, GPT-4o/4.1, Gemini 2.5 &amp; DeepSeek caching savings</div>
+      </div>
+      <span class="pill p-free">FREE</span>
+    </a>
+    <a class="link-card" data-utm="1" href="https://zane-l.github.io/tools/json-ld-schema-generator.html?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts">
+      <div class="link-main">
+        <div class="link-title">JSON-LD Schema Generator &amp; Live Validator</div>
+        <div class="link-desc">5 Schema.org types with instant .json / .html export</div>
+      </div>
+      <span class="pill p-free">FREE</span>
+    </a>
+  </div>
+
+  <!-- 2. KO-FI 5 PRODUCTS -->
+  <div class="section-title" id="kofi-shop">
+    <span>Ko-fi Digital Packs &amp; Store Briefs</span>
+    <span>5 Offers</span>
+  </div>
+  <div class="stack-list">
+    <a class="link-card" data-utm="1" href="https://ko-fi.com/s/f50a425b69?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts" target="_blank" rel="noopener noreferrer">
+      <div class="link-main">
+        <div class="link-title">AI Code Guard Pro (Lifetime)</div>
+        <div class="link-desc">Local diff-guard &amp; token-cost safety CLI · offline Ed25519</div>
+      </div>
+      <span class="pill p-usd">$19</span>
+    </a>
+    <a class="link-card" data-utm="1" href="https://ko-fi.com/s/bd93bcbed6?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts" target="_blank" rel="noopener noreferrer">
+      <div class="link-main">
+        <div class="link-title">10-in-1 n8n + MCP Agency Pack</div>
+        <div class="link-desc">10 zero-secret n8n workflows + Claude MCP config + 15 prompts</div>
+      </div>
+      <span class="pill p-usd">$29</span>
+    </a>
+    <a class="link-card" data-utm="1" href="https://ko-fi.com/c/cb79c22fac?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts" target="_blank" rel="noopener noreferrer">
+      <div class="link-main">
+        <div class="link-title">Quick AI Visibility &amp; SEO Fix Brief</div>
+        <div class="link-desc">One-off robots.txt audit, /llms.txt draft &amp; top 3 fixes</div>
+      </div>
+      <span class="pill p-usd">$49</span>
+    </a>
+    <a class="link-card featured" data-utm="1" href="https://ko-fi.com/c/5b8f79e6dc?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts" target="_blank" rel="noopener noreferrer">
+      <div class="link-main">
+        <div class="link-title">Full Fix Pack + 5-Competitor Brief</div>
+        <div class="link-desc">Complete GEO pack + Shopify price &amp; stockout snapshot</div>
+      </div>
+      <span class="pill p-amber">$149</span>
+    </a>
+    <a class="link-card" data-utm="1" href="https://ko-fi.com/zaneailab/tiers?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts" target="_blank" rel="noopener noreferrer">
+      <div class="link-main">
+        <div class="link-title">Growth Brand Weekly Intelligence</div>
+        <div class="link-desc">Recurring weekly AI crawler + 5-competitor digest · cancel anytime</div>
+      </div>
+      <span class="pill p-purple">$299/mo</span>
+    </a>
+  </div>
+
+  <!-- 3. 3 APIFY MCP ACTORS -->
+  <div class="section-title" id="apify-mcp">
+    <span>Apify Standby MCP Actors (Pure HTTP)</span>
+    <span>3 Live</span>
+  </div>
+  <div class="stack-list">
+    <div class="link-card" style="display:block;">
+      <a data-utm="1" href="https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts" target="_blank" rel="noopener noreferrer" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div class="link-main">
+          <div class="link-title">SEO &amp; AI Search (GEO) Auditor MCP</div>
+          <div class="link-desc">19-bot matrix, verified broken links &amp; auto-validated fixes</div>
+        </div>
+        <span class="pill p-usd">MCP</span>
+      </a>
+      <div class="sub-links">
+        <a data-utm="1" href="https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp/examples/chatgpt-perplexity-robots-txt-checker?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts" target="_blank" rel="noopener noreferrer">robots.txt Example →</a>
+        <a data-utm="1" href="https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp/examples/free-llms-txt-draft-generator?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts" target="_blank" rel="noopener noreferrer">llms.txt Example →</a>
+        <a data-utm="1" href="https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp/examples/agency-broken-link-geo-pitch-finder?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts" target="_blank" rel="noopener noreferrer">Agency Pitch →</a>
+      </div>
+    </div>
+
+    <div class="link-card" style="display:block;">
+      <a data-utm="1" href="https://apify.com/zane_l/b2b-company-enricher-mcp?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts" target="_blank" rel="noopener noreferrer" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div class="link-main">
+          <div class="link-title">B2B Company Enricher MCP</div>
+          <div class="link-desc">Emails, decision-makers, ATS jobs, 115+ tech stacks &amp; DNS</div>
+        </div>
+        <span class="pill p-usd">MCP</span>
+      </a>
+      <div class="sub-links">
+        <a data-utm="1" href="https://apify.com/zane_l/b2b-company-enricher-mcp/examples/shopify-dtc-brand-lead-enricher?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts" target="_blank" rel="noopener noreferrer">Shopify Leads →</a>
+        <a data-utm="1" href="https://apify.com/zane_l/b2b-company-enricher-mcp/examples/eu-impressum-vat-director-extractor?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts" target="_blank" rel="noopener noreferrer">EU Impressum →</a>
+        <a data-utm="1" href="https://apify.com/zane_l/b2b-company-enricher-mcp/examples/greenhouse-ashby-hiring-radar?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts" target="_blank" rel="noopener noreferrer">ATS Hiring →</a>
+      </div>
+    </div>
+
+    <a class="link-card" data-utm="1" href="https://apify.com/zane_l/shopify-dtc-store-price-radar-mcp?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts" target="_blank" rel="noopener noreferrer">
+      <div class="link-main">
+        <div class="link-title">Shopify &amp; DTC Store Price Change Radar MCP</div>
+        <div class="link-desc">Public /products.json price diffs, stockouts &amp; 32+ App stacks</div>
+      </div>
+      <span class="pill p-usd">MCP</span>
+    </a>
+  </div>
+
+  <!-- 4. VERIFIED YOUTUBE SAAS STACK -->
+  <div class="section-title" id="ai-saas">
+    <span>AI Video &amp; Voice Stack (From YouTube)</span>
+    <span>Verified</span>
+  </div>
+  <div class="stack-list">
+    <a class="link-card" data-utm="1" href="https://fliki.ai/?via=zane-liu&amp;utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts" target="_blank" rel="noopener noreferrer">
+      <div class="link-main">
+        <div class="link-title">Fliki AI — Script to Video</div>
+        <div class="link-desc">Faceless video creation, voices &amp; rapid scene assembly</div>
+      </div>
+      <span class="pill p-amber">Partner</span>
+    </a>
+    <a class="link-card" data-utm="1" href="https://try.elevenlabs.io/6cylfrgpngj9?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts" target="_blank" rel="noopener noreferrer">
+      <div class="link-main">
+        <div class="link-title">ElevenLabs — AI Voice &amp; Cloning</div>
+        <div class="link-desc">Studio-grade voiceovers, dubbing &amp; creator audio</div>
+      </div>
+      <span class="pill p-amber">Partner</span>
+    </a>
+    <a class="link-card" data-utm="1" href="https://vidiq.com/zaneailab?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts" target="_blank" rel="noopener noreferrer">
+      <div class="link-main">
+        <div class="link-title">vidIQ — YouTube Growth &amp; SEO</div>
+        <div class="link-desc">Keyword research, title scoring &amp; competitor tracking</div>
+      </div>
+      <span class="pill p-amber">Partner</span>
+    </a>
+  </div>
+  <p class="disclosure">Disclosure: Partner links above are verified creator referral links from Zane AI Lab (<code>affiliate_hot_swap.json</code>). If you sign up through them, we may earn a commission at no extra cost to you.</p>
+
+  <!-- BONUS FREE OPEN KIT -->
+  <div class="section-title">
+    <span>Open Starter Kit &amp; Services</span>
+    <span>More</span>
+  </div>
+  <div class="stack-list">
+    <a class="link-card" data-utm="1" href="https://github.com/Zane-L/ai-search-geo-b2b-mcp-kit?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts" target="_blank" rel="noopener noreferrer">
+      <div class="link-main">
+        <div class="link-title">GitHub: ai-search-geo-b2b-mcp-kit</div>
+        <div class="link-desc">Free MCP configs + 3 import-ready n8n workflow templates</div>
+      </div>
+      <span class="pill p-free">OSS</span>
+    </a>
+    <a class="link-card" data-utm="1" href="https://zane-l.github.io/services/?utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts">
+      <div class="link-main">
+        <div class="link-title">Compare Store Briefs &amp; Retainers</div>
+        <div class="link-desc">$49 / $149 one-off packs &amp; $299–$1,500+/mo agency plans</div>
+      </div>
+      <span class="pill p-usd">INFO</span>
+    </a>
+  </div>
+
+  <details>
+    <summary>YouTube Shorts Attribution URL Template</summary>
+    <p style="margin:8px 0 6px;">Pass any video ID with <code>?v=VIDEO_ID</code> and this page automatically attaches <code>utm_content=VIDEO_ID</code> to every outbound link while preserving <code>utm_source=stack_hub&amp;utm_medium=referral&amp;utm_campaign=yt_shorts</code>:</p>
+    <p style="margin:0;"><code>https://zane-l.github.io/stack/?v=k_Is2ANAhc0</code></p>
+  </details>
+
+  <footer>
+    Support: <a href="mailto:lzw6006@gmail.com">lzw6006@gmail.com</a> ·
+    <a href="https://zane-l.github.io/privacy.html">Privacy</a> ·
+    <a href="https://zane-l.github.io/terms.html">Terms</a> ·
+    <a href="https://zane-l.github.io/llms.txt">llms.txt</a>
+  </footer>
+</div>
+
+<script>
+// Theme toggle (default dark)
+const themeBtn = document.getElementById('themeToggle');
+function applyTheme(theme) {
+  const safe = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', safe);
+  themeBtn.textContent = safe === 'dark' ? 'Light mode' : 'Dark mode';
+  try { localStorage.setItem('zl_theme', safe); } catch (_) {}
+}
+try {
+  const saved = localStorage.getItem('zl_theme');
+  if (saved === 'light' || saved === 'dark') applyTheme(saved);
+} catch (_) {}
+themeBtn.addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+});
+
+// Optional per-video attribution pass-through (?v=VIDEO_ID or ?src=LABEL)
+(function attachVideoAttribution() {
+  const params = new URLSearchParams(window.location.search);
+  const videoId = (params.get('v') || params.get('vid') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32);
+  const srcTag = (params.get('src') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32);
+  if (!videoId && !srcTag) return;
+
+  const pill = document.getElementById('refPill');
+  pill.style.display = 'inline-block';
+  pill.textContent = videoId ? ('From video: ' + videoId) : ('From: ' + srcTag);
+
+  document.querySelectorAll('a[data-utm="1"]').forEach((a) => {
+    try {
+      const u = new URL(a.href);
+      u.searchParams.set('utm_source', 'stack_hub');
+      u.searchParams.set('utm_medium', 'referral');
+      u.searchParams.set('utm_campaign', 'yt_shorts');
+      if (videoId) u.searchParams.set('utm_content', videoId);
+      else if (srcTag) u.searchParams.set('utm_content', srcTag);
+      a.href = u.toString();
+    } catch (_) {}
+  });
+})();
+</script>
+</body>
+</html>
