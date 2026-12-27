@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://zane-l.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>The Free AI Search (GEO), Unit Economics &amp; MCP Toolkit: 10 Client-Side Utilities + 3 Pure-HTTP Servers</title>
+      <link>https://zane-l.github.io/posts/free-ai-search-geo-mcp-toolkit.html</link>
+      <guid isPermaLink="true">https://zane-l.github.io/posts/free-ai-search-geo-mcp-toolkit.html</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>How we built a zero-login, client-side browser toolkit (4 live now, expanding to 10), a mobile-first /stack/ hub, and 3 pure-HTTP Apify Standby MCP servers for SEO/GEO engineers, B2B teams, and Shopify brands.</description>
+    </item>
+    <item>
       <title>How to Block AI Training Crawlers Without Disappearing from ChatGPT Search &amp; Perplexity (RFC-9309 Guide)</title>
       <link>https://zane-l.github.io/posts/robots-txt-ai-training-vs-ai-search-rfc9309.html</link>
       <guid isPermaLink="true">https://zane-l.github.io/posts/robots-txt-ai-training-vs-ai-search-rfc9309.html</guid>
