@@ -7,13 +7,20 @@
 - [Building a Pure-HTTP Agency Outbound Pipeline with n8n, MCP & Zero LLM Token Spend](https://zane-l.github.io/posts/automated-agency-outbound-n8n-mcp-pipeline.html): Step-by-step architecture for a 5-node n8n workflow that audits prospects for SEO/AI Search flaws, filters actionable leads, and enriches verified decision-makers with zero headless Chrome.
 - [I Audited 5,000 Live Websites for AI Search (GEO) Readiness: Real Numbers on /llms.txt, Accidental ChatGPT Blocks & Empty JS Shells](https://zane-l.github.io/posts/5000-websites-ai-search-geo-benchmark.html): Empirical pure-HTTP benchmark across 5,000 live domains measuring /llms.txt adoption, RFC-9309 AI citation bot blocks, empty SPA shells, verified broken links, and security headers.
 
+## Quick Stack Hub (Mobile & YouTube Shorts Directory)
+- [Zane AI Lab Quick Stack Hub](https://zane-l.github.io/stack/): Single mobile-first hub aggregating all 4 free client-side tools, 5 Ko-fi digital packs ($19–$299/mo), 3 Apify MCP actors with live examples, and verified AI video/voice creator tools.
+
 ## Free Interactive Browser Tools
-- [AI Search (GEO) Crawler Checker & /llms.txt Generator](https://zane-l.github.io/tools/ai-search-checker.html): 100% client-side RFC-9309 robots.txt evaluator for 19 bots plus /llms.txt validator and generator.
+- [AI Search (GEO) Crawler Checker & /llms.txt Generator](https://zane-l.github.io/tools/ai-search-checker.html): 100% client-side RFC-9309 evaluator for 19 bots plus /llms.txt validator and generator.
+- [Shopify & DTC Net Margin, ROAS & Break-Even CPA Calculator](https://zane-l.github.io/tools/shopify-margin-calculator.html): 100% client-side unit economics calculator with 6 industry presets, revenue breakdown, break-even ROAS/CPA, Markdown brief export, and 10%–20% competitor discount simulator.
 - [JSON-LD Schema Generator & Validator](https://zane-l.github.io/tools/json-ld-schema-generator.html): 100% client-side Schema.org generator and validator for Organization, OnlineStore, Product, FAQPage, and SoftwareApplication.
 - [Multi-Turn AI Token Cost & API Bill Calculator](https://zane-l.github.io/tools/ai-token-cost-calculator.html): 100% client-side multi-turn token snowball calculator with Prompt Caching discounts, sliding-window pruning, and cross-model comparison (Claude, GPT-4o/4.1, Gemini 2.5, DeepSeek).
 
-## Services & Done-For-You Briefs
-- [AI Visibility Briefs & White-Label Growth Intelligence](https://zane-l.github.io/services/): Zero-subscription one-off Shopify & DTC store packs ($49 Quick Fix Brief, $149 Full Fix Pack + 5-Competitor Price & Stockout Brief) and recurring AI Growth & Competitor Intelligence retainers ($299/mo Growth Brand, $999/mo Multi-Brand/Scale, $1,500+/mo Agency White-Label).
+## Digital Products & Done-For-You Briefs (Ko-fi)
+- [AI Code Guard Pro ($19 Lifetime Single-Device License)](https://ko-fi.com/s/f50a425b69): Local diff-guard & token-cost safety CLI with offline Ed25519 licensing.
+- [10-in-1 Agency Outbound & GEO Automation Pack ($29)](https://ko-fi.com/s/bd93bcbed6): 10 zero-secret n8n workflows + Claude Desktop MCP config + 15 prompts.
+- [Quick AI Visibility & SEO Fix Brief ($49)](https://ko-fi.com/c/cb79c22fac) & [Full Fix Pack + 5-Competitor Brief ($149)](https://ko-fi.com/c/5b8f79e6dc): Zero-subscription store & competitor briefs.
+- [AI Visibility Briefs & White-Label Growth Intelligence](https://zane-l.github.io/services/): One-off packs ($49 / $149) and recurring retainers ($299/mo Growth Brand, $999/mo Multi-Brand/Scale, $1,500+/mo Agency White-Label).
 - Support Contact: lzw6006@gmail.com
 - Instant Checkout (PayPal & Card): https://ko-fi.com/zaneailab
 - [Privacy Policy](https://zane-l.github.io/privacy.html) · [Terms of Service & Refund Policy](https://zane-l.github.io/terms.html)
@@ -21,7 +28,8 @@
 ## Published Apify Store Actors & Standby MCP Servers
 - [SEO & AI Search (GEO) Auditor MCP](https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp): 4-pillar SEO + 19-bot AI Search matrix, verified broken links, white-label reports & auto-validated fixes.
 - [B2B Company Enricher MCP](https://apify.com/zane_l/b2b-company-enricher-mcp): Verified emails, paired executive LinkedIn profiles, live ATS jobs, 115+ tech stacks & DNS email health.
-- Combined MCP Endpoint: https://mcp.apify.com/?tools=zane_l/seo-geo-ai-visibility-auditor-mcp,zane_l/b2b-company-enricher-mcp
+- [Shopify & DTC Store Price Change Radar MCP](https://apify.com/zane_l/shopify-dtc-store-price-radar-mcp): Public Shopify catalog monitoring, variant price/stockout signals & 32+ App stack detection.
+- Combined MCP Endpoint: https://mcp.apify.com/?tools=zane_l/seo-geo-ai-visibility-auditor-mcp,zane_l/b2b-company-enricher-mcp,zane_l/shopify-dtc-store-price-radar-mcp
 
 ## Free Open Starter Kit
 - [Zane-L/ai-search-geo-b2b-mcp-kit](https://github.com/Zane-L/ai-search-geo-b2b-mcp-kit): Copy-paste MCP configs and 3 import-ready n8n workflow templates.
