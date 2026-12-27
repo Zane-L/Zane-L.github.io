@@ -9,9 +9,9 @@
 - [I Audited 5,000 Live Websites for AI Search (GEO) Readiness: Real Numbers on /llms.txt, Accidental ChatGPT Blocks & Empty JS Shells](https://zane-l.github.io/posts/5000-websites-ai-search-geo-benchmark.html): Empirical pure-HTTP benchmark across 5,000 live domains measuring /llms.txt adoption, RFC-9309 AI citation bot blocks, empty SPA shells, verified broken links, and security headers.
 
 ## Quick Stack Hub (Mobile & YouTube Shorts Directory)
-- [Zane AI Lab Quick Stack Hub](https://zane-l.github.io/stack/): Single mobile-first hub aggregating 10 free client-side tools, 5 Ko-fi digital packs ($19–$299/mo), 3 Apify MCP actors with live examples, and verified AI video/voice creator tools.
+- [Zane AI Lab Quick Stack Hub](https://zane-l.github.io/stack/): Single mobile-first hub aggregating 12 free client-side tools, 5 Ko-fi digital packs ($19–$299/mo), 3 Apify MCP actors with live examples, and verified AI video/voice creator tools.
 
-## Free Interactive Browser Tools (10)
+## Free Interactive Browser Tools (12)
 - [Free AI Search (GEO) robots.txt Crawler Checker & /llms.txt Generator](https://zane-l.github.io/tools/ai-search-checker.html): Free client-side RFC-9309 robots.txt analyzer for 19 classic & AI search crawlers (ChatGPT Search, Perplexity, Claude) plus an interactive /llms.txt validator and generator. Zero sign-up.
 - [Free AI Crawler robots.txt Generator (RFC 9309)](https://zane-l.github.io/tools/robots-txt-ai-generator.html): Generate an RFC-9309 compliant robots.txt that blocks AI training scrapers (GPTBot, CCBot, ClaudeBot, Bytespider) while allowing ChatGPT Search, Perplexity & Claude citations. 100% browser-side.
 - [Free /llms.txt & /llms-full.txt Builder & Validator (AI Search GEO)](https://zane-l.github.io/tools/llms-txt-generator.html): Build, validate, and download spec-clean /llms.txt and /llms-full.txt files for ChatGPT, Perplexity, and Claude discovery. Includes SaaS, Shopify, Agency & Open-Source presets — 100% browser-side.
@@ -22,6 +22,8 @@
 - [Free SaaS Pricing Tier, MRR/ARR & LTV:CAC Calculator](https://zane-l.github.io/tools/saas-roi-pricing-calculator.html): Model SaaS MRR, ARR, gross-margin adjusted LTV, LTV:CAC ratio, CAC payback period, 3-tier pricing mix, and 12-month growth projections — 100% browser-side, zero sign-up.
 - [Free Freelance & Agency Day-Rate & Project Quote Calculator](https://zane-l.github.io/tools/freelance-day-rate-calculator.html): Calculate your sustainable freelance or agency day rate, effective hourly rate, tax & overhead buffer, and 3-tier fixed project quote (Core, Recommended, Rush). 100% browser-side, zero sign-up.
 - [Free Local CSV & Spreadsheet Deduplicator & JSON Cleaner](https://zane-l.github.io/tools/csv-json-cleaner.html): Clean, trim, deduplicate, normalize emails/URLs, rename headers, and convert CSV/TSV/JSON files 100% locally in your browser. Zero upload, zero server storage, zero sign-up.
+- [Free US Section 321 De Minimis Repeal & Shopify Tariff Impact Calculator](https://zane-l.github.io/tools/tariff-impact-calculator.html): Model US Section 321 de minimis repeal impact on Shopify & DTC profit margins. Compare $0 duty vs. HTS base duty, additional tariffs, MPF/brokerage fees, suggested price lifts, and break-even ROAS shifts — 100% browser-side.
+- [Free Agentic Commerce Readiness Checker & UCP / JSON-LD / llms.txt Generator](https://zane-l.github.io/tools/ucp-schema-readiness-checker.html): Audit pasted HTML, JSON-LD Product/Offer schema, robots.txt AI crawler rules, and llms.txt 100% locally in your browser. Score 0-100 readiness and generate minimal open-standard UCP manifest JSON, JSON-LD, and llms.txt patches.
 
 ## Digital Products & Done-For-You Briefs (Ko-fi)
 - [AI Code Guard Pro ($19 Lifetime Single-Device License)](https://ko-fi.com/s/f50a425b69): Local diff-guard & token-cost safety CLI with offline Ed25519 licensing.
