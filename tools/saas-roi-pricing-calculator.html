@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free SaaS Pricing Tier, MRR/ARR &amp; LTV:CAC Calculator | Zane L</title>
+<meta name="description" content="Model SaaS MRR, ARR, gross-margin adjusted LTV, LTV:CAC ratio, CAC payback period, 3-tier pricing mix, and 12-month growth projections — 100% browser-side, zero sign-up.">
+<link rel="canonical" href="https://zane-l.github.io/tools/saas-roi-pricing-calculator.html">
+<meta property="og:title" content="Free SaaS Pricing Tier, MRR/ARR &amp; LTV:CAC Calculator">
+<meta property="og:description" content="Calculate real SaaS unit economics, 3-tier pricing mix, LTV:CAC health, payback months, and export a 12-month CSV or Markdown brief. Zero sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zane-l.github.io/tools/saas-roi-pricing-calculator.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Free SaaS Pricing Tier, MRR/ARR & LTV:CAC Calculator","url":"https://zane-l.github.io/tools/saas-roi-pricing-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Client-side SaaS financial modeler for 3-tier pricing mix, MRR/ARR growth, gross-margin adjusted LTV:CAC ratio, and CAC payback period.","author":{"@type":"Person","name":"Zane L","url":"https://apify.com/zane_l"}}
+</script>
+<style>
+:root,
+html[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface2: #0b1220;
+  --text: #e2e8f0;
+  --heading: #f8fafc;
+  --body-soft: #cbd5e1;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-dark: #0284c7;
+  --green: #34d399;
+  --green-bg: rgba(16, 185, 129, 0.14);
+  --red: #f87171;
+  --red-bg: rgba(239, 68, 68, 0.14);
+  --amber: #fbbf24;
+  --amber-bg: rgba(245, 158, 11, 0.14);
+  --purple: #a78bfa;
+  --border: #334155;
+  --cta-bg: linear-gradient(135deg, #0c4a6e 0%, #1e293b 70%);
+  --cta-border: #0284c7;
+  --cta-sec-text: #e0f2fe;
+}
+html[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface2: #f1f5f9;
+  --text: #0f172a;
+  --heading: #020617;
+  --body-soft: #334155;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-dark: #0369a1;
+  --green: #059669;
+  --green-bg: rgba(5, 150, 105, 0.12);
+  --red: #dc2626;
+  --red-bg: rgba(220, 38, 38, 0.10);
+  --amber: #b45309;
+  --amber-bg: rgba(217, 119, 6, 0.12);
+  --purple: #6d28d9;
+  --border: #cbd5e1;
+  --cta-bg: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 75%);
+  --cta-border: #0284c7;
+  --cta-sec-text: #0f172a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 28px 20px 64px; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+.brand { font-size: 1.15rem; font-weight: 700; color: var(--heading); }
+.header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+nav a { margin-left: 14px; color: var(--muted); font-size: 0.9rem; }
+nav a:first-child { margin-left: 0; }
+nav a.active { color: var(--accent); font-weight: 600; }
+.theme-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 4px 11px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+.theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+.eyebrow { display: inline-block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); background: var(--green-bg); border: 1px solid rgba(52,211,153,0.35); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+h1 { font-size: 1.95rem; line-height: 1.24; margin: 0 0 10px; color: var(--heading); }
+h2 { font-size: 1.2rem; margin: 0 0 10px; color: var(--heading); }
+h3 { font-size: 1.02rem; margin: 16px 0 6px; color: var(--heading); }
+.lead { color: var(--body-soft); margin: 0 0 22px; font-size: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin-bottom: 18px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1.08fr; gap: 18px; align-items: start; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .field-grid { grid-template-columns: 1fr; } }
+.control { margin-bottom: 10px; }
+.control label { display: block; font-size: 0.81rem; color: var(--body-soft); font-weight: 600; margin-bottom: 4px; }
+.control input {
+  width: 100%; background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86rem;
+}
+input:focus { outline: none; border-color: var(--accent); }
+.mini-presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.chip { background: var(--surface2); border: 1px solid var(--border); color: var(--body-soft); padding: 5px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+.chip:hover, .chip.active { border-color: var(--accent); color: var(--accent); }
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+@media (max-width: 780px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.kpi.ok { border-color: rgba(52,211,153,0.45); }
+.kpi.alert { border-color: var(--red); background: linear-gradient(180deg, var(--red-bg) 0%, var(--surface) 75%); }
+.kpi.warn { border-color: var(--amber); }
+.kpi .num { font-size: 1.5rem; font-weight: 800; color: var(--heading); line-height: 1.15; }
+.kpi .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+.kpi .sub { font-size: 0.76rem; margin-top: 5px; font-weight: 600; color: var(--muted); }
+.tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+@media (max-width: 640px) { .tier-grid { grid-template-columns: 1fr; } }
+.tier-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+.tier-box.mid { border-color: var(--accent); }
+.tier-name { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 6px; }
+.tier-box input { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.83rem; margin-bottom: 6px; }
+.tier-box label { font-size: 0.74rem; color: var(--muted); display: block; margin-bottom: 2px; }
+.tier-meta { font-size: 0.76rem; color: var(--body-soft); margin-top: 4px; }
+.bar-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+.bar-row { display: grid; grid-template-columns: 52px 1fr 94px; gap: 9px; align-items: center; font-size: 0.79rem; }
+.bar-track { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; height: 15px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8); border-radius: 4px; transition: width 0.2s ease; }
+.bar-val { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--heading); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.84rem; min-width: 520px; }
+th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.num-cell { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-align: right; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+.b-green { background: var(--green-bg); color: var(--green); }
+.b-amber { background: var(--amber-bg); color: var(--amber); }
+.b-red { background: var(--red-bg); color: var(--red); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; align-items: center; }
+.btn { background: var(--accent-dark); color: #fff; border: 0; border-radius: 7px; padding: 8px 14px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.btn:hover { filter: brightness(1.1); }
+.btn-ghost { background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 7px 12px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.status-msg { font-size: 0.82rem; color: var(--green); font-weight: 600; }
+.insight-box { background: var(--surface2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 11px 14px; margin-top: 14px; font-size: 0.84rem; color: var(--body-soft); }
+.cta { background: var(--cta-bg); border: 1px solid var(--cta-border); border-radius: 12px; padding: 22px 24px; margin-top: 22px; }
+.cta p { color: var(--body-soft); margin: 0 0 14px; font-size: 0.94rem; }
+.cta-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-primary { background: #38bdf8; color: #0f172a; padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; display: inline-block; }
+.cta-primary:hover { background: #7dd3fc; text-decoration: none; }
+.cta-sec { border: 1px solid var(--border); background: var(--surface); color: var(--cta-sec-text); padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; display: inline-block; }
+.cta-sec:hover { border-color: var(--accent); text-decoration: none; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86em; background: var(--surface2); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; }
+footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.86rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://zane-l.github.io/">Zane L · Engineering Notes</a>
+    <div class="header-right">
+      <nav>
+        <a href="https://zane-l.github.io/">Articles</a>
+        <a href="https://zane-l.github.io/services/">Services</a>
+        <a href="https://zane-l.github.io/stack/">Stack Hub</a>
+        <a href="https://zane-l.github.io/tools/shopify-margin-calculator.html">Shopify Margin</a>
+        <a href="https://zane-l.github.io/tools/saas-roi-pricing-calculator.html" class="active">SaaS Pricing</a>
+        <a href="https://apify.com/zane_l" target="_blank" rel="noopener noreferrer">Apify</a>
+        <a href="https://ko-fi.com/zaneailab" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark or light theme">Light mode</button>
+    </div>
+  </header>
+
+  <span class="eyebrow">100% Browser-Side · Zero Sign-Up · Free SaaS Modeler</span>
+  <h1>SaaS Pricing Tier, MRR/ARR &amp; LTV:CAC Calculator</h1>
+  <p class="lead">Design a 3-tier pricing mix, compute your real <strong>blended ARPU</strong>, model <strong>gross-margin adjusted LTV:CAC</strong> and <strong>CAC payback months</strong>, and project 12-month MRR/ARR growth locally in your browser.</p>
+
+  <div class="kpi-row">
+    <div class="kpi ok">
+      <div class="num" id="kpiMrr">$0</div>
+      <div class="lbl">Current MRR</div>
+      <div class="sub" id="kpiArr">$0 ARR</div>
+    </div>
+    <div class="kpi">
+      <div class="num" id="kpiLtv">$0</div>
+      <div class="lbl">Gross-Margin LTV</div>
+      <div class="sub" id="kpiArpu">Blended ARPU: $0/mo</div>
+    </div>
+    <div class="kpi" id="kpiRatioCard">
+      <div class="num" id="kpiRatio">0.0×</div>
+      <div class="lbl">LTV : CAC Ratio</div>
+      <div class="sub" id="kpiRatioSub">Target ≥ 3.0×</div>
+    </div>
+    <div class="kpi" id="kpiPaybackCard">
+      <div class="num" id="kpiPayback">0.0 mo</div>
+      <div class="lbl">CAC Payback Period</div>
+      <div class="sub" id="kpiM12">Month 12 MRR: $0</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Growth &amp; Retention Inputs</h2>
+      <div class="mini-presets" id="presetBar">
+        <button class="chip active" type="button" data-preset="micro">Micro-SaaS</button>
+        <button class="chip" type="button" data-preset="smb">B2B SMB</button>
+        <button class="chip" type="button" data-preset="midmarket">Mid-Market</button>
+        <button class="chip" type="button" data-preset="api">Usage / API</button>
+        <button class="chip" type="button" data-preset="retainer">Agency Retainer</button>
+      </div>
+      <div class="field-grid">
+        <div class="control">
+          <label for="customers">Starting Paying Customers</label>
+          <input type="number" id="customers" value="80" min="1" step="5">
+        </div>
+        <div class="control">
+          <label for="newMo">New Customers / Month</label>
+          <input type="number" id="newMo" value="18" min="0" step="1">
+        </div>
+        <div class="control">
+          <label for="churnPct">Monthly Logo Churn (%)</label>
+          <input type="number" id="churnPct" value="3.5" min="0.1" max="50" step="0.1">
+        </div>
+        <div class="control">
+          <label for="expPct">Monthly Expansion (% of MRR)</label>
+          <input type="number" id="expPct" value="1.5" min="0" max="30" step="0.1">
+        </div>
+        <div class="control">
+          <label for="cac">Blended CAC ($ / customer)</label>
+          <input type="number" id="cac" value="180" min="0" step="10">
+        </div>
+        <div class="control">
+          <label for="gmPct">Gross Margin (%)</label>
+          <input type="number" id="gmPct" value="82" min="5" max="100" step="1">
+        </div>
+        <div class="control">
+          <label for="annualDisc">Annual Prepaid Discount (%)</label>
+          <input type="number" id="annualDisc" value="20" min="0" max="50" step="1">
+        </div>
+        <div class="control">
+          <label for="fixedMo">Fixed Ops / Infra ($/mo)</label>
+          <input type="number" id="fixedMo" value="1200" min="0" step="100">
+        </div>
+      </div>
+
+      <h3 style="margin-top:16px;">3-Tier Pricing Mix (Drives Blended ARPU)</h3>
+      <div class="tier-grid">
+        <div class="tier-box">
+          <div class="tier-name">Starter</div>
+          <label for="t1Price">Monthly Price ($)</label>
+          <input type="number" id="t1Price" value="29" min="1" step="1">
+          <label for="t1Share">Customer Mix (%)</label>
+          <input type="number" id="t1Share" value="55" min="0" max="100" step="1">
+          <div class="tier-meta" id="t1Meta">—</div>
+        </div>
+        <div class="tier-box mid">
+          <div class="tier-name">Pro (Anchor)</div>
+          <label for="t2Price">Monthly Price ($)</label>
+          <input type="number" id="t2Price" value="79" min="1" step="1">
+          <label for="t2Share">Customer Mix (%)</label>
+          <input type="number" id="t2Share" value="35" min="0" max="100" step="1">
+          <div class="tier-meta" id="t2Meta">—</div>
+        </div>
+        <div class="tier-box">
+          <div class="tier-name">Scale</div>
+          <label for="t3Price">Monthly Price ($)</label>
+          <input type="number" id="t3Price" value="199" min="1" step="5">
+          <label for="t3Share">Customer Mix (%)</label>
+          <input type="number" id="t3Share" value="10" min="0" max="100" step="1">
+          <div class="tier-meta" id="t3Meta">—</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="copyBriefBtn" type="button">Copy Markdown Brief</button>
+        <button class="btn-ghost" id="dlCsvBtn" type="button">Download 12-Mo CSV</button>
+        <span class="status-msg" id="copyMsg" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>12-Month MRR Trajectory</h2>
+      <div class="bar-list" id="mrrBars"></div>
+      <div class="insight-box" id="insightBox">Calculating unit economics...</div>
+
+      <h3 style="margin-top:18px;">Milestone Projection Table</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th class="num-cell">Customers</th>
+              <th class="num-cell">MRR</th>
+              <th class="num-cell">ARR</th>
+              <th class="num-cell">Net Cash*</th>
+            </tr>
+          </thead>
+          <tbody id="projBody"></tbody>
+        </table>
+      </div>
+      <p style="font-size:0.76rem;color:var(--muted);margin:8px 0 0;">*Net Cash ≈ <code>MRR × GrossMargin% − NewCust × CAC − FixedOps</code>. Mix percentages auto-normalize if their sum ≠ 100%.</p>
+    </div>
+  </div>
+
+  <!-- COMPLETION-STATE UTM CTA -->
+  <div class="cta">
+    <h2 id="ctaHeading">Lower Your CAC With Enriched B2B Leads &amp; Automated Outbound</h2>
+    <p>Most SaaS teams miss the <strong>3.0× LTV:CAC</strong> mark because of high paid-ad CAC. Enrich verified buyer emails &amp; live hiring signals via pure HTTP, or drop our zero-secret n8n outbound workflows straight into your stack.</p>
+    <div class="cta-links">
+      <a class="cta-primary" href="https://ko-fi.com/s/bd93bcbed6?utm_source=saas_roi_calc&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">$29 10-in-1 n8n + MCP Pack</a>
+      <a class="cta-sec" href="https://ko-fi.com/s/f50a425b69?utm_source=saas_roi_calc&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">$19 AI Code Guard Pro</a>
+      <a class="cta-sec" href="https://ko-fi.com/c/5b8f79e6dc?utm_source=saas_roi_calc&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">$149 Full Fix + 5-Rival Brief</a>
+      <a class="cta-sec" href="https://apify.com/zane_l/b2b-company-enricher-mcp?utm_source=saas_roi_calc&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">B2B Enricher MCP (Apify)</a>
+    </div>
+  </div>
+
+  <article class="card" style="margin-top:20px;">
+    <h2>SaaS Pricing &amp; LTV:CAC Formulas Explained</h2>
+    <p><code>LTV = (Blended ARPU × Gross Margin %) ÷ Monthly Churn Rate</code>. A healthy bootstrapped or B2B SaaS typically targets <strong>LTV:CAC ≥ 3.0×</strong> and <strong>CAC payback ≤ 12 months</strong>. Adding an annual prepaid discount pulls cash forward so you can reinvest in acquisition sooner.</p>
+    <p>Note how small reductions in monthly churn compound dramatically over 12 months: dropping churn from 5% to 2.5% doubles LTV without spending an extra dollar on ads.</p>
+  </article>
+
+  <footer>
+    100% browser-side · Zero server retention — financial inputs stay on your device. · Built by <a href="https://apify.com/zane_l?utm_source=saas_roi_calc&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">Zane L</a>.
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/stack/">Free Stack Hub</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/freelance-day-rate-calculator.html">Day-Rate Calc</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/shopify-margin-calculator.html">Shopify Margin</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/ai-token-cost-calculator.html">AI Token Calc</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/privacy.html">Privacy</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/terms.html">Terms</a>
+  </footer>
+</div>
+
+<script>
+const PRESETS = {
+  micro:     { customers: 80,  newMo: 18, churnPct: 3.5, expPct: 1.5, cac: 180,  gmPct: 82, annualDisc: 20, fixedMo: 1200,  t1Price: 29,  t1Share: 55, t2Price: 79,   t2Share: 35, t3Price: 199,  t3Share: 10 },
+  smb:       { customers: 120, newMo: 22, churnPct: 2.8, expPct: 2.0, cac: 550,  gmPct: 80, annualDisc: 20, fixedMo: 6500,  t1Price: 49,  t1Share: 45, t2Price: 129,  t2Share: 40, t3Price: 349,  t3Share: 15 },
+  midmarket: { customers: 42,  newMo: 6,  churnPct: 1.5, expPct: 3.0, cac: 2400, gmPct: 78, annualDisc: 15, fixedMo: 12000, t1Price: 299, t1Share: 40, t2Price: 699,  t2Share: 45, t3Price: 1499, t3Share: 15 },
+  api:       { customers: 150, newMo: 35, churnPct: 4.0, expPct: 3.5, cac: 220,  gmPct: 72, annualDisc: 15, fixedMo: 3500,  t1Price: 39,  t1Share: 60, t2Price: 149,  t2Share: 30, t3Price: 499,  t3Share: 10 },
+  retainer:  { customers: 12,  newMo: 3,  churnPct: 4.5, expPct: 1.5, cac: 900,  gmPct: 68, annualDisc: 10, fixedMo: 4000,  t1Price: 299, t1Share: 40, t2Price: 999,  t2Share: 40, t3Price: 1500, t3Share: 20 },
+};
+
+const FIELD_IDS = ['customers', 'newMo', 'churnPct', 'expPct', 'cac', 'gmPct', 'annualDisc', 'fixedMo', 't1Price', 't1Share', 't2Price', 't2Share', 't3Price', 't3Share'];
+const num = (id) => Math.max(0, Number(document.getElementById(id).value) || 0);
+const fmtMoney = (n) => (n < 0 ? '-$' : '$') + Math.round(Math.abs(n)).toLocaleString('en-US');
+
+function computeModel() {
+  const customers = Math.max(1, num('customers'));
+  const newMo = num('newMo');
+  const churn = Math.max(0.001, num('churnPct') / 100);
+  const exp = num('expPct') / 100;
+  const cac = num('cac');
+  const gm = Math.max(0.01, Math.min(1, num('gmPct') / 100));
+  const annualDisc = Math.min(0.8, num('annualDisc') / 100);
+  const fixedMo = num('fixedMo');
+
+  const p1 = num('t1Price'), s1 = num('t1Share');
+  const p2 = num('t2Price'), s2 = num('t2Share');
+  const p3 = num('t3Price'), s3 = num('t3Share');
+  const sumS = s1 + s2 + s3 || 1;
+  const w1 = s1 / sumS, w2 = s2 / sumS, w3 = s3 / sumS;
+
+  const arpu = p1 * w1 + p2 * w2 + p3 * w3;
+  const mrr = customers * arpu;
+  const arr = mrr * 12;
+  const ltv = (arpu * gm) / churn;
+  const ratio = cac > 0 ? ltv / cac : Infinity;
+  const payback = arpu * gm > 0 ? cac / (arpu * gm) : Infinity;
+
+  const months = [];
+  let curCust = customers;
+  let curMrr = mrr;
+  for (let m = 1; m <= 12; m++) {
+    const netCash = curMrr * gm - newMo * cac - fixedMo;
+    months.push({ month: m, customers: curCust, mrr: curMrr, arr: curMrr * 12, netCash });
+    const churned = curCust * churn;
+    const nextCust = Math.max(0, curCust - churned + newMo);
+    const expansionMrr = curMrr * exp;
+    curMrr = Math.max(0, curMrr * (1 - churn) + expansionMrr + newMo * arpu);
+    curCust = nextCust;
+  }
+
+  return {
+    arpu, mrr, arr, ltv, ratio, payback, gm, churnPct: churn * 100, annualDisc, cac, fixedMo, newMo,
+    tiers: [
+      { name: 'Starter', price: p1, weight: w1, mrr: mrr * w1 },
+      { name: 'Pro', price: p2, weight: w2, mrr: mrr * w2 },
+      { name: 'Scale', price: p3, weight: w3, mrr: mrr * w3 },
+    ],
+    months,
+  };
+}
+
+function render() {
+  const m = computeModel();
+  document.getElementById('kpiMrr').textContent = fmtMoney(m.mrr);
+  document.getElementById('kpiArr').textContent = fmtMoney(m.arr) + ' ARR';
+  document.getElementById('kpiLtv').textContent = fmtMoney(m.ltv);
+  document.getElementById('kpiArpu').textContent = 'Blended ARPU: $' + m.arpu.toFixed(2) + '/mo';
+
+  const ratioTxt = Number.isFinite(m.ratio) ? m.ratio.toFixed(1) + '×' : '∞';
+  document.getElementById('kpiRatio').textContent = ratioTxt;
+  const rCard = document.getElementById('kpiRatioCard');
+  if (m.ratio >= 3) {
+    rCard.className = 'kpi ok';
+    document.getElementById('kpiRatioSub').textContent = 'Healthy (≥ 3.0×)';
+  } else if (m.ratio >= 1.5) {
+    rCard.className = 'kpi warn';
+    document.getElementById('kpiRatioSub').textContent = 'Tight (1.5×–3.0×)';
+  } else {
+    rCard.className = 'kpi alert';
+    document.getElementById('kpiRatioSub').textContent = 'Unsustainable (< 1.5×)';
+  }
+
+  document.getElementById('kpiPayback').textContent = Number.isFinite(m.payback) ? m.payback.toFixed(1) + ' mo' : 'N/A';
+  const pCard = document.getElementById('kpiPaybackCard');
+  pCard.className = 'kpi ' + (m.payback <= 12 ? 'ok' : (m.payback <= 18 ? 'warn' : 'alert'));
+  const m12 = m.months[11];
+  document.getElementById('kpiM12').textContent = 'M12 MRR: ' + fmtMoney(m12.mrr);
+
+  m.tiers.forEach((t, idx) => {
+    const annualPrice = Math.round(t.price * 12 * (1 - m.annualDisc));
+    document.getElementById('t' + (idx + 1) + 'Meta').textContent =
+      (t.weight * 100).toFixed(0) + '% share · ' + fmtMoney(t.mrr) + '/mo · $' + annualPrice.toLocaleString('en-US') + '/yr';
+  });
+
+  const maxMrr = Math.max(...m.months.map((r) => r.mrr), 1);
+  document.getElementById('mrrBars').innerHTML = m.months.map((r) => {
+    const w = ((r.mrr / maxMrr) * 100).toFixed(1);
+    return '<div class="bar-row">' +
+      '<span style="color:var(--muted);">Mo ' + r.month + '</span>' +
+      '<div class="bar-track"><div class="bar-fill" style="width:' + w + '%"></div></div>' +
+      '<span class="bar-val">' + fmtMoney(r.mrr) + '</span>' +
+    '</div>';
+  }).join('');
+
+  const keyMonths = [0, 2, 5, 8, 11].map((i) => m.months[i]);
+  document.getElementById('projBody').innerHTML = keyMonths.map((r) =>
+    '<tr><td><strong>Month ' + r.month + '</strong></td>' +
+    '<td class="num-cell">' + Math.round(r.customers).toLocaleString('en-US') + '</td>' +
+    '<td class="num-cell">' + fmtMoney(r.mrr) + '</td>' +
+    '<td class="num-cell">' + fmtMoney(r.arr) + '</td>' +
+    '<td class="num-cell">' + fmtMoney(r.netCash) + '</td></tr>'
+  ).join('');
+
+  const insight = document.getElementById('insightBox');
+  const growthPct = m.mrr > 0 ? Math.round(((m12.mrr - m.mrr) / m.mrr) * 100) : 0;
+  insight.innerHTML = '<strong>12-Month Outlook:</strong> Starting at <strong>' + fmtMoney(m.mrr) + ' MRR</strong>, your model reaches <strong>' + fmtMoney(m12.mrr) + ' MRR</strong> (' + (growthPct >= 0 ? '+' : '') + growthPct + '%) and <strong>' + fmtMoney(m12.arr) + ' ARR</strong>. Annual prepaid billing lifts upfront cash while keeping LTV:CAC at <strong>' + ratioTxt + '</strong>.';
+}
+
+function buildCsv() {
+  const m = computeModel();
+  const lines = ['month,customers,mrr_usd,arr_usd,net_cash_usd'];
+  m.months.forEach((r) => lines.push([r.month, Math.round(r.customers), Math.round(r.mrr), Math.round(r.arr), Math.round(r.netCash)].join(',')));
+  return lines.join('\n') + '\n';
+}
+
+function buildMarkdown() {
+  const m = computeModel();
+  const m12 = m.months[11];
+  return [
+    '## SaaS Pricing & LTV:CAC Brief',
+    '- **Current MRR / ARR**: ' + fmtMoney(m.mrr) + ' / ' + fmtMoney(m.arr),
+    '- **Blended ARPU**: $' + m.arpu.toFixed(2) + '/mo | **Gross Margin**: ' + Math.round(m.gm * 100) + '%',
+    '- **Monthly Logo Churn**: ' + m.churnPct.toFixed(1) + '% | **CAC**: ' + fmtMoney(m.cac),
+    '- **LTV**: ' + fmtMoney(m.ltv) + ' | **LTV:CAC**: ' + (Number.isFinite(m.ratio) ? m.ratio.toFixed(1) + '×' : '∞') + ' | **Payback**: ' + (Number.isFinite(m.payback) ? m.payback.toFixed(1) + ' mo' : 'N/A'),
+    '- **Month 12 Projection**: ' + fmtMoney(m12.mrr) + ' MRR (' + fmtMoney(m12.arr) + ' ARR), ' + Math.round(m12.customers) + ' customers',
+    '- Generated locally via https://zane-l.github.io/tools/saas-roi-pricing-calculator.html',
+  ].join('\n');
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (_) {}
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function showMsg(txt) {
+  const el = document.getElementById('copyMsg');
+  el.textContent = txt;
+  setTimeout(() => { el.textContent = ''; }, 2400);
+}
+
+const themeBtn = document.getElementById('themeToggle');
+function applyTheme(theme) {
+  const safe = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', safe);
+  themeBtn.textContent = safe === 'dark' ? 'Light mode' : 'Dark mode';
+  try { localStorage.setItem('zl_theme', safe); } catch (_) {}
+}
+try {
+  const saved = localStorage.getItem('zl_theme');
+  if (saved === 'light' || saved === 'dark') applyTheme(saved);
+} catch (_) {}
+themeBtn.addEventListener('click', () => {
+  applyTheme((document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark');
+});
+
+FIELD_IDS.forEach((id) => document.getElementById(id).addEventListener('input', render));
+document.querySelectorAll('#presetBar .chip').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const p = PRESETS[btn.dataset.preset];
+    if (!p) return;
+    FIELD_IDS.forEach((id) => { document.getElementById(id).value = p[id]; });
+    document.querySelectorAll('#presetBar .chip').forEach((c) => c.classList.toggle('active', c === btn));
+    render();
+  });
+});
+document.getElementById('copyBriefBtn').addEventListener('click', async () => {
+  showMsg((await copyText(buildMarkdown())) ? 'Copied Markdown brief!' : 'Copy blocked — select manually');
+});
+document.getElementById('dlCsvBtn').addEventListener('click', () => {
+  const blob = new Blob([buildCsv()], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'saas-12-month-projection.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showMsg('Downloaded CSV!');
+});
+
+render();
+</script>
+</body>
+</html>
