@@ -1,14 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://zane-l.github.io/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://zane-l.github.io/services/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://zane-l.github.io/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://zane-l.github.io/services/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://zane-l.github.io/stack/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://zane-l.github.io/privacy.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://zane-l.github.io/terms.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://zane-l.github.io/privacy.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://zane-l.github.io/terms.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://zane-l.github.io/tools/ai-search-checker.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://zane-l.github.io/tools/ai-token-cost-calculator.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://zane-l.github.io/tools/json-ld-schema-generator.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://zane-l.github.io/tools/robots-txt-ai-generator.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://zane-l.github.io/tools/llms-txt-generator.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://zane-l.github.io/tools/shopify-margin-calculator.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://zane-l.github.io/tools/json-ld-schema-generator.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://zane-l.github.io/tools/ai-token-cost-calculator.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://zane-l.github.io/tools/mcp-config-generator.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://zane-l.github.io/tools/saas-roi-pricing-calculator.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://zane-l.github.io/tools/freelance-day-rate-calculator.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://zane-l.github.io/tools/csv-json-cleaner.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://zane-l.github.io/posts/free-ai-search-geo-mcp-toolkit.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://zane-l.github.io/posts/robots-txt-ai-training-vs-ai-search-rfc9309.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://zane-l.github.io/posts/automated-agency-outbound-n8n-mcp-pipeline.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://zane-l.github.io/posts/5000-websites-ai-search-geo-benchmark.html</loc><lastmod>2026-12-25</lastmod></url>
