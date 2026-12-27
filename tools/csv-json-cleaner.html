@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Local CSV &amp; Spreadsheet Deduplicator &amp; JSON Cleaner | Zane L</title>
+<meta name="description" content="Clean, trim, deduplicate, normalize emails/URLs, rename headers, and convert CSV/TSV/JSON files 100% locally in your browser. Zero upload, zero server storage, zero sign-up.">
+<link rel="canonical" href="https://zane-l.github.io/tools/csv-json-cleaner.html">
+<meta property="og:title" content="Free Privacy-First Local CSV Deduplicator &amp; JSON Schema Cleaner">
+<meta property="og:description" content="Drop a messy CRM, B2B lead list, or Shopify CSV — deduplicate rows, normalize URLs/emails, map headers, and export clean CSV, JSON, or JSONL with zero upload.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zane-l.github.io/tools/csv-json-cleaner.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Free Local CSV & Spreadsheet Deduplicator & JSON Cleaner","url":"https://zane-l.github.io/tools/csv-json-cleaner.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"100% client-side RFC-4180 CSV, TSV, and JSON deduplicator, email/URL normalizer, header cleaner, and schema mapper with zero server uploads.","author":{"@type":"Person","name":"Zane L","url":"https://apify.com/zane_l"}}
+</script>
+<style>
+:root,
+html[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface2: #0b1220;
+  --text: #e2e8f0;
+  --heading: #f8fafc;
+  --body-soft: #cbd5e1;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-dark: #0284c7;
+  --green: #34d399;
+  --green-bg: rgba(16, 185, 129, 0.14);
+  --red: #f87171;
+  --red-bg: rgba(239, 68, 68, 0.14);
+  --amber: #fbbf24;
+  --amber-bg: rgba(245, 158, 11, 0.14);
+  --border: #334155;
+  --cta-bg: linear-gradient(135deg, #0c4a6e 0%, #1e293b 70%);
+  --cta-border: #0284c7;
+  --cta-sec-text: #e0f2fe;
+}
+html[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface2: #f1f5f9;
+  --text: #0f172a;
+  --heading: #020617;
+  --body-soft: #334155;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-dark: #0369a1;
+  --green: #059669;
+  --green-bg: rgba(5, 150, 105, 0.12);
+  --red: #dc2626;
+  --red-bg: rgba(220, 38, 38, 0.10);
+  --amber: #b45309;
+  --amber-bg: rgba(217, 119, 6, 0.12);
+  --border: #cbd5e1;
+  --cta-bg: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 75%);
+  --cta-border: #0284c7;
+  --cta-sec-text: #0f172a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 64px; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+.brand { font-size: 1.15rem; font-weight: 700; color: var(--heading); }
+.header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+nav a { margin-left: 14px; color: var(--muted); font-size: 0.9rem; }
+nav a:first-child { margin-left: 0; }
+nav a.active { color: var(--accent); font-weight: 600; }
+.theme-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 4px 11px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+.theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+.eyebrow { display: inline-block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); background: var(--green-bg); border: 1px solid rgba(52,211,153,0.35); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+h1 { font-size: 1.95rem; line-height: 1.24; margin: 0 0 10px; color: var(--heading); }
+h2 { font-size: 1.2rem; margin: 0 0 10px; color: var(--heading); }
+h3 { font-size: 1.01rem; margin: 14px 0 6px; color: var(--heading); }
+.lead { color: var(--body-soft); margin: 0 0 22px; font-size: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin-bottom: 18px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+@media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+@media (max-width: 780px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.kpi.ok { border-color: rgba(52,211,153,0.45); }
+.kpi .num { font-size: 1.48rem; font-weight: 800; color: var(--heading); line-height: 1.15; }
+.kpi .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+.kpi .sub { font-size: 0.76rem; margin-top: 5px; font-weight: 600; color: var(--muted); }
+.drop-zone { border: 2px dashed var(--border); border-radius: 10px; padding: 14px; text-align: center; background: var(--surface2); font-size: 0.84rem; color: var(--muted); margin-bottom: 10px; cursor: pointer; }
+.drop-zone.drag { border-color: var(--accent); color: var(--accent); background: rgba(56,189,248,0.08); }
+.mini-presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+.chip { background: var(--surface2); border: 1px solid var(--border); color: var(--body-soft); padding: 5px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+.chip:hover, .chip.active { border-color: var(--accent); color: var(--accent); }
+textarea {
+  width: 100%; background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; line-height: 1.45; resize: vertical;
+}
+select, input[type="text"] {
+  background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 7px; padding: 6px 9px; font-size: 0.82rem;
+}
+.opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+@media (max-width: 520px) { .opt-grid { grid-template-columns: 1fr; } }
+.chk { display: flex; align-items: center; gap: 7px; font-size: 0.81rem; color: var(--body-soft); cursor: pointer; }
+.chk input { accent-color: var(--accent); }
+.col-map { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.col-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 4px 8px; font-size: 0.76rem; }
+.col-pill input[type="text"] { width: 112px; padding: 2px 5px; font-size: 0.75rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.table-wrap { overflow-x: auto; max-height: 360px; border: 1px solid var(--border); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.8rem; min-width: 540px; }
+th, td { border-bottom: 1px solid var(--border); padding: 7px 9px; text-align: left; white-space: nowrap; max-width: 240px; overflow: hidden; text-overflow: ellipsis; }
+th { background: var(--surface2); color: var(--heading); position: sticky; top: 0; font-size: 0.74rem; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.btn { background: var(--accent-dark); color: #fff; border: 0; border-radius: 7px; padding: 8px 13px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+.btn:hover { filter: brightness(1.1); }
+.btn-ghost { background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 7px 11px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.status-msg { font-size: 0.82rem; color: var(--green); font-weight: 600; }
+.cta { background: var(--cta-bg); border: 1px solid var(--cta-border); border-radius: 12px; padding: 22px 24px; margin-top: 22px; }
+.cta p { color: var(--body-soft); margin: 0 0 14px; font-size: 0.94rem; }
+.cta-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-primary { background: #38bdf8; color: #0f172a; padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; display: inline-block; }
+.cta-primary:hover { background: #7dd3fc; text-decoration: none; }
+.cta-sec { border: 1px solid var(--border); background: var(--surface); color: var(--cta-sec-text); padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; display: inline-block; }
+.cta-sec:hover { border-color: var(--accent); text-decoration: none; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86em; background: var(--surface2); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; }
+footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.86rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://zane-l.github.io/">Zane L · Engineering Notes</a>
+    <div class="header-right">
+      <nav>
+        <a href="https://zane-l.github.io/">Articles</a>
+        <a href="https://zane-l.github.io/services/">Services</a>
+        <a href="https://zane-l.github.io/stack/">Stack Hub</a>
+        <a href="https://zane-l.github.io/tools/mcp-config-generator.html">MCP Config</a>
+        <a href="https://zane-l.github.io/tools/csv-json-cleaner.html" class="active">CSV Cleaner</a>
+        <a href="https://apify.com/zane_l" target="_blank" rel="noopener noreferrer">Apify</a>
+        <a href="https://ko-fi.com/zaneailab" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark or light theme">Light mode</button>
+    </div>
+  </header>
+
+  <span class="eyebrow">100% Local Processing · Zero Upload · Privacy-First</span>
+  <h1>Local CSV / Spreadsheet Deduplicator &amp; Schema Cleaner</h1>
+  <p class="lead">Drop sensitive CRM exports, B2B lead sheets, or Shopify CSVs without uploading a single byte. Automatically <strong>trim whitespace, deduplicate by key column, normalize emails &amp; URLs, rename headers</strong>, and export clean <code>.csv</code>, <code>.json</code>, or <code>.jsonl</code>.</p>
+
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="num" id="kpiIn">0</div>
+      <div class="lbl">Input Rows</div>
+      <div class="sub" id="kpiDelim">Auto delimiter</div>
+    </div>
+    <div class="kpi ok">
+      <div class="num" id="kpiOut">0</div>
+      <div class="lbl">Clean Output Rows</div>
+      <div class="sub" id="kpiCols">0 columns kept</div>
+    </div>
+    <div class="kpi">
+      <div class="num" id="kpiDedup">0</div>
+      <div class="lbl">Duplicates Removed</div>
+      <div class="sub" id="kpiEmpty">0 blank rows dropped</div>
+    </div>
+    <div class="kpi ok">
+      <div class="num" id="kpiFixed">0</div>
+      <div class="lbl">Normalized Cells</div>
+      <div class="sub">Whitespace, email, URL</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>1. Drop File or Paste CSV / TSV / JSON</h2>
+      <div class="mini-presets">
+        <button class="chip active" type="button" data-sample="leads">Sample: B2B Lead List</button>
+        <button class="chip" type="button" data-sample="shopify">Sample: Shopify Products</button>
+        <button class="chip" type="button" data-sample="json">Sample: Messy JSON Array</button>
+      </div>
+      <div class="drop-zone" id="dropZone">
+        Drop <code>.csv</code>, <code>.tsv</code>, or <code>.json</code> here — or click to pick a local file (never uploaded)
+        <input type="file" id="fileInput" accept=".csv,.tsv,.json,.txt" style="display:none;">
+      </div>
+      <textarea id="rawInput" rows="8" spellcheck="false" placeholder="Paste CSV, TSV, or JSON array here..."></textarea>
+
+      <h3 style="margin-top:14px;">2. Cleaning Rules</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px;font-size:0.81rem;">
+        <label>Dedupe key: <select id="dedupeKey"><option value="__none__">Off (keep all)</option><option value="__full__">Entire row</option></select></label>
+        <label>Keep: <select id="keepWhich"><option value="first">First</option><option value="last">Last</option></select></label>
+        <label>Headers: <select id="headerCase"><option value="keep">Keep</option><option value="snake">snake_case</option><option value="camel">camelCase</option></select></label>
+      </div>
+      <div class="opt-grid">
+        <label class="chk"><input type="checkbox" id="optTrim" checked> Trim &amp; collapse spaces</label>
+        <label class="chk"><input type="checkbox" id="optEmpty" checked> Drop blank rows</label>
+        <label class="chk"><input type="checkbox" id="optEmail" checked> Lowercase emails / strip mailto:</label>
+        <label class="chk"><input type="checkbox" id="optUrl" checked> Clean URLs (strip utm_*)</label>
+        <label class="chk"><input type="checkbox" id="optCaseInsensitive" checked> Case-insensitive dedupe</label>
+        <label class="chk"><input type="checkbox" id="optBom" checked> Strip BOM &amp; zero-width chars</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Column Mapper &amp; Output Preview</h2>
+      <p style="font-size:0.8rem;color:var(--muted);margin:0 0 6px;">Uncheck columns to drop them, or rename output headers inline:</p>
+      <div class="col-map" id="colMap"></div>
+
+      <div class="table-wrap" style="margin-top:12px;">
+        <table id="previewTable">
+          <thead id="previewHead"></thead>
+          <tbody id="previewBody"></tbody>
+        </table>
+      </div>
+      <p style="font-size:0.75rem;color:var(--muted);margin:6px 0 0;" id="previewNote">Showing up to 20 cleaned rows locally.</p>
+
+      <div class="btn-row">
+        <button class="btn" type="button" id="dlCsvBtn">Download Clean .csv</button>
+        <button class="btn-ghost" type="button" id="dlJsonBtn">Download .json</button>
+        <button class="btn-ghost" type="button" id="dlJsonlBtn">Download .jsonl</button>
+        <button class="btn-ghost" type="button" id="copyCsvBtn">Copy CSV</button>
+        <span class="status-msg" id="copyMsg" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPLETION-STATE UTM CTA -->
+  <div class="cta">
+    <h2>Clean List Ready — Need Verified Emails, Job Signals &amp; Tech Stacks?</h2>
+    <p>Once your spreadsheet is deduplicated, enrich every domain via pure HTTP with our <strong>B2B Company Enricher MCP</strong>, or automate recurring cleanup inside n8n with our <strong>10-in-1 Agency Pack ($29)</strong>.</p>
+    <div class="cta-links">
+      <a class="cta-primary" href="https://apify.com/zane_l/b2b-company-enricher-mcp?utm_source=csv_json_cleaner&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">Enrich Leads With Apify MCP</a>
+      <a class="cta-sec" href="https://ko-fi.com/s/bd93bcbed6?utm_source=csv_json_cleaner&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">$29 10-in-1 n8n + MCP Pack</a>
+      <a class="cta-sec" href="https://ko-fi.com/s/f50a425b69?utm_source=csv_json_cleaner&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">$19 AI Code Guard Pro</a>
+      <a class="cta-sec" href="https://ko-fi.com/c/5b8f79e6dc?utm_source=csv_json_cleaner&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">$149 Full Pack + 5-Rival Brief</a>
+    </div>
+  </div>
+
+  <footer>
+    100% browser-side · Zero upload, zero server retention — processed entirely in memory on your device. · Built by <a href="https://apify.com/zane_l?utm_source=csv_json_cleaner&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">Zane L</a>.
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/stack/">Free Stack Hub</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/mcp-config-generator.html">MCP Config</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/json-ld-schema-generator.html">JSON-LD Gen</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/shopify-margin-calculator.html">Shopify Margin</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/privacy.html">Privacy</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/terms.html">Terms</a>
+  </footer>
+</div>
+
+<script>
+const SAMPLES = {
+  leads: `Full Name, Work Email ,Company Website,Plan
+  Alex Rivera  ,MAILTO:Alex@AcmeSaaS.com,https://acmesaas.com/?utm_source=linkedin&ref=ad,Pro
+Alex Rivera,alex@acmesaas.com,https://ACMESAAS.com/,Pro
+,,,
+  Priya   Nair ,priya@northstar.io,https://northstar.io/pricing?utm_campaign=q4,Starter
+Jordan Lee,jordan@cedarroast.co,https://cedarroast.co/,Scale
+Priya Nair,PRIYA@northstar.io,https://northstar.io/,Starter`,
+  shopify: `SKU,Product Title,Price,Vendor URL,In Stock
+TEE-001,"  Heavyweight Tee, Black  ",38.00,https://brand.com/products/tee?utm_source=meta,true
+TEE-001,Heavyweight Tee, Black,38.00,https://brand.com/products/tee,true
+MUG-004,"Ceramic Pour-Over Mug",24.50,https://brand.com/products/mug/,true
+,,,
+BAG-009,"Canvas Weekender",118.00,https://brand.com/products/bag?utm_medium=email,false`,
+  json: JSON.stringify([
+    { 'First Name': '  Maya ', Email: 'MAYA@SIGNAL.IO', Website: 'https://signal.io/?utm_source=gh' },
+    { 'First Name': 'Maya', Email: 'maya@signal.io', Website: 'https://signal.io/' },
+    { 'First Name': 'Liam', Email: 'mailto:Liam@Forge.dev', Website: 'https://forge.dev/docs?utm_campaign=launch' },
+  ], null, 2),
+};
+
+let parsedHeaders = [];
+let colState = []; // { orig, keep, rename }
+let lastClean = { headers: [], rows: [], delim: ',' };
+
+function stripArtifacts(s) {
+  return String(s ?? '').replace(/^\uFEFF/, '').replace(/[\u200B-\u200D\uFEFF]/g, '');
+}
+
+function detectDelimiter(text) {
+  const firstLine = text.split(/\r?\n/).find((l) => l.trim().length > 0) || '';
+  const counts = [
+    { d: ',', c: (firstLine.match(/,/g) || []).length },
+    { d: '\t', c: (firstLine.match(/\t/g) || []).length },
+    { d: ';', c: (firstLine.match(/;/g) || []).length },
+  ].sort((a, b) => b.c - a.c);
+  return counts[0].c > 0 ? counts[0].d : ',';
+}
+
+function parseCsvRfc4180(text, delim) {
+  const rows = [];
+  let row = [];
+  let field = '';
+  let inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const next = text[i + 1];
+    if (inQuotes) {
+      if (ch === '"' && next === '"') {
+        field += '"';
+        i++;
+      } else if (ch === '"') {
+        inQuotes = false;
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === delim) {
+      row.push(field);
+      field = '';
+    } else if (ch === '\r' && next === '\n') {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = '';
+      i++;
+    } else if (ch === '\n' || ch === '\r') {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = '';
+    } else {
+      field += ch;
+    }
+  }
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows;
+}
+
+function parseInput(raw) {
+  const cleaned = document.getElementById('optBom').checked ? stripArtifacts(raw) : raw;
+  const trimmed = cleaned.trim();
+  if (!trimmed) return { headers: [], rows: [], format: 'Empty' };
+
+  if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+    try {
+      const obj = JSON.parse(trimmed);
+      const arr = Array.isArray(obj) ? obj : [obj];
+      const headerSet = new Set();
+      arr.forEach((item) => {
+        if (item && typeof item === 'object') Object.keys(item).forEach((k) => headerSet.add(k));
+      });
+      const headers = [...headerSet];
+      const rows = arr.map((item) => headers.map((h) => (item && item[h] != null ? String(item[h]) : '')));
+      return { headers, rows, format: 'JSON' };
+    } catch (_) {
+      // fall through to CSV parser
+    }
+  }
+
+  const delim = detectDelimiter(trimmed);
+  const matrix = parseCsvRfc4180(cleaned, delim);
+  if (matrix.length === 0) return { headers: [], rows: [], format: 'CSV' };
+  const headers = matrix[0].map((h, i) => h.trim() || ('col_' + (i + 1)));
+  const rows = matrix.slice(1).map((r) => headers.map((_, idx) => (r[idx] != null ? r[idx] : '')));
+  const label = delim === '\t' ? 'TSV (tab)' : (delim === ';' ? 'CSV (;)' : 'CSV (,)');
+  return { headers, rows, format: label };
+}
+
+function toCase(name, mode) {
+  const base = name.trim();
+  if (mode === 'snake') {
+    return base.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'col';
+  }
+  if (mode === 'camel') {
+    return base.toLowerCase().replace(/[^a-z0-9]+([a-z0-9])/g, (_, ch) => ch.toUpperCase()).replace(/[^a-zA-Z0-9]/g, '') || 'col';
+  }
+  return base;
+}
+
+function normalizeCell(raw, opts) {
+  let val = String(raw ?? '');
+  const before = val;
+  if (opts.bom) val = stripArtifacts(val);
+  if (opts.trim) val = val.trim().replace(/\s+/g, ' ');
+  if (opts.email && /^(mailto:)?[^\s@]+@[^\s@]+\.[^\s@]+$/i.test(val)) {
+    val = val.replace(/^mailto:/i, '').toLowerCase();
+  }
+  if (opts.url && /^https?:\/\/\S+$/i.test(val)) {
+    try {
+      const u = new URL(val);
+      u.hostname = u.hostname.toLowerCase();
+      [...u.searchParams.keys()].forEach((k) => {
+        if (/^utm_/i.test(k)) u.searchParams.delete(k);
+      });
+      val = u.toString().replace(/\/$/, '');
+    } catch (_) {}
+  }
+  return { val, changed: val !== before };
+}
+
+function syncSchema(headers) {
+  const sig = headers.join('\u0001');
+  if (sig === parsedHeaders.join('\u0001')) return;
+  parsedHeaders = [...headers];
+  const caseMode = document.getElementById('headerCase').value;
+  colState = headers.map((h) => ({ orig: h, keep: true, rename: toCase(h, caseMode) }));
+
+  const sel = document.getElementById('dedupeKey');
+  const prev = sel.value;
+  sel.innerHTML = '<option value="__none__">Off (keep all)</option><option value="__full__">Entire row</option>' +
+    headers.map((h, i) => '<option value="' + i + '">Column: ' + escapeHtml(h) + '</option>').join('');
+  if ([...sel.options].some((o) => o.value === prev)) {
+    sel.value = prev;
+  } else {
+    const emailIdx = headers.findIndex((h) => /email|sku|id|url/i.test(h));
+    sel.value = emailIdx >= 0 ? String(emailIdx) : '__full__';
+  }
+  renderColMap();
+}
+
+function renderColMap() {
+  const wrap = document.getElementById('colMap');
+  wrap.innerHTML = colState.map((c, i) =>
+    '<div class="col-pill">' +
+      '<input type="checkbox" data-col-keep="' + i + '"' + (c.keep ? ' checked' : '') + '>' +
+      '<input type="text" data-col-name="' + i + '" value="' + escapeHtml(c.rename) + '" aria-label="Rename column">' +
+    '</div>'
+  ).join('');
+  wrap.querySelectorAll('input[data-col-keep]').forEach((cb) => {
+    cb.addEventListener('change', () => {
+      colState[Number(cb.dataset.colKeep)].keep = cb.checked;
+      processAndRender();
+    });
+  });
+  wrap.querySelectorAll('input[data-col-name]').forEach((inp) => {
+    inp.addEventListener('input', () => {
+      colState[Number(inp.dataset.colName)].rename = inp.value;
+      processAndRender();
+    });
+  });
+}
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function processAndRender() {
+  const parsed = parseInput(document.getElementById('rawInput').value);
+  syncSchema(parsed.headers);
+
+  const opts = {
+    trim: document.getElementById('optTrim').checked,
+    dropEmpty: document.getElementById('optEmpty').checked,
+    email: document.getElementById('optEmail').checked,
+    url: document.getElementById('optUrl').checked,
+    ci: document.getElementById('optCaseInsensitive').checked,
+    bom: document.getElementById('optBom').checked,
+    dedupeKey: document.getElementById('dedupeKey').value,
+    keepWhich: document.getElementById('keepWhich').value,
+  };
+
+  let blankDropped = 0;
+  let fixedCells = 0;
+  const cleanedRows = [];
+
+  for (const row of parsed.rows) {
+    const out = row.map((cell) => {
+      const res = normalizeCell(cell, opts);
+      if (res.changed) fixedCells++;
+      return res.val;
+    });
+    if (opts.dropEmpty && out.every((v) => v === '')) {
+      blankDropped++;
+      continue;
+    }
+    cleanedRows.push(out);
+  }
+
+  let finalRows = cleanedRows;
+  let dedupRemoved = 0;
+  if (opts.dedupeKey !== '__none__') {
+    const keyIdx = opts.dedupeKey === '__full__' ? -1 : Number(opts.dedupeKey);
+    const makeKey = (r) => {
+      const k = keyIdx >= 0 ? (r[keyIdx] ?? '') : r.join('\u0001');
+      return opts.ci ? k.toLowerCase() : k;
+    };
+    if (opts.keepWhich === 'first') {
+      const seen = new Set();
+      finalRows = [];
+      for (const r of cleanedRows) {
+        const k = makeKey(r);
+        if (k && seen.has(k)) { dedupRemoved++; continue; }
+        seen.add(k);
+        finalRows.push(r);
+      }
+    } else {
+      const seen = new Set();
+      const rev = [];
+      for (let i = cleanedRows.length - 1; i >= 0; i--) {
+        const r = cleanedRows[i];
+        const k = makeKey(r);
+        if (k && seen.has(k)) { dedupRemoved++; continue; }
+        seen.add(k);
+        rev.push(r);
+      }
+      finalRows = rev.reverse();
+    }
+  }
+
+  const keptIndices = [];
+  const outHeaders = [];
+  colState.forEach((c, i) => {
+    if (c.keep) { keptIndices.push(i); outHeaders.push((c.rename || c.orig).trim()); }
+  });
+  const projectedRows = finalRows.map((r) => keptIndices.map((idx) => r[idx] ?? ''));
+  lastClean = { headers: outHeaders, rows: projectedRows };
+
+  document.getElementById('kpiIn').textContent = String(parsed.rows.length);
+  document.getElementById('kpiDelim').textContent = 'Format: ' + parsed.format;
+  document.getElementById('kpiOut').textContent = String(projectedRows.length);
+  document.getElementById('kpiCols').textContent = outHeaders.length + ' columns kept';
+  document.getElementById('kpiDedup').textContent = String(dedupRemoved);
+  document.getElementById('kpiEmpty').textContent = blankDropped + ' blank rows dropped';
+  document.getElementById('kpiFixed').textContent = String(fixedCells);
+
+  document.getElementById('previewHead').innerHTML = '<tr>' + outHeaders.map((h) => '<th>' + escapeHtml(h) + '</th>').join('') + '</tr>';
+  const showRows = projectedRows.slice(0, 20);
+  document.getElementById('previewBody').innerHTML = showRows.map((r) =>
+    '<tr>' + r.map((c) => '<td title="' + escapeHtml(c) + '">' + escapeHtml(c) + '</td>').join('') + '</tr>'
+  ).join('');
+  document.getElementById('previewNote').textContent =
+    projectedRows.length > 20
+      ? 'Previewing first 20 of ' + projectedRows.length + ' cleaned rows. Exports include all rows.'
+      : 'Showing all ' + projectedRows.length + ' cleaned rows.';
+}
+
+function csvCell(v) {
+  const s = String(v ?? '');
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+function buildCsvOutput() {
+  return [lastClean.headers.map(csvCell).join(','), ...lastClean.rows.map((r) => r.map(csvCell).join(','))].join('\n') + '\n';
+}
+
+function buildObjects() {
+  return lastClean.rows.map((r) => {
+    const obj = {};
+    lastClean.headers.forEach((h, i) => { obj[h] = r[i] ?? ''; });
+    return obj;
+  });
+}
+
+function downloadFile(name, content, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (_) {}
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function showMsg(txt) {
+  const el = document.getElementById('copyMsg');
+  el.textContent = txt;
+  setTimeout(() => { el.textContent = ''; }, 2400);
+}
+
+const themeBtn = document.getElementById('themeToggle');
+function applyTheme(theme) {
+  const safe = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', safe);
+  themeBtn.textContent = safe === 'dark' ? 'Light mode' : 'Dark mode';
+  try { localStorage.setItem('zl_theme', safe); } catch (_) {}
+}
+try {
+  const saved = localStorage.getItem('zl_theme');
+  if (saved === 'light' || saved === 'dark') applyTheme(saved);
+} catch (_) {}
+themeBtn.addEventListener('click', () => {
+  applyTheme((document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark');
+});
+
+// Drag & drop + file picker
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+dropZone.addEventListener('click', () => fileInput.click());
+dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag'));
+dropZone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dropZone.classList.remove('drag');
+  const file = e.dataTransfer.files[0];
+  if (file) readLocalFile(file);
+});
+fileInput.addEventListener('change', () => {
+  if (fileInput.files[0]) readLocalFile(fileInput.files[0]);
+});
+function readLocalFile(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    document.getElementById('rawInput').value = String(reader.result || '');
+    parsedHeaders = [];
+    processAndRender();
+  };
+  reader.readAsText(file);
+}
+
+document.querySelectorAll('[data-sample]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-sample]').forEach((b) => b.classList.toggle('active', b === btn));
+    document.getElementById('rawInput').value = SAMPLES[btn.dataset.sample];
+    parsedHeaders = [];
+    processAndRender();
+  });
+});
+
+document.getElementById('rawInput').addEventListener('input', processAndRender);
+document.getElementById('headerCase').addEventListener('change', () => {
+  const mode = document.getElementById('headerCase').value;
+  colState.forEach((c) => { c.rename = toCase(c.orig, mode); });
+  renderColMap();
+  processAndRender();
+});
+['dedupeKey', 'keepWhich', 'optTrim', 'optEmpty', 'optEmail', 'optUrl', 'optCaseInsensitive', 'optBom'].forEach((id) => {
+  document.getElementById(id).addEventListener('change', processAndRender);
+});
+
+document.getElementById('dlCsvBtn').addEventListener('click', () => {
+  downloadFile('cleaned-data.csv', buildCsvOutput(), 'text/csv;charset=utf-8');
+  showMsg('Downloaded cleaned-data.csv!');
+});
+document.getElementById('dlJsonBtn').addEventListener('click', () => {
+  downloadFile('cleaned-data.json', JSON.stringify(buildObjects(), null, 2) + '\n', 'application/json;charset=utf-8');
+  showMsg('Downloaded cleaned-data.json!');
+});
+document.getElementById('dlJsonlBtn').addEventListener('click', () => {
+  downloadFile('cleaned-data.jsonl', buildObjects().map((o) => JSON.stringify(o)).join('\n') + '\n', 'application/x-ndjson;charset=utf-8');
+  showMsg('Downloaded cleaned-data.jsonl!');
+});
+document.getElementById('copyCsvBtn').addEventListener('click', async () => {
+  showMsg((await copyText(buildCsvOutput())) ? 'Copied clean CSV!' : 'Copy blocked — select manually');
+});
+
+document.getElementById('rawInput').value = SAMPLES.leads;
+processAndRender();
+</script>
+</body>
+</html>
