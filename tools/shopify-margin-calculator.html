@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Shopify &amp; DTC Net Margin, ROAS &amp; Break-Even CPA Calculator | Zane L</title>
+<meta name="description" content="Calculate real Shopify &amp; DTC net margin after COGS, 3PL shipping, payment fees, returns, and paid ads. Model break-even ROAS, break-even CPA, and competitor 10%–20% discount impact — 100% browser-side, zero sign-up.">
+<link rel="canonical" href="https://zane-l.github.io/tools/shopify-margin-calculator.html">
+<meta property="og:title" content="Free Shopify &amp; DTC Net Margin, ROAS &amp; Break-Even CPA Calculator">
+<meta property="og:description" content="100% client-side Shopify unit economics, break-even ROAS/CPA, industry presets, competitor price-war matrix, and one-click Markdown brief export.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zane-l.github.io/tools/shopify-margin-calculator.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Free Shopify & DTC Net Margin, ROAS & Break-Even CPA Calculator","url":"https://zane-l.github.io/tools/shopify-margin-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Client-side Shopify and DTC unit economics calculator modeling COGS, 3PL shipping, gateway fees, return shrinkage, ad ROAS, break-even CPA, and competitor discount impact.","author":{"@type":"Person","name":"Zane L","url":"https://apify.com/zane_l"}}
+</script>
+<style>
+:root,
+html[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface2: #0b1220;
+  --text: #e2e8f0;
+  --heading: #f8fafc;
+  --body-soft: #cbd5e1;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-dark: #0284c7;
+  --green: #34d399;
+  --green-bg: rgba(16, 185, 129, 0.14);
+  --red: #f87171;
+  --red-bg: rgba(239, 68, 68, 0.14);
+  --amber: #fbbf24;
+  --amber-bg: rgba(245, 158, 11, 0.14);
+  --purple: #a78bfa;
+  --border: #334155;
+  --cta-bg: linear-gradient(135deg, #0c4a6e 0%, #1e293b 70%);
+  --cta-border: #0284c7;
+  --cta-sec-text: #e0f2fe;
+}
+html[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface2: #f1f5f9;
+  --text: #0f172a;
+  --heading: #020617;
+  --body-soft: #334155;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-dark: #0369a1;
+  --green: #059669;
+  --green-bg: rgba(5, 150, 105, 0.12);
+  --red: #dc2626;
+  --red-bg: rgba(220, 38, 38, 0.10);
+  --amber: #b45309;
+  --amber-bg: rgba(217, 119, 6, 0.12);
+  --purple: #6d28d9;
+  --border: #cbd5e1;
+  --cta-bg: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 75%);
+  --cta-border: #0284c7;
+  --cta-sec-text: #0f172a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+.brand { font-size: 1.15rem; font-weight: 700; color: var(--heading); }
+.header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+nav a { margin-left: 14px; color: var(--muted); font-size: 0.91rem; }
+nav a:first-child { margin-left: 0; }
+nav a.active { color: var(--accent); font-weight: 600; }
+.theme-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 4px 11px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+.theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+.eyebrow { display: inline-block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); background: var(--green-bg); border: 1px solid rgba(52,211,153,0.35); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+h1 { font-size: 1.95rem; line-height: 1.24; margin: 0 0 10px; color: var(--heading); }
+h2 { font-size: 1.22rem; margin: 0 0 8px; color: var(--heading); }
+h3 { font-size: 1.04rem; margin: 18px 0 6px; color: var(--heading); }
+.lead { color: var(--body-soft); margin: 0 0 22px; font-size: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin-bottom: 18px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1.08fr; gap: 18px; align-items: start; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .field-grid { grid-template-columns: 1fr; } }
+.control { margin-bottom: 10px; }
+.control label { display: block; font-size: 0.82rem; color: var(--body-soft); font-weight: 600; margin-bottom: 4px; }
+.control input[type="number"], .control select {
+  width: 100%; background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86rem;
+}
+.control select { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+input:focus, select:focus { outline: none; border-color: var(--accent); }
+.mini-presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.chip { background: var(--surface2); border: 1px solid var(--border); color: var(--body-soft); padding: 5px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+.chip:hover, .chip.active { border-color: var(--accent); color: var(--accent); }
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+@media (max-width: 780px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.kpi.alert { border-color: var(--red); background: linear-gradient(180deg, var(--red-bg) 0%, var(--surface) 75%); }
+.kpi.ok { border-color: rgba(52,211,153,0.45); }
+.kpi .num { font-size: 1.52rem; font-weight: 800; color: var(--heading); line-height: 1.15; }
+.kpi .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+.kpi .sub { font-size: 0.78rem; margin-top: 6px; font-weight: 600; color: var(--muted); }
+.bar-wrap { margin-top: 14px; }
+.bar-label { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; }
+.stack-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--surface2); border: 1px solid var(--border); }
+.seg-cogs { background: #64748b; }
+.seg-ship { background: #0ea5e9; }
+.seg-fees { background: #f59e0b; }
+.seg-ads { background: #a78bfa; }
+.seg-profit { background: #10b981; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 7px; font-size: 0.74rem; color: var(--muted); }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.86rem; min-width: 480px; }
+th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; }
+tr.row-current { background: rgba(56,189,248,0.08); }
+.num-cell { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-align: right; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }
+.b-green { background: var(--green-bg); color: var(--green); }
+.b-amber { background: var(--amber-bg); color: var(--amber); }
+.b-red { background: var(--red-bg); color: var(--red); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+.btn { background: var(--accent-dark); color: #fff; border: 0; border-radius: 7px; padding: 8px 14px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.btn:hover { filter: brightness(1.1); }
+.btn-ghost { background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 7px 12px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.status-msg { font-size: 0.82rem; color: var(--green); font-weight: 600; }
+.insight-box { background: var(--surface2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 11px 14px; margin-top: 14px; font-size: 0.85rem; color: var(--body-soft); }
+.insight-box.danger { border-left-color: var(--red); }
+.cta { background: var(--cta-bg); border: 1px solid var(--cta-border); border-radius: 12px; padding: 22px 24px; margin-top: 22px; }
+.cta p { color: var(--body-soft); margin: 0 0 14px; font-size: 0.94rem; }
+.cta-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-primary { background: #38bdf8; color: #0f172a; padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; display: inline-block; }
+.cta-primary:hover { background: #7dd3fc; text-decoration: none; }
+.cta-sec { border: 1px solid var(--border); background: var(--surface); color: var(--cta-sec-text); padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; display: inline-block; }
+.cta-sec:hover { border-color: var(--accent); text-decoration: none; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86em; background: var(--surface2); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; }
+footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.86rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://zane-l.github.io/">Zane L · Engineering Notes</a>
+    <div class="header-right">
+      <nav>
+        <a href="https://zane-l.github.io/">Articles</a>
+        <a href="https://zane-l.github.io/services/">Services</a>
+        <a href="https://zane-l.github.io/stack/">Stack Hub</a>
+        <a href="https://zane-l.github.io/tools/ai-search-checker.html">GEO Checker</a>
+        <a href="https://zane-l.github.io/tools/shopify-margin-calculator.html" class="active">Shopify Margin</a>
+        <a href="https://apify.com/zane_l" target="_blank" rel="noopener noreferrer">Apify</a>
+        <a href="https://ko-fi.com/zaneailab" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark or light theme">Light mode</button>
+    </div>
+  </header>
+
+  <span class="eyebrow">100% Browser-Side · Zero Sign-Up · Free DTC Tool</span>
+  <h1>Shopify &amp; DTC Net Margin, ROAS &amp; Break-Even CPA Calculator</h1>
+  <p class="lead">Model true contribution margin per order after COGS, 3PL shipping, Shopify Payments fees, returns, and paid ads. Compare your <strong>Current ROAS vs. Break-Even ROAS</strong>, find your hard <strong>Break-Even CPA</strong>, and test whether matching a rival's 10%–20% discount kills your profit.</p>
+
+  <div class="kpi-row">
+    <div class="kpi" id="kpiNet">
+      <div class="num" id="netPerOrder">$0.00</div>
+      <div class="lbl">Net Profit / Order</div>
+      <div class="sub" id="netMarginPct">0.0% net margin</div>
+    </div>
+    <div class="kpi">
+      <div class="num" id="cmPerOrder">$0.00</div>
+      <div class="lbl">Contribution Before Ads</div>
+      <div class="sub" id="grossPct">0.0% pre-ad margin</div>
+    </div>
+    <div class="kpi">
+      <div class="num" id="breakEvenRoas">0.00×</div>
+      <div class="lbl">Break-Even ROAS</div>
+      <div class="sub" id="maxCpa">BE CPA: $0.00 · Cur ROAS: —</div>
+    </div>
+    <div class="kpi" id="kpiMonthly">
+      <div class="num" id="monthlyNet">$0</div>
+      <div class="lbl">Projected Monthly Net</div>
+      <div class="sub" id="monthlyRev">$0 gross / mo</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Store &amp; Order Unit Economics</h2>
+      <div class="mini-presets" id="presetBar">
+        <button class="chip active" type="button" data-preset="apparel">Apparel ($68)</button>
+        <button class="chip" type="button" data-preset="beauty">Skincare ($44)</button>
+        <button class="chip" type="button" data-preset="home">Home ($145)</button>
+        <button class="chip" type="button" data-preset="supplements">Supplements ($58)</button>
+        <button class="chip" type="button" data-preset="pet">Pet Care ($52)</button>
+        <button class="chip" type="button" data-preset="electronics">Accessories ($95)</button>
+      </div>
+      <div class="field-grid">
+        <div class="control">
+          <label for="aov">Order Price / AOV ($)</label>
+          <input type="number" id="aov" value="68" min="1" step="0.5">
+        </div>
+        <div class="control">
+          <label for="cogs">Landed COGS ($)</label>
+          <input type="number" id="cogs" value="18" min="0" step="0.5">
+        </div>
+        <div class="control">
+          <label for="ship">3PL / Fulfillment Cost ($)</label>
+          <input type="number" id="ship" value="7.5" min="0" step="0.25">
+        </div>
+        <div class="control">
+          <label for="shipCharged">Shipping Paid by Buyer ($)</label>
+          <input type="number" id="shipCharged" value="0" min="0" step="0.25">
+        </div>
+        <div class="control">
+          <label for="gwPct">Payment Fee (%)</label>
+          <input type="number" id="gwPct" value="2.9" min="0" max="20" step="0.1">
+        </div>
+        <div class="control">
+          <label for="gwFix">Payment Fixed Fee ($)</label>
+          <input type="number" id="gwFix" value="0.30" min="0" step="0.05">
+        </div>
+        <div class="control">
+          <label for="retPct">Refund / Return Rate (%)</label>
+          <input type="number" id="retPct" value="8" min="0" max="80" step="0.5">
+        </div>
+        <div class="control">
+          <label for="cpa">Ad Spend / CPA ($ per order)</label>
+          <input type="number" id="cpa" value="18" min="0" step="0.5">
+        </div>
+        <div class="control">
+          <label for="ordersMo">Monthly Orders</label>
+          <input type="number" id="ordersMo" value="350" min="1" step="10">
+        </div>
+        <div class="control">
+          <label for="fixedMo">Fixed Apps &amp; Ops ($/mo)</label>
+          <input type="number" id="fixedMo" value="450" min="0" step="25">
+        </div>
+      </div>
+
+      <div class="bar-wrap">
+        <div class="bar-label">
+          <span>Revenue Breakdown per Order</span>
+          <span id="barRatioText">—</span>
+        </div>
+        <div class="stack-bar" id="stackBar" aria-label="Per-order revenue breakdown bar">
+          <div class="seg-cogs" id="segCogs" style="width:0%"></div>
+          <div class="seg-ship" id="segShip" style="width:0%"></div>
+          <div class="seg-fees" id="segFees" style="width:0%"></div>
+          <div class="seg-ads" id="segAds" style="width:0%"></div>
+          <div class="seg-profit" id="segProfit" style="width:0%"></div>
+        </div>
+        <div class="legend">
+          <span><i class="dot seg-cogs"></i>COGS</span>
+          <span><i class="dot seg-ship"></i>3PL</span>
+          <span><i class="dot seg-fees"></i>Fees+Returns</span>
+          <span><i class="dot seg-ads"></i>Ad CPA</span>
+          <span><i class="dot seg-profit"></i>Net Profit</span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="copyBriefBtn" type="button">Copy Markdown Brief</button>
+        <button class="btn-ghost" id="resetBtn" type="button">Reset Preset</button>
+        <span class="status-msg" id="copyMsg" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Competitor Price-Drop Impact Matrix</h2>
+      <p style="font-size:0.85rem;color:var(--muted);margin:0 0 10px;">If a rival Shopify store runs a promo and you match the discount (keeping COGS, 3PL, and ad CPA constant):</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Price Move</th>
+              <th class="num-cell">New Price</th>
+              <th class="num-cell">Net / Order</th>
+              <th class="num-cell">BE ROAS</th>
+              <th class="num-cell">BE CPA</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="scenarioBody"></tbody>
+        </table>
+      </div>
+      <div class="insight-box" id="dynamicInsight">
+        Adjust your inputs or pick an industry preset to see your price-war buffer and ad-efficiency guardrail.
+      </div>
+      <p style="font-size:0.79rem;color:var(--muted);margin:12px 0 0;">Formula: <code>Contribution = (Price + BuyerShip) × (1 − Return%) − COGS − 3PL − GatewayFee</code> · <code>BE ROAS = Price ÷ Contribution</code> · <code>BE CPA = Contribution</code>.</p>
+    </div>
+  </div>
+
+  <!-- COMPLETION-STATE UTM CTA -->
+  <div class="cta" id="completionCta">
+    <h2 id="ctaHeading">Turn These Margin Numbers Into Automated Competitor &amp; AI Visibility Wins</h2>
+    <p id="ctaBody">Don't match a competitor's 15% discount blindly. Audit your AI search visibility (so ChatGPT &amp; Perplexity recommend you at full price), track 5 rivals' public Shopify <code>/products.json</code> price &amp; stockout shifts, or run our pure-HTTP Apify MCP actor directly.</p>
+    <div class="cta-links">
+      <a class="cta-primary" href="https://ko-fi.com/c/cb79c22fac?utm_source=shopify_margin_calc&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">$49 Quick AI Visibility Brief</a>
+      <a class="cta-sec" href="https://ko-fi.com/c/5b8f79e6dc?utm_source=shopify_margin_calc&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">$149 Full Pack + 5-Competitor Brief</a>
+      <a class="cta-sec" href="https://ko-fi.com/zaneailab/tiers?utm_source=shopify_margin_calc&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">$299/mo Weekly Intelligence</a>
+      <a class="cta-sec" href="https://apify.com/zane_l/shopify-dtc-store-price-radar-mcp?utm_source=shopify_margin_calc&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">Shopify Price Radar MCP (Apify)</a>
+    </div>
+  </div>
+
+  <article class="card" style="margin-top:20px;">
+    <h2>How to Use Shopify Break-Even ROAS &amp; Price-Drop Guardrails</h2>
+    <h3>1. Why Gross Margin Misleads DTC Founders</h3>
+    <p>Store dashboards often highlight 65%–75% product gross margin while ignoring 3PL fulfillment, Shopify Payments processing (2.9% + $0.30), return shrinkage, and rising Meta/Google CPA. <strong>Contribution margin before ads</strong> is the true dollar ceiling available for customer acquisition and fixed SaaS apps.</p>
+    <h3>2. Break-Even ROAS vs. Break-Even CPA</h3>
+    <p><code>Break-Even ROAS = Order Price ÷ Contribution Before Ads</code>. If a $68 order contributes $34.23 before ad spend, your <strong>Break-Even CPA</strong> is $34.23 and any campaign below <code>1.99×</code> ROAS loses money on order #1 unless repeat LTV covers the gap.</p>
+    <h3>3. Beat Price Wars With Stockout &amp; AI Search Timing</h3>
+    <p>When a rival cuts prices 15%, matching across your catalog compresses net profit far more than 15% because COGS, shipping, and CPA stay fixed. Monitoring public <code>/products.json</code> feeds shows when competitors go out of stock on hero variants so you can hold full margin, while clean <code>robots.txt</code> + <code>/llms.txt</code> helps AI search engines send higher-intent organic buyers.</p>
+  </article>
+
+  <footer>
+    100% browser-side · Zero server retention — nothing you enter leaves your device. · Built by <a href="https://apify.com/zane_l?utm_source=shopify_margin_calc&amp;utm_medium=free_tool&amp;utm_campaign=bu6_pseo" target="_blank" rel="noopener noreferrer">Zane L</a>.
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/stack/">Free Stack Hub</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/ai-search-checker.html">GEO Checker</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/json-ld-schema-generator.html">JSON-LD Generator</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/ai-token-cost-calculator.html">AI Token Calculator</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/privacy.html">Privacy</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/terms.html">Terms</a>
+  </footer>
+</div>
+
+<script>
+const PRESETS = {
+  apparel:     { label: 'Apparel DTC',   aov: 68,  cogs: 18,   ship: 7.5, shipCharged: 0, gwPct: 2.9, gwFix: 0.30, retPct: 8,   cpa: 18, ordersMo: 350, fixedMo: 450 },
+  beauty:      { label: 'Skincare',      aov: 44,  cogs: 9.5,  ship: 5.5, shipCharged: 0, gwPct: 2.9, gwFix: 0.30, retPct: 3,   cpa: 14, ordersMo: 600, fixedMo: 380 },
+  home:        { label: 'Home Goods',    aov: 145, cogs: 46,   ship: 16,  shipCharged: 0, gwPct: 2.9, gwFix: 0.30, retPct: 5,   cpa: 34, ordersMo: 180, fixedMo: 600 },
+  supplements: { label: 'Supplements',   aov: 58,  cogs: 11,   ship: 6.0, shipCharged: 0, gwPct: 2.9, gwFix: 0.30, retPct: 2.5, cpa: 20, ordersMo: 500, fixedMo: 520 },
+  pet:         { label: 'Pet Care',      aov: 52,  cogs: 14,   ship: 7.0, shipCharged: 0, gwPct: 2.9, gwFix: 0.30, retPct: 3.5, cpa: 16, ordersMo: 420, fixedMo: 360 },
+  electronics: { label: 'Accessories',   aov: 95,  cogs: 31,   ship: 8.5, shipCharged: 0, gwPct: 2.9, gwFix: 0.30, retPct: 6,   cpa: 26, ordersMo: 240, fixedMo: 480 },
+};
+
+const MOVES = [
+  { label: '+10% Premium', mult: 1.10 },
+  { label: 'Current Price', mult: 1.00, current: true },
+  { label: '-5% Promo', mult: 0.95 },
+  { label: '-10% Match', mult: 0.90 },
+  { label: '-15% Price War', mult: 0.85 },
+  { label: '-20% Deep Cut', mult: 0.80 },
+];
+
+const ids = ['aov', 'cogs', 'ship', 'shipCharged', 'gwPct', 'gwFix', 'retPct', 'cpa', 'ordersMo', 'fixedMo'];
+let activePresetKey = 'apparel';
+
+const val = (id) => Math.max(0, Number(document.getElementById(id).value) || 0);
+const fmtUsd = (n) => (n < 0 ? '-$' + Math.abs(n).toFixed(2) : '$' + n.toFixed(2));
+const fmtRoas = (n) => (Number.isFinite(n) && n > 0 ? n.toFixed(2) + '×' : 'N/A');
+
+function evalPrice(price, p) {
+  const grossCollected = price + p.shipCharged;
+  const refundLoss = grossCollected * (p.retPct / 100);
+  const netRevenue = grossCollected - refundLoss;
+  const gwCost = grossCollected * (p.gwPct / 100) + p.gwFix;
+  const cmBeforeAds = netRevenue - p.cogs - p.ship - gwCost;
+  const netOrder = cmBeforeAds - p.cpa;
+  const beRoas = cmBeforeAds > 0 ? (price / cmBeforeAds) : Infinity;
+  const curRoas = p.cpa > 0 ? (price / p.cpa) : Infinity;
+  return { grossCollected, refundLoss, netRevenue, gwCost, cmBeforeAds, netOrder, beRoas, curRoas };
+}
+
+function getParams() {
+  return Object.fromEntries(ids.map((id) => [id, val(id)]));
+}
+
+function render() {
+  const p = getParams();
+  const base = evalPrice(p.aov, p);
+  const cut15 = evalPrice(p.aov * 0.85, p);
+  const grossRevMo = (p.aov + p.shipCharged) * p.ordersMo;
+  const netMo = base.netOrder * p.ordersMo - p.fixedMo;
+  const netMargin = p.aov > 0 ? (base.netOrder / p.aov) * 100 : 0;
+  const preAdPct = p.aov > 0 ? (base.cmBeforeAds / p.aov) * 100 : 0;
+
+  document.getElementById('netPerOrder').textContent = fmtUsd(base.netOrder);
+  document.getElementById('netMarginPct').textContent = netMargin.toFixed(1) + '% net margin';
+  document.getElementById('kpiNet').className = 'kpi ' + (base.netOrder > 0 ? 'ok' : 'alert');
+
+  document.getElementById('cmPerOrder').textContent = fmtUsd(base.cmBeforeAds);
+  document.getElementById('grossPct').textContent = preAdPct.toFixed(1) + '% pre-ad margin';
+
+  document.getElementById('breakEvenRoas').textContent = fmtRoas(base.beRoas);
+  const curRoasText = p.cpa > 0 ? fmtRoas(base.curRoas) : 'No Ads';
+  document.getElementById('maxCpa').textContent = 'BE CPA: ' + fmtUsd(Math.max(0, base.cmBeforeAds)) + ' · Cur: ' + curRoasText;
+
+  document.getElementById('monthlyNet').textContent = (netMo < 0 ? '-$' : '$') + Math.round(Math.abs(netMo)).toLocaleString('en-US');
+  document.getElementById('monthlyRev').textContent = '$' + Math.round(grossRevMo).toLocaleString('en-US') + ' gross / mo';
+  document.getElementById('kpiMonthly').className = 'kpi ' + (netMo > 0 ? 'ok' : 'alert');
+
+  // Visual stacked revenue bar
+  const denom = Math.max(base.grossCollected, 0.01);
+  const feesAndRet = base.gwCost + base.refundLoss;
+  const profitPos = Math.max(0, base.netOrder);
+  const pct = (x) => ((Math.max(0, x) / denom) * 100).toFixed(1) + '%';
+  document.getElementById('segCogs').style.width = pct(p.cogs);
+  document.getElementById('segShip').style.width = pct(p.ship);
+  document.getElementById('segFees').style.width = pct(feesAndRet);
+  document.getElementById('segAds').style.width = pct(p.cpa);
+  document.getElementById('segProfit').style.width = pct(profitPos);
+  document.getElementById('barRatioText').textContent =
+    base.netOrder >= 0
+      ? ('Profit share: ' + ((base.netOrder / denom) * 100).toFixed(1) + '% of gross collected')
+      : ('Deficit: ' + fmtUsd(base.netOrder) + ' per order');
+
+  // Competitor discount matrix
+  document.getElementById('scenarioBody').innerHTML = MOVES.map((m) => {
+    const newPrice = p.aov * m.mult;
+    const r = evalPrice(newPrice, p);
+    const badge = r.netOrder > 5
+      ? '<span class="badge b-green">Profitable</span>'
+      : (r.netOrder > 0 ? '<span class="badge b-amber">Thin</span>' : '<span class="badge b-red">Loss</span>');
+    const rowCls = m.current ? ' class="row-current"' : '';
+    return '<tr' + rowCls + '>' +
+      '<td><strong>' + m.label + '</strong></td>' +
+      '<td class="num-cell">' + fmtUsd(newPrice) + '</td>' +
+      '<td class="num-cell">' + fmtUsd(r.netOrder) + '</td>' +
+      '<td class="num-cell">' + fmtRoas(r.beRoas) + '</td>' +
+      '<td class="num-cell">' + fmtUsd(Math.max(0, r.cmBeforeAds)) + '</td>' +
+      '<td>' + badge + '</td>' +
+    '</tr>';
+  }).join('');
+
+  // Dynamic insight + completion-state CTA copy
+  const insightEl = document.getElementById('dynamicInsight');
+  const ctaHeading = document.getElementById('ctaHeading');
+  const ctaBody = document.getElementById('ctaBody');
+
+  if (base.netOrder <= 0) {
+    insightEl.className = 'insight-box danger';
+    insightEl.innerHTML = '<strong>Margin Alert:</strong> At your current $' + p.cpa.toFixed(2) + ' CPA, you lose <strong>' + fmtUsd(Math.abs(base.netOrder)) + '/order</strong> before fixed apps. Lower CPA below <strong>' + fmtUsd(Math.max(0, base.cmBeforeAds)) + '</strong> (BE ROAS <strong>' + fmtRoas(base.beRoas) + '</strong>) or win lower-CAC organic/AI search traffic.';
+    ctaHeading.textContent = 'Stop Paying for Unprofitable Clicks — Capture Organic AI Search Traffic Instead';
+    ctaBody.innerHTML = 'Your current unit economics leave negative cushion per order. Start with a one-off <strong>$49 AI Visibility Brief</strong> or <strong>$149 Full Pack + 5-Competitor Brief</strong> to find rival stockouts and organic AI search wins — zero subscription required.';
+  } else if (cut15.netOrder <= 0) {
+    insightEl.className = 'insight-box danger';
+    insightEl.innerHTML = '<strong>Price-War Warning:</strong> Matching a rival\'s <strong>15% discount</strong> flips this SKU from <strong>' + fmtUsd(base.netOrder) + '</strong> profit to <strong>' + fmtUsd(cut15.netOrder) + '</strong> loss per order. Track competitor stockouts instead of discounting blindly.';
+    ctaHeading.textContent = 'A 15% Rival Discount Flips This Order Negative — Track Their Stockouts First';
+    ctaBody.innerHTML = 'Instead of matching promos across your catalog, monitor up to 5 competitors\' public Shopify <code>/products.json</code> feeds for real price drops and out-of-stock SKUs — or grab a one-off fix brief on Ko-fi.';
+  } else {
+    const dropPct = base.netOrder > 0 ? Math.round(((base.netOrder - cut15.netOrder) / base.netOrder) * 100) : 0;
+    insightEl.className = 'insight-box';
+    insightEl.innerHTML = '<strong>Healthy Baseline:</strong> You clear <strong>' + fmtUsd(base.netOrder) + '/order</strong> (BE ROAS <strong>' + fmtRoas(base.beRoas) + '</strong>). Note that matching a <strong>15% price cut</strong> still erases <strong>' + dropPct + '%</strong> of net profit per order (down to ' + fmtUsd(cut15.netOrder) + ').';
+    ctaHeading.textContent = 'Protect That ' + netMargin.toFixed(1) + '% Net Margin With Automated Competitor &amp; AI Visibility Briefs';
+    ctaBody.innerHTML = 'Skip manual spreadsheet checks. Order a zero-subscription <strong>$49 Quick Brief</strong>, a <strong>$149 Full Fix Pack + 5-Competitor Snapshot</strong>, weekly <strong>$299/mo</strong> alerts, or run our Apify Price Radar MCP directly.';
+  }
+}
+
+function buildMarkdownBrief(p) {
+  const b = evalPrice(p.aov, p);
+  const lines = [
+    '## Shopify & DTC Unit Economics Brief',
+    '- **Preset**: ' + (PRESETS[activePresetKey] ? PRESETS[activePresetKey].label : 'Custom'),
+    '- **AOV**: $' + p.aov.toFixed(2) + ' | **COGS**: $' + p.cogs.toFixed(2) + ' | **3PL**: $' + p.ship.toFixed(2) + ' | **Buyer Ship**: $' + p.shipCharged.toFixed(2),
+    '- **Gateway**: ' + p.gwPct.toFixed(1) + '% + $' + p.gwFix.toFixed(2) + ' | **Returns**: ' + p.retPct.toFixed(1) + '% | **Ad CPA**: $' + p.cpa.toFixed(2),
+    '- **Contribution Before Ads (Break-Even CPA)**: ' + fmtUsd(b.cmBeforeAds),
+    '- **Break-Even ROAS**: ' + fmtRoas(b.beRoas) + ' | **Current Ad ROAS**: ' + (p.cpa > 0 ? fmtRoas(b.curRoas) : 'No Ads'),
+    '- **Net Profit / Order**: ' + fmtUsd(b.netOrder) + ' (' + (p.aov > 0 ? (b.netOrder / p.aov * 100).toFixed(1) : '0.0') + '%)',
+    '- **Projected Monthly Net** (' + p.ordersMo + ' orders, $' + p.fixedMo + ' fixed): ' + (b.netOrder * p.ordersMo - p.fixedMo < 0 ? '-$' : '$') + Math.round(Math.abs(b.netOrder * p.ordersMo - p.fixedMo)).toLocaleString('en-US'),
+    '',
+    '### Competitor Price-Drop Matrix',
+    '| Price Move | New Price | Net / Order | BE ROAS | BE CPA |',
+    '| :--- | ---: | ---: | ---: | ---: |',
+  ];
+  for (const m of MOVES) {
+    const np = p.aov * m.mult;
+    const r = evalPrice(np, p);
+    lines.push('| ' + m.label + ' | ' + fmtUsd(np) + ' | ' + fmtUsd(r.netOrder) + ' | ' + fmtRoas(r.beRoas) + ' | ' + fmtUsd(Math.max(0, r.cmBeforeAds)) + ' |');
+  }
+  lines.push('');
+  lines.push('- Generated locally (100% browser-side) via https://zane-l.github.io/tools/shopify-margin-calculator.html');
+  return lines.join('\n');
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_) {
+      // fall through to textarea fallback
+    }
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+// Theme toggle (default dark to match site)
+const themeBtn = document.getElementById('themeToggle');
+function applyTheme(theme) {
+  const safe = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', safe);
+  themeBtn.textContent = safe === 'dark' ? 'Light mode' : 'Dark mode';
+  try { localStorage.setItem('zl_theme', safe); } catch (_) {}
+}
+try {
+  const saved = localStorage.getItem('zl_theme');
+  if (saved === 'light' || saved === 'dark') applyTheme(saved);
+} catch (_) {}
+themeBtn.addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+});
+
+// Preset binding
+function applyPreset(key) {
+  const preset = PRESETS[key];
+  if (!preset) return;
+  activePresetKey = key;
+  ids.forEach((id) => { document.getElementById(id).value = preset[id]; });
+  document.querySelectorAll('#presetBar .chip').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.preset === key);
+  });
+  render();
+}
+
+ids.forEach((id) => document.getElementById(id).addEventListener('input', render));
+document.querySelectorAll('#presetBar .chip').forEach((btn) => {
+  btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+});
+document.getElementById('resetBtn').addEventListener('click', () => applyPreset(activePresetKey));
+
+document.getElementById('copyBriefBtn').addEventListener('click', async () => {
+  const md = buildMarkdownBrief(getParams());
+  const ok = await copyText(md);
+  const msg = document.getElementById('copyMsg');
+  msg.textContent = ok ? 'Copied Markdown brief!' : 'Copy blocked — select & copy manually';
+  msg.style.color = ok ? 'var(--green)' : 'var(--amber)';
+  setTimeout(() => { msg.textContent = ''; }, 2400);
+});
+
+render();
+</script>
+</body>
+</html>
