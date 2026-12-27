@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Agentic Commerce Readiness Checker &amp; UCP / JSON-LD / llms.txt Generator | Zane L</title>
+<meta name="description" content="Audit pasted HTML, JSON-LD Product/Offer schema, robots.txt AI crawler rules, and llms.txt 100% locally in your browser. Score 0-100 readiness and generate minimal open-standard UCP manifest JSON, JSON-LD, and llms.txt patches.">
+<link rel="canonical" href="https://zane-l.github.io/tools/ucp-schema-readiness-checker.html">
+<meta property="og:title" content="Free Agentic Commerce Readiness Checker &amp; UCP / JSON-LD / llms.txt Generator">
+<meta property="og:description" content="100% client-side paste-to-audit checker (zero crawling, zero uploads) that scores Schema.org, AI search bot rules &amp; llms.txt, and outputs starter UCP manifest JSON + JSON-LD + llms.txt patches.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zane-l.github.io/tools/ucp-schema-readiness-checker.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Free Agentic Commerce Readiness Checker & UCP / JSON-LD / llms.txt Generator","url":"https://zane-l.github.io/tools/ucp-schema-readiness-checker.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"100% browser-side paste audit for Schema.org Product/Offer JSON-LD, AI Search crawler rules in robots.txt, and llms.txt readiness, plus one-click starter UCP manifest JSON, JSON-LD, and llms.txt patch generation.","author":{"@type":"Person","name":"Zane L","url":"https://apify.com/zane_l"}}
+</script>
+<style>
+:root,
+html[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface2: #0b1220;
+  --text: #e2e8f0;
+  --heading: #f8fafc;
+  --body-soft: #cbd5e1;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-dark: #0284c7;
+  --green: #34d399;
+  --green-bg: rgba(16, 185, 129, 0.14);
+  --red: #f87171;
+  --red-bg: rgba(239, 68, 68, 0.14);
+  --amber: #fbbf24;
+  --amber-bg: rgba(245, 158, 11, 0.14);
+  --border: #334155;
+  --cta-bg: linear-gradient(135deg, #0c4a6e 0%, #1e293b 70%);
+  --cta-border: #0284c7;
+  --cta-sec-text: #e0f2fe;
+}
+html[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface2: #f1f5f9;
+  --text: #0f172a;
+  --heading: #020617;
+  --body-soft: #334155;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-dark: #0369a1;
+  --green: #059669;
+  --green-bg: rgba(5, 150, 105, 0.12);
+  --red: #dc2626;
+  --red-bg: rgba(220, 38, 38, 0.10);
+  --amber: #b45309;
+  --amber-bg: rgba(217, 119, 6, 0.12);
+  --border: #cbd5e1;
+  --cta-bg: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 75%);
+  --cta-border: #0284c7;
+  --cta-sec-text: #0f172a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 64px; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+.brand { font-size: 1.15rem; font-weight: 700; color: var(--heading); }
+.header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+nav a { margin-left: 14px; color: var(--muted); font-size: 0.9rem; }
+nav a:first-child { margin-left: 0; }
+nav a.active { color: var(--accent); font-weight: 600; }
+.theme-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 4px 11px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+.theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+.eyebrow { display: inline-block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); background: var(--green-bg); border: 1px solid rgba(52,211,153,0.35); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+h1 { font-size: 1.92rem; line-height: 1.24; margin: 0 0 10px; color: var(--heading); }
+h2 { font-size: 1.2rem; margin: 0 0 10px; color: var(--heading); }
+h3 { font-size: 1.02rem; margin: 16px 0 6px; color: var(--heading); }
+.lead { color: var(--body-soft); margin: 0 0 22px; font-size: 1rem; }
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+@media (max-width: 780px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.kpi.ok { border-color: rgba(52,211,153,0.45); }
+.kpi.warn { border-color: var(--amber); }
+.kpi.alert { border-color: var(--red); background: linear-gradient(180deg, var(--red-bg) 0%, var(--surface) 75%); }
+.kpi .num { font-size: 1.5rem; font-weight: 800; color: var(--heading); line-height: 1.15; }
+.kpi .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+.kpi .sub { font-size: 0.76rem; margin-top: 5px; font-weight: 600; color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin-bottom: 18px; }
+.grid-2 { display: grid; grid-template-columns: 0.94fr 1.06fr; gap: 18px; align-items: start; }
+@media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 560px) { .field-grid { grid-template-columns: 1fr; } }
+.mini-presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.chip { background: var(--surface2); border: 1px solid var(--border); color: var(--body-soft); padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+.chip:hover, .chip.active { border-color: var(--accent); color: var(--accent); }
+.control { margin-bottom: 10px; }
+.control label { display: block; font-size: 0.79rem; color: var(--body-soft); font-weight: 600; margin-bottom: 4px; }
+.control input, .control textarea, .control select {
+  width: 100%; background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 10px; font-size: 0.83rem; font-family: inherit;
+}
+.control textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.79rem; resize: vertical; line-height: 1.45; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+.pillar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+@media (max-width: 780px) { .pillar-grid { grid-template-columns: repeat(2, 1fr); } }
+.pillar { background: var(--surface2); border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; }
+.pillar .p-head { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 700; color: var(--body-soft); margin-bottom: 6px; }
+.p-track { height: 7px; border-radius: 999px; background: var(--surface); overflow: hidden; border: 1px solid var(--border); }
+.p-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.2s ease; }
+.p-fill.good { background: var(--green); }
+.p-fill.mid { background: var(--amber); }
+.p-fill.low { background: var(--red); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.83rem; min-width: 520px; }
+th, td { border-bottom: 1px solid var(--border); padding: 8px 9px; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.71rem; font-weight: 700; white-space: nowrap; }
+.b-green { background: var(--green-bg); color: var(--green); }
+.b-amber { background: var(--amber-bg); color: var(--amber); }
+.b-red { background: var(--red-bg); color: var(--red); }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.tab-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); padding: 7px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+.tab-btn.active { background: var(--accent-dark); color: #fff; border-color: var(--accent); }
+.output-box { width: 100%; min-height: 290px; background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word; overflow: auto; margin: 0; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 11px; align-items: center; }
+.btn { background: var(--accent-dark); color: #fff; border: 0; border-radius: 7px; padding: 8px 14px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+.btn:hover { filter: brightness(1.1); }
+.btn-ghost { background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 7px 12px; font-size: 0.81rem; font-weight: 600; cursor: pointer; }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.status-msg { font-size: 0.82rem; color: var(--green); font-weight: 600; }
+.bot-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.note-banner { font-size: 0.78rem; color: var(--muted); background: var(--surface2); border: 1px dashed var(--border); border-radius: 8px; padding: 9px 12px; margin-top: 12px; }
+.cta { background: var(--cta-bg); border: 1px solid var(--cta-border); border-radius: 12px; padding: 22px 24px; margin-top: 22px; }
+.cta p { color: var(--body-soft); margin: 0 0 14px; font-size: 0.94rem; }
+.cta-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-primary { background: #38bdf8; color: #0f172a; padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; display: inline-block; }
+.cta-primary:hover { background: #7dd3fc; text-decoration: none; }
+.cta-sec { border: 1px solid var(--border); background: var(--surface); color: var(--cta-sec-text); padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; display: inline-block; }
+.cta-sec:hover { border-color: var(--accent); text-decoration: none; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86em; background: var(--surface2); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; }
+footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.86rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://zane-l.github.io/">Zane L · Engineering Notes</a>
+    <div class="header-right">
+      <nav>
+        <a href="https://zane-l.github.io/">Articles</a>
+        <a href="https://zane-l.github.io/services/">Services</a>
+        <a href="https://zane-l.github.io/stack/">Stack Hub</a>
+        <a href="https://zane-l.github.io/tools/ai-search-checker.html">GEO Checker</a>
+        <a href="https://zane-l.github.io/tools/ucp-schema-readiness-checker.html" class="active">UCP &amp; Schema</a>
+        <a href="https://apify.com/zane_l" target="_blank" rel="noopener noreferrer">Apify</a>
+        <a href="https://ko-fi.com/zaneailab" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark or light theme">Light mode</button>
+    </div>
+  </header>
+
+  <span class="eyebrow">100% Local Paste Audit · Zero External Crawling · Free GEO / UCP Tool</span>
+  <h1>Agentic Commerce Readiness Checker &amp; UCP / JSON-LD / <code>llms.txt</code> Generator</h1>
+  <p class="lead">Paste any product page HTML, JSON-LD snippet, <code>robots.txt</code>, or <code>/llms.txt</code> — nothing is fetched or uploaded. Get an instant <strong>0–100 Agentic Commerce Readiness Score</strong> and generate copy-paste <strong>UCP manifest JSON</strong>, patched <strong>JSON-LD</strong>, <strong><code>llms.txt</code></strong>, and <strong>AI-friendly <code>robots.txt</code></strong> templates.</p>
+
+  <div class="kpi-row">
+    <div class="kpi" id="kpiScoreCard">
+      <div class="num" id="kpiScore">0 / 100</div>
+      <div class="lbl">Readiness Score</div>
+      <div class="sub" id="kpiGrade">Grade: —</div>
+    </div>
+    <div class="kpi">
+      <div class="num" id="kpiSchema">0 / 6</div>
+      <div class="lbl">Core Schema Fields</div>
+      <div class="sub" id="kpiSchemaSub">JSON-LD Product + Offer</div>
+    </div>
+    <div class="kpi">
+      <div class="num" id="kpiBots">0 / 5</div>
+      <div class="lbl">AI Search Bots Allowed</div>
+      <div class="sub" id="kpiBotsSub">robots.txt retrieval access</div>
+    </div>
+    <div class="kpi">
+      <div class="num" id="kpiLlms">Missing</div>
+      <div class="lbl"><code>llms.txt</code> Status</div>
+      <div class="sub" id="kpiLlmsSub">0 / 20 discovery pts</div>
+    </div>
+  </div>
+
+  <div class="card" style="padding:14px 18px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+      <strong style="font-size:0.86rem;color:var(--heading);">Quick Demo Scenarios (100% Local):</strong>
+      <div class="mini-presets" style="margin:0;" id="sampleBar">
+        <button class="chip active" type="button" data-sample="partial">Load Typical Shopify Store</button>
+        <button class="chip" type="button" data-sample="healthy">Load Agent-Ready Store</button>
+        <button class="chip" type="button" data-sample="blocked">Load Blocked robots.txt</button>
+        <button class="chip" type="button" data-sample="clear">Clear Inputs</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>1. Store &amp; Product Info (Patch Generator)</h2>
+      <p style="font-size:0.81rem;color:var(--muted);margin:0 0 12px;">Used strictly inside your browser to build valid starter UCP manifest JSON, JSON-LD, <code>llms.txt</code>, and <code>robots.txt</code> patches.</p>
+      <div class="field-grid">
+        <div class="control">
+          <label for="brandName">Brand / Store Name</label>
+          <input type="text" id="brandName" value="Northwind Gear">
+        </div>
+        <div class="control">
+          <label for="storeUrl">Store Base URL</label>
+          <input type="url" id="storeUrl" value="https://northwindgear.example">
+        </div>
+        <div class="control">
+          <label for="productName">Hero Product Name</label>
+          <input type="text" id="productName" value="Merino Travel Hoodie">
+        </div>
+        <div class="control">
+          <label for="productSku">SKU / Model</label>
+          <input type="text" id="productSku" value="NW-HOOD-01">
+        </div>
+        <div class="control">
+          <label for="price">Price</label>
+          <input type="number" id="price" value="128.00" min="0" step="0.01">
+        </div>
+        <div class="control">
+          <label for="currency">Currency</label>
+          <select id="currency">
+            <option value="USD" selected>USD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="CAD">CAD</option>
+            <option value="AUD">AUD</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="availability">Availability</label>
+          <select id="availability">
+            <option value="https://schema.org/InStock" selected>InStock</option>
+            <option value="https://schema.org/PreOrder">PreOrder</option>
+            <option value="https://schema.org/LimitedAvailability">LimitedAvailability</option>
+            <option value="https://schema.org/OutOfStock">OutOfStock</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="shipCountry">Primary Ship-To Region</label>
+          <select id="shipCountry">
+            <option value="US" selected>US</option>
+            <option value="GB">GB</option>
+            <option value="CA">CA</option>
+            <option value="DE">DE</option>
+            <option value="AU">AU</option>
+          </select>
+        </div>
+      </div>
+      <div class="control">
+        <label for="productUrl">Canonical Product URL</label>
+        <input type="url" id="productUrl" value="https://northwindgear.example/products/merino-travel-hoodie">
+      </div>
+      <div class="field-grid">
+        <div class="control">
+          <label for="imageUrl">Product Image URL</label>
+          <input type="url" id="imageUrl" value="https://northwindgear.example/images/merino-hoodie.jpg">
+        </div>
+        <div class="control">
+          <label for="returnDays">Return Window (days)</label>
+          <input type="number" id="returnDays" value="30" min="0" step="1">
+        </div>
+      </div>
+      <div class="control">
+        <label for="productDesc">Short Product Description</label>
+        <textarea id="productDesc" rows="2">Lightweight 220gsm merino wool travel hoodie with hidden passport pocket and odor-resistant seams.</textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Paste Existing Code / Files to Audit</h2>
+      <p style="font-size:0.81rem;color:var(--muted);margin:0 0 10px;">Zero scraping — paste directly from View Source or your repo to run instant local checks.</p>
+      <div class="control">
+        <label for="htmlInput">Product Page HTML or JSON-LD Snippet</label>
+        <textarea id="htmlInput" rows="7" placeholder="Paste <script type=&quot;application/ld+json&quot;>...</script> or full PDP HTML here..."></textarea>
+      </div>
+      <div class="control">
+        <label for="robotsInput"><code>robots.txt</code> Contents</label>
+        <textarea id="robotsInput" rows="5" placeholder="User-agent: *&#10;Allow: /&#10;Sitemap: https://example.com/sitemap.xml"></textarea>
+      </div>
+      <div class="control">
+        <label for="llmsInput"><code>/llms.txt</code> Contents (optional)</label>
+        <textarea id="llmsInput" rows="4" placeholder="# Brand Name&#10;&gt; Concise one-line description..."></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="runAuditBtn" type="button">Run Local Readiness Audit</button>
+        <button class="btn-ghost" id="copyReportBtn" type="button">Copy Audit Report (.md)</button>
+        <span class="status-msg" id="auditMsg" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Audit Breakdown &amp; AI Crawler Matrix</h2>
+    <div class="pillar-grid" id="pillarGrid"></div>
+    <div class="bot-pills" id="botPills"></div>
+    <div class="table-wrap" style="margin-top:12px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Pillar</th>
+            <th>Check</th>
+            <th>Status</th>
+            <th>Pts</th>
+            <th>Recommended Fix</th>
+          </tr>
+        </thead>
+        <tbody id="auditBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>One-Click Starter Patch Generator</h2>
+    <div class="tabs" id="patchTabs">
+      <button class="tab-btn active" type="button" data-tab="ucp">UCP Manifest JSON</button>
+      <button class="tab-btn" type="button" data-tab="jsonld">JSON-LD Patch</button>
+      <button class="tab-btn" type="button" data-tab="llms">/llms.txt</button>
+      <button class="tab-btn" type="button" data-tab="robots">robots.txt</button>
+    </div>
+    <pre class="output-box" id="patchOutput"></pre>
+    <div class="btn-row">
+      <button class="btn" id="copyPatchBtn" type="button">Copy Current Patch</button>
+      <button class="btn-ghost" id="downloadPatchBtn" type="button">Download File</button>
+      <span class="status-msg" id="patchMsg" role="status" aria-live="polite"></span>
+    </div>
+    <div class="note-banner">
+      The UCP output is a minimal open-standard starter manifest draft for <code>/.well-known/ucp</code>. Replace placeholder endpoint URLs, payment handlers, and shipping/policy paths with your real backend routes and verify against current Universal Commerce Protocol specifications before production rollout.
+    </div>
+  </div>
+
+  <!-- COMPLETION-STATE UTM CTA -->
+  <div class="cta" id="completionCta">
+    <h2 id="ctaHeading">Scale Agentic Commerce &amp; GEO Audits Across Client Stores</h2>
+    <p id="ctaBody">Checking one page manually is free here. Need a done-for-you 19-bot AI visibility report, white-label Agency audits across 10–50 client domains, or automated API/MCP scoring? Grab a one-off pack or launch our pure-HTTP Apify MCP actor.</p>
+    <div class="cta-links">
+      <a class="cta-primary" href="https://ko-fi.com/c/cb79c22fac?utm_source=ucp_checker&amp;utm_medium=free_tool&amp;utm_campaign=ic02_geo" target="_blank" rel="noopener noreferrer">$49 Quick GEO &amp; Schema Brief</a>
+      <a class="cta-sec" href="https://ko-fi.com/c/5b8f79e6dc?utm_source=ucp_checker&amp;utm_medium=free_tool&amp;utm_campaign=ic02_geo" target="_blank" rel="noopener noreferrer">$149 Full Fix Pack + 5-Rival Brief</a>
+      <a class="cta-sec" href="https://ko-fi.com/zaneailab/tiers?utm_source=ucp_checker&amp;utm_medium=free_tool&amp;utm_campaign=ic02_geo" target="_blank" rel="noopener noreferrer">$299/mo Agency White-Label</a>
+      <a class="cta-sec" href="https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp?utm_source=ucp_checker&amp;utm_medium=free_tool&amp;utm_campaign=ic02_geo" target="_blank" rel="noopener noreferrer">SEO &amp; GEO AI Visibility Auditor MCP</a>
+    </div>
+  </div>
+
+  <article class="card" style="margin-top:20px;">
+    <h2>Why Agentic Commerce Needs Schema.org + <code>robots.txt</code> + <code>llms.txt</code> + UCP</h2>
+    <h3>1. Search Retrieval vs. Training Crawlers</h3>
+    <p>Blocking <code>GPTBot</code> or <code>CCBot</code> restricts model training, whereas blocking <code>OAI-SearchBot</code>, <code>ChatGPT-User</code>, <code>PerplexityBot</code>, or <code>Claude-SearchBot</code> can make your product pages invisible when buyers ask AI assistants what to buy.</p>
+    <h3>2. Complete Structured Offers Eliminate Price Hallucinations</h3>
+    <p>When a PDP publishes valid <code>Product</code> + <code>Offer</code> JSON-LD with exact <code>price</code>, <code>priceCurrency</code>, <code>availability</code>, <code>sku</code>, <code>shippingDetails</code>, and <code>hasMerchantReturnPolicy</code>, AI shopping engines can quote real terms instead of stale snippet guesses.</p>
+    <h3>3. Clean Root Discovery Files</h3>
+    <p>Publishing a concise <code>/llms.txt</code> directory and a starter <code>/.well-known/ucp</code> capability manifest makes your catalog, policies, and checkout endpoints explicitly discoverable to autonomous shopping agents.</p>
+  </article>
+
+  <footer>
+    100% browser-side · Zero server retention — pasted code never leaves your device. · Built by <a href="https://apify.com/zane_l?utm_source=ucp_checker&amp;utm_medium=free_tool&amp;utm_campaign=ic02_geo" target="_blank" rel="noopener noreferrer">Zane L</a>.
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/stack/">Free Stack Hub</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/ai-search-checker.html">GEO Checker</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/robots-txt-ai-generator.html">robots.txt Gen</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/llms-txt-generator.html">/llms.txt Builder</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/tools/tariff-impact-calculator.html">Tariff Calc</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/privacy.html">Privacy</a>
+    &nbsp;·&nbsp; <a href="https://zane-l.github.io/terms.html">Terms</a>
+  </footer>
+</div>
+
+<script>
+const SAMPLES = {
+  partial: {
+    html: '<link rel="canonical" href="https://northwindgear.example/products/merino-travel-hoodie">\n<meta property="og:title" content="Merino Travel Hoodie">\n<meta property="og:price:amount" content="128.00">\n<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "Product",\n  "name": "Merino Travel Hoodie",\n  "offers": {\n    "@type": "Offer",\n    "price": "128.00",\n    "priceCurrency": "USD"\n  }\n}\n<\/script>',
+    robots: 'User-agent: *\nAllow: /\nDisallow: /cart\nDisallow: /checkout\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: https://northwindgear.example/sitemap.xml',
+    llms: ''
+  },
+  healthy: {
+    html: '<link rel="canonical" href="https://northwindgear.example/products/merino-travel-hoodie">\n<meta property="og:type" content="product">\n<meta property="product:price:amount" content="128.00">\n<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "Product",\n  "name": "Merino Travel Hoodie",\n  "description": "Lightweight 220gsm merino wool travel hoodie with hidden passport pocket.",\n  "sku": "NW-HOOD-01",\n  "brand": { "@type": "Brand", "name": "Northwind Gear" },\n  "image": "https://northwindgear.example/images/merino-hoodie.jpg",\n  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "reviewCount": "142" },\n  "offers": {\n    "@type": "Offer",\n    "url": "https://northwindgear.example/products/merino-travel-hoodie",\n    "price": "128.00",\n    "priceCurrency": "USD",\n    "availability": "https://schema.org/InStock",\n    "shippingDetails": { "@type": "OfferShippingDetails", "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US" } },\n    "hasMerchantReturnPolicy": { "@type": "MerchantReturnPolicy", "merchantReturnDays": 30 }\n  }\n}\n<\/script>',
+    robots: 'User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nAllow: /\n\nSitemap: https://northwindgear.example/sitemap.xml',
+    llms: '# Northwind Gear\n\n> Performance merino travel apparel engineered for carry-on packing.\n\n## Products & Discovery\n- [Merino Travel Hoodie](https://northwindgear.example/products/merino-travel-hoodie): $128 USD, in stock, 30-day returns.\n- [Shipping & Returns](https://northwindgear.example/policies/returns): Free US exchanges within 30 days.\n- [UCP Manifest](https://northwindgear.example/.well-known/ucp): Machine-readable agentic commerce capabilities.'
+  },
+  blocked: {
+    html: '<html><head><title>Merino Hoodie - $128</title></head><body><h1>Merino Hoodie</h1><p>Buy now</p></body></html>',
+    robots: 'User-agent: *\nDisallow: /\n\nUser-agent: OAI-SearchBot\nDisallow: /\n\nUser-agent: PerplexityBot\nDisallow: /',
+    llms: ''
+  },
+  clear: { html: '', robots: '', llms: '' }
+};
+
+const AI_SEARCH_BOTS = ['OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Claude-SearchBot', 'Claude-User'];
+const TRAINING_BOTS = ['GPTBot', 'ClaudeBot', 'CCBot', 'Bytespider'];
+let activeTab = 'ucp';
+let lastAudit = null;
+
+function escHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function getMeta() {
+  const cleanUrl = (u, fallback) => {
+    const t = String(u || '').trim();
+    if (/^https?:\/\//i.test(t)) return t.replace(/\/+$/, '');
+    return fallback;
+  };
+  const baseUrl = cleanUrl(document.getElementById('storeUrl').value, 'https://example.com');
+  const prodUrlRaw = String(document.getElementById('productUrl').value || '').trim();
+  const prodUrl = /^https?:\/\//i.test(prodUrlRaw) ? prodUrlRaw : (baseUrl + '/products/item');
+  const imgUrlRaw = String(document.getElementById('imageUrl').value || '').trim();
+  const imgUrl = /^https?:\/\//i.test(imgUrlRaw) ? imgUrlRaw : (baseUrl + '/images/product.jpg');
+  const priceNum = Math.max(0, Number(document.getElementById('price').value) || 0);
+  const retDays = Math.max(0, Math.round(Number(document.getElementById('returnDays').value) || 0));
+  return {
+    brandName: document.getElementById('brandName').value.trim() || 'Your Store',
+    baseUrl,
+    productName: document.getElementById('productName').value.trim() || 'Featured Product',
+    productSku: document.getElementById('productSku').value.trim() || 'SKU-001',
+    price: priceNum.toFixed(2),
+    currency: document.getElementById('currency').value || 'USD',
+    availability: document.getElementById('availability').value || 'https://schema.org/InStock',
+    shipCountry: document.getElementById('shipCountry').value || 'US',
+    productUrl: prodUrl,
+    imageUrl: imgUrl,
+    returnDays: retDays,
+    productDesc: document.getElementById('productDesc').value.trim() || 'Product description.'
+  };
+}
+
+function extractJsonLdObjects(rawHtml) {
+  const blocks = [];
+  let parseErrors = 0;
+  const scriptRe = /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+  let match;
+  while ((match = scriptRe.exec(rawHtml)) !== null) {
+    const body = match[1].trim();
+    if (!body) continue;
+    try {
+      const parsed = JSON.parse(body);
+      blocks.push(parsed);
+    } catch (_) {
+      parseErrors++;
+    }
+  }
+  if (blocks.length === 0 && rawHtml.trim().startsWith('{')) {
+    try {
+      blocks.push(JSON.parse(rawHtml.trim()));
+    } catch (_) {
+      parseErrors++;
+    }
+  }
+  // Flatten @graph and arrays
+  const flat = [];
+  const visit = (node) => {
+    if (!node) return;
+    if (Array.isArray(node)) { node.forEach(visit); return; }
+    if (typeof node === 'object') {
+      flat.push(node);
+      if (Array.isArray(node['@graph'])) node['@graph'].forEach(visit);
+    }
+  };
+  blocks.forEach(visit);
+  return { objects: flat, parseErrors, rawBlockCount: blocks.length };
+}
+
+function parseRobotsRules(robotsText) {
+  const lines = String(robotsText || '').replace(/\r\n/g, '\n').split('\n');
+  const groups = [];
+  let cur = null;
+  let hasSitemap = false;
+  for (const rawLine of lines) {
+    const line = rawLine.replace(/#.*$/, '').trim();
+    if (!line) continue;
+    const colon = line.indexOf(':');
+    if (colon === -1) continue;
+    const k = line.slice(0, colon).trim().toLowerCase();
+    const v = line.slice(colon + 1).trim();
+    if (k === 'sitemap' && v) {
+      hasSitemap = true;
+      continue;
+    }
+    if (k === 'user-agent') {
+      if (!cur || cur.rules.length > 0) {
+        cur = { agents: [], rules: [] };
+        groups.push(cur);
+      }
+      cur.agents.push(v.toLowerCase());
+    } else if ((k === 'allow' || k === 'disallow') && cur) {
+      cur.rules.push({ type: k, path: v });
+    }
+  }
+
+  function isRootAllowed(agentName) {
+    if (!robotsText.trim()) return { allowed: true, source: 'missing_file' };
+    const lower = agentName.toLowerCase();
+    const exact = groups.filter((g) => g.agents.includes(lower));
+    const wildcard = groups.filter((g) => g.agents.includes('*'));
+    const chosen = exact.length ? exact : wildcard;
+    if (!chosen.length) return { allowed: true, source: 'implicit_allow' };
+    let rootBlocked = false;
+    let rootAllowed = false;
+    for (const g of chosen) {
+      for (const rule of g.rules) {
+        if (rule.path === '/' && rule.type === 'disallow') rootBlocked = true;
+        if (rule.path === '/' && rule.type === 'allow') rootAllowed = true;
+      }
+    }
+    if (rootAllowed) return { allowed: true, source: exact.length ? 'explicit' : 'wildcard' };
+    if (rootBlocked) return { allowed: false, source: exact.length ? 'explicit_block' : 'wildcard_block' };
+    return { allowed: true, source: exact.length ? 'explicit' : 'wildcard' };
+  }
+
+  return { hasSitemap, isRootAllowed, hasContent: Boolean(robotsText.trim()) };
+}
+
+function isProductType(obj) {
+  const t = obj && obj['@type'];
+  if (typeof t === 'string') return t.toLowerCase() === 'product' || t.toLowerCase() === 'productgroup';
+  if (Array.isArray(t)) return t.some((x) => String(x).toLowerCase() === 'product' || String(x).toLowerCase() === 'productgroup');
+  return false;
+}
+
+function hasField(obj, keys) {
+  if (!obj) return false;
+  return keys.some((k) => obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== '');
+}
+
+function runAudit() {
+  const html = document.getElementById('htmlInput').value || '';
+  const robots = document.getElementById('robotsInput').value || '';
+  const llms = document.getElementById('llmsInput').value || '';
+
+  const checks = [];
+  const addCheck = (pillar, name, earned, max, fix) => {
+    const status = earned >= max ? 'Pass' : (earned > 0 ? 'Warn' : 'Fail');
+    checks.push({ pillar, name, earned, max, status, fix });
+  };
+
+  // Pillar 1: JSON-LD / Schema.org Product & Offer (35 pts)
+  const ld = extractJsonLdObjects(html);
+  const products = ld.objects.filter(isProductType);
+  const prod = products[0] || null;
+  const offerRaw = prod ? prod.offers : null;
+  const offer = Array.isArray(offerRaw) ? offerRaw[0] : offerRaw;
+
+  const validLdPts = (ld.objects.length > 0 && ld.parseErrors === 0) ? 8 : (ld.objects.length > 0 ? 4 : 0);
+  addCheck('Schema.org', 'Valid JSON-LD syntax', validLdPts, 8,
+    ld.parseErrors > 0 ? 'Fix syntax error in application/ld+json block.' : (ld.objects.length ? 'Valid JSON-LD parsed.' : 'Add <script type="application/ld+json"> from the JSON-LD tab.'));
+
+  addCheck('Schema.org', '@type: Product present', prod ? 6 : 0, 6,
+    prod ? 'Product entity detected.' : 'Declare "@type": "Product" on product pages.');
+
+  const hasName = hasField(prod, ['name']);
+  const hasDesc = hasField(prod, ['description']);
+  const nameDescPts = (hasName ? 3 : 0) + (hasDesc ? 2 : 0);
+  addCheck('Schema.org', 'Product name & description', nameDescPts, 5,
+    nameDescPts === 5 ? 'Both name and description found.' : 'Include both "name" and "description" inside Product JSON-LD.');
+
+  const hasPrice = hasField(offer, ['price', 'lowPrice']);
+  const hasCurr = hasField(offer, ['priceCurrency']);
+  const pricePts = (hasPrice ? 5 : 0) + (hasCurr ? 3 : 0);
+  addCheck('Schema.org', 'Offer price & priceCurrency', pricePts, 8,
+    pricePts === 8 ? 'Numeric price and ISO currency found.' : 'Add "offers.price" and "offers.priceCurrency" (e.g. USD).');
+
+  const hasAvail = hasField(offer, ['availability']);
+  addCheck('Schema.org', 'Offer availability status', hasAvail ? 4 : 0, 4,
+    hasAvail ? 'Availability schema present.' : 'Set "availability": "https://schema.org/InStock" (or OutOfStock).');
+
+  const hasIdOrBrand = hasField(prod, ['sku', 'gtin', 'gtin13', 'gtin12', 'mpn', 'brand', 'image']);
+  const idCount = ['sku', 'gtin', 'gtin13', 'mpn', 'brand', 'image'].filter((k) => hasField(prod, [k])).length;
+  const idPts = idCount >= 2 ? 4 : (hasIdOrBrand ? 2 : 0);
+  addCheck('Schema.org', 'SKU / Brand / Image identifiers', idPts, 4,
+    idPts === 4 ? 'Strong product entity identifiers.' : 'Add "sku", "brand", and "image" URLs for entity disambiguation.');
+
+  const coreSchemaCount = [
+    Boolean(prod), hasName, hasDesc, hasPrice && hasCurr, hasAvail, idCount >= 2
+  ].filter(Boolean).length;
+
+  // Pillar 2: Price & Inventory Machine-Readability (20 pts)
+  const hasOg = /property=["'](og:type|og:title|og:price:amount|product:price:amount)["']/i.test(html);
+  const hasPriceText = /\$\s?\d+(?:\.\d{2})?|USD|EUR|GBP/i.test(html);
+  const ogPts = hasOg ? 6 : (hasPriceText ? 3 : 0);
+  addCheck('Commerce Data', 'OpenGraph / product meta cues', ogPts, 6,
+    ogPts === 6 ? 'OpenGraph product/price metadata detected.' : 'Add og:title and product:price:amount meta tags.');
+
+  const hasCanonical = /rel=["']canonical["']/i.test(html) || hasField(offer, ['url']) || hasField(prod, ['url']);
+  addCheck('Commerce Data', 'Canonical or Offer URL', hasCanonical ? 5 : 0, 5,
+    hasCanonical ? 'Canonical product URL detected.' : 'Add <link rel="canonical"> and "offers.url".');
+
+  const hasShip = Boolean((offer && offer.shippingDetails) || /shippingDetails/i.test(html));
+  const hasRet = Boolean((offer && offer.hasMerchantReturnPolicy) || /hasMerchantReturnPolicy/i.test(html));
+  const policyPts = (hasShip ? 3 : 0) + (hasRet ? 2 : 0);
+  addCheck('Commerce Data', 'Shipping & return policy schema', policyPts, 5,
+    policyPts === 5 ? 'Shipping + return policy structured.' : 'Add shippingDetails and hasMerchantReturnPolicy to Offer.');
+
+  const hasRating = Boolean((prod && (prod.aggregateRating || prod.review)) || Array.isArray(offerRaw));
+  addCheck('Commerce Data', 'Reviews / rating or multi-variant offers', hasRating ? 4 : 0, 4,
+    hasRating ? 'Trust/variant structured signal found.' : 'Include aggregateRating or variant Offer array if available.');
+
+  // Pillar 3: AI Search Crawler Access in robots.txt (25 pts)
+  const rParsed = parseRobotsRules(robots);
+  const starRes = rParsed.isRootAllowed('*');
+  addCheck('AI Crawlers', 'Wildcard (*) allows root crawl', rParsed.hasContent && starRes.allowed ? 5 : 0, 5,
+    !rParsed.hasContent ? 'Paste robots.txt to verify explicit AI bot rules.' : (starRes.allowed ? 'Root crawl permitted.' : 'Remove "Disallow: /" under User-agent: * for public pages.'));
+
+  let botsAllowed = 0;
+  const botStatuses = [];
+  for (const bot of AI_SEARCH_BOTS) {
+    const res = rParsed.isRootAllowed(bot);
+    if (res.allowed && rParsed.hasContent) botsAllowed++;
+    botStatuses.push({ bot, allowed: res.allowed && rParsed.hasContent, source: res.source });
+  }
+  const botPts = rParsed.hasContent ? Math.round((botsAllowed / AI_SEARCH_BOTS.length) * 17) : 0;
+  addCheck('AI Crawlers', 'AI Search bots allowed (' + botsAllowed + '/5)', botPts, 17,
+    botsAllowed === 5 ? 'All 5 key AI Search/Citation bots permitted.' : 'Explicitly Allow OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot & Claude-User.');
+
+  addCheck('AI Crawlers', 'Sitemap directive present', rParsed.hasSitemap ? 3 : 0, 3,
+    rParsed.hasSitemap ? 'Sitemap directive found.' : 'Add "Sitemap: https://yourdomain.com/sitemap.xml".');
+
+  const trainingStatuses = TRAINING_BOTS.map((bot) => {
+    const res = rParsed.isRootAllowed(bot);
+    return { bot, blocked: rParsed.hasContent && !res.allowed };
+  });
+
+  // Pillar 4: llms.txt & Agentic Discovery (20 pts)
+  const hasH1 = /^#\s+\S+/m.test(llms);
+  const hasQuote = /^>\s+\S+/m.test(llms);
+  const hasH2 = /^##\s+\S+/m.test(llms);
+  const linkMatches = llms.match(/\[[^\]]+\]\(https?:\/\/[^)]+\)/g) || [];
+  const hasUcpOrPolicy = /ucp|well-known|pricing|return|shipping|catalog|products/i.test(llms);
+
+  addCheck('Discovery', 'llms.txt H1 title (# Brand)', hasH1 ? 5 : 0, 5,
+    hasH1 ? 'H1 title present.' : 'Start /llms.txt with "# Store Name".');
+  addCheck('Discovery', 'llms.txt blockquote summary (> ...)', hasQuote ? 4 : 0, 4,
+    hasQuote ? 'Summary blockquote present.' : 'Add a concise "> One-line value proposition" under H1.');
+  addCheck('Discovery', 'llms.txt section heading (## ...)', hasH2 ? 4 : 0, 4,
+    hasH2 ? 'Structured section found.' : 'Organize links under "## Products" or "## Policies".');
+  addCheck('Discovery', 'llms.txt Markdown links (' + linkMatches.length + ')', linkMatches.length >= 2 ? 4 : (linkMatches.length === 1 ? 2 : 0), 4,
+    linkMatches.length >= 2 ? 'Multiple curated links indexed.' : 'Add at least 2 absolute Markdown links to key pages.');
+  addCheck('Discovery', 'Policy / catalog / UCP reference', hasUcpOrPolicy ? 3 : 0, 3,
+    hasUcpOrPolicy ? 'Commerce discovery reference found.' : 'Link shipping/returns and /.well-known/ucp in /llms.txt.');
+
+  const pillarTotals = {
+    'Schema.org': { earned: 0, max: 35 },
+    'Commerce Data': { earned: 0, max: 20 },
+    'AI Crawlers': { earned: 0, max: 25 },
+    'Discovery': { earned: 0, max: 20 },
+  };
+  let totalScore = 0;
+  for (const c of checks) {
+    totalScore += c.earned;
+    pillarTotals[c.pillar].earned += c.earned;
+  }
+
+  const grade = totalScore >= 85 ? 'A (Agent-Ready)' : (totalScore >= 70 ? 'B (Good)' : (totalScore >= 50 ? 'C (Partial)' : (totalScore >= 30 ? 'D (At Risk)' : 'F (Invisible)')));
+  lastAudit = { totalScore, grade, coreSchemaCount, botsAllowed, botStatuses, trainingStatuses, pillarTotals, checks, llmsPts: pillarTotals['Discovery'].earned };
+
+  // Update KPIs
+  document.getElementById('kpiScore').textContent = totalScore + ' / 100';
+  document.getElementById('kpiGrade').textContent = 'Grade: ' + grade;
+  document.getElementById('kpiScoreCard').className = 'kpi ' + (totalScore >= 75 ? 'ok' : (totalScore >= 45 ? 'warn' : 'alert'));
+
+  document.getElementById('kpiSchema').textContent = coreSchemaCount + ' / 6';
+  document.getElementById('kpiBots').textContent = botsAllowed + ' / 5';
+  const llmsPts = pillarTotals['Discovery'].earned;
+  document.getElementById('kpiLlms').textContent = llmsPts >= 16 ? 'Ready' : (llmsPts > 0 ? 'Partial' : 'Missing');
+  document.getElementById('kpiLlmsSub').textContent = llmsPts + ' / 20 discovery pts';
+
+  // Render pillars
+  document.getElementById('pillarGrid').innerHTML = Object.entries(pillarTotals).map(([name, val]) => {
+    const pct = Math.round((val.earned / val.max) * 100);
+    const cls = pct >= 80 ? 'good' : (pct >= 45 ? 'mid' : 'low');
+    return '<div class="pillar">' +
+      '<div class="p-head"><span>' + escHtml(name) + '</span><span>' + val.earned + '/' + val.max + '</span></div>' +
+      '<div class="p-track"><div class="p-fill ' + cls + '" style="width:' + pct + '%"></div></div>' +
+    '</div>';
+  }).join('');
+
+  // Render bot pills
+  const searchPills = botStatuses.map((b) =>
+    '<span class="badge ' + (b.allowed ? 'b-green' : 'b-red') + '">' + escHtml(b.bot) + ': ' + (b.allowed ? 'Allowed' : 'Blocked/Unset') + '</span>'
+  ).join('');
+  const trainPills = trainingStatuses.map((b) =>
+    '<span class="badge b-amber">' + escHtml(b.bot) + ' (train): ' + (b.blocked ? 'Blocked' : 'Open') + '</span>'
+  ).join('');
+  document.getElementById('botPills').innerHTML = searchPills + ' ' + trainPills;
+
+  // Render audit table
+  document.getElementById('auditBody').innerHTML = checks.map((c) => {
+    const bCls = c.status === 'Pass' ? 'b-green' : (c.status === 'Warn' ? 'b-amber' : 'b-red');
+    return '<tr>' +
+      '<td><strong>' + escHtml(c.pillar) + '</strong></td>' +
+      '<td>' + escHtml(c.name) + '</td>' +
+      '<td><span class="badge ' + bCls + '">' + escHtml(c.status) + '</span></td>' +
+      '<td style="font-family:ui-monospace,monospace;white-space:nowrap;">' + c.earned + '/' + c.max + '</td>' +
+      '<td style="color:var(--body-soft);">' + escHtml(c.fix) + '</td>' +
+    '</tr>';
+  }).join('');
+
+  // Dynamic CTA message
+  const ctaHeading = document.getElementById('ctaHeading');
+  const ctaBody = document.getElementById('ctaBody');
+  if (totalScore < 60) {
+    ctaHeading.textContent = 'Score ' + totalScore + '/100 — Fix Your Agentic Commerce Gaps Before Buyers Ask AI';
+    ctaBody.innerHTML = 'Your pasted snippet missed key Schema.org, AI search bot, or discovery signals. Copy the free starter patches above — or order a <strong>$49 Quick Brief</strong> / <strong>$299/mo Agency White-Label</strong> audit across all key templates.';
+  } else {
+    ctaHeading.textContent = 'Score ' + totalScore + '/100 — Automate Ongoing Checks Across Every SKU &amp; Client Domain';
+    ctaBody.innerHTML = 'Solid foundation. Keep scores high after theme updates and deploy white-label 19-bot GEO audits for clients with our <strong>$299/mo Agency tier</strong> or <strong>SEO &amp; GEO AI Visibility Auditor MCP</strong> on Apify.';
+  }
+
+  renderPatch();
+}
+
+function generatePatch(tab) {
+  const m = getMeta();
+  if (tab === 'ucp') {
+    const manifest = {
+      ucp: {
+        version: '2026-01-11',
+        services: {
+          'dev.ucp.shopping': {
+            version: '2026-01-11',
+            spec: 'https://ucp.dev/specification/overview',
+            rest: {
+              endpoint: m.baseUrl + '/api/ucp/v1'
+            }
+          }
+        },
+        capabilities: [
+          {
+            name: 'dev.ucp.shopping.checkout',
+            version: '2026-01-11',
+            spec: 'https://ucp.dev/specification/checkout',
+            schema: m.baseUrl + '/.well-known/ucp/schemas/checkout.json'
+          },
+          {
+            name: 'dev.ucp.shopping.fulfillment',
+            version: '2026-01-11',
+            spec: 'https://ucp.dev/specification/fulfillment'
+          }
+        ]
+      },
+      merchant: {
+        name: m.brandName,
+        url: m.baseUrl,
+        currency: m.currency,
+        shipping_regions: [m.shipCountry],
+        return_policy_days: m.returnDays
+      },
+      discovery: {
+        llms_txt: m.baseUrl + '/llms.txt',
+        sitemap: m.baseUrl + '/sitemap.xml',
+        sample_product_url: m.productUrl
+      },
+      payment: {
+        handlers: [
+          {
+            id: 'replace_with_processor_handler',
+            name: 'dev.ucp.payments.placeholder',
+            note: 'Replace with your active payment processor handler before production.'
+          }
+        ]
+      }
+    };
+    return JSON.stringify(manifest, null, 2);
+  }
+  if (tab === 'jsonld') {
+    const schema = {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: m.productName,
+      description: m.productDesc,
+      sku: m.productSku,
+      image: [m.imageUrl],
+      brand: { '@type': 'Brand', name: m.brandName },
+      offers: {
+        '@type': 'Offer',
+        url: m.productUrl,
+        priceCurrency: m.currency,
+        price: m.price,
+        availability: m.availability,
+        shippingDetails: {
+          '@type': 'OfferShippingDetails',
+          shippingDestination: {
+            '@type': 'DefinedRegion',
+            addressCountry: m.shipCountry
+          }
+        },
+        hasMerchantReturnPolicy: {
+          '@type': 'MerchantReturnPolicy',
+          applicableCountry: m.shipCountry,
+          returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+          merchantReturnDays: m.returnDays
+        }
+      }
+    };
+    return '<script type="application/ld+json">\n' + JSON.stringify(schema, null, 2) + '\n<\/script>';
+  }
+  if (tab === 'llms') {
+    return [
+      '# ' + m.brandName,
+      '',
+      '> ' + m.productDesc,
+      '',
+      '## Featured Products',
+      '- [' + m.productName + '](' + m.productUrl + '): ' + m.currency + ' ' + m.price + ', SKU ' + m.productSku + '.',
+      '',
+      '## Store Policies & Agentic Discovery',
+      '- [Shipping & Returns](' + m.baseUrl + '/policies/returns): ' + m.returnDays + '-day return window (' + m.shipCountry + ').',
+      '- [UCP Manifest](' + m.baseUrl + '/.well-known/ucp): Starter capability manifest for shopping agents.',
+      '- [Sitemap](' + m.baseUrl + '/sitemap.xml): Full product & page index.'
+    ].join('\n');
+  }
+  return [
+    'User-agent: *',
+    'Allow: /',
+    'Disallow: /cart',
+    'Disallow: /checkout',
+    'Disallow: /account',
+    '',
+    '# AI Search & Citation Crawlers (Recommended: Allow)',
+    'User-agent: OAI-SearchBot',
+    'User-agent: ChatGPT-User',
+    'User-agent: PerplexityBot',
+    'User-agent: Claude-SearchBot',
+    'User-agent: Claude-User',
+    'Allow: /',
+    '',
+    'Sitemap: ' + m.baseUrl + '/sitemap.xml'
+  ].join('\n');
+}
+
+function renderPatch() {
+  document.getElementById('patchOutput').textContent = generatePatch(activeTab);
+}
+
+function buildMarkdownReport() {
+  if (!lastAudit) runAudit();
+  const lines = [
+    '## Agentic Commerce & UCP Readiness Audit',
+    '- **Overall Score**: ' + lastAudit.totalScore + ' / 100 (' + lastAudit.grade + ')',
+    '- **Core Schema Fields**: ' + lastAudit.coreSchemaCount + ' / 6 | **AI Search Bots Allowed**: ' + lastAudit.botsAllowed + ' / 5',
+    '',
+    '| Pillar | Check | Status | Pts | Fix |',
+    '| :--- | :--- | :--- | ---: | :--- |',
+  ];
+  for (const c of lastAudit.checks) {
+    lines.push('| ' + c.pillar + ' | ' + c.name + ' | ' + c.status + ' | ' + c.earned + '/' + c.max + ' | ' + c.fix + ' |');
+  }
+  lines.push('');
+  lines.push('- Audited locally (100% browser-side) via https://zane-l.github.io/tools/ucp-schema-readiness-checker.html');
+  return lines.join('\n');
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function downloadFile(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// Theme toggle
+const themeBtn = document.getElementById('themeToggle');
+function applyTheme(theme) {
+  const safe = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', safe);
+  themeBtn.textContent = safe === 'dark' ? 'Light mode' : 'Dark mode';
+  try { localStorage.setItem('zl_theme', safe); } catch (_) {}
+}
+try {
+  const saved = localStorage.getItem('zl_theme');
+  if (saved === 'light' || saved === 'dark') applyTheme(saved);
+} catch (_) {}
+themeBtn.addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+});
+
+// Sample buttons
+function loadSample(key) {
+  const s = SAMPLES[key] || SAMPLES.clear;
+  document.getElementById('htmlInput').value = s.html;
+  document.getElementById('robotsInput').value = s.robots;
+  document.getElementById('llmsInput').value = s.llms;
+  document.querySelectorAll('#sampleBar .chip').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.sample === key);
+  });
+  runAudit();
+}
+
+document.querySelectorAll('#sampleBar .chip').forEach((btn) => {
+  btn.addEventListener('click', () => loadSample(btn.dataset.sample));
+});
+
+// Meta and paste listeners
+const metaIds = ['brandName', 'storeUrl', 'productName', 'productSku', 'price', 'currency', 'availability', 'shipCountry', 'productUrl', 'imageUrl', 'returnDays', 'productDesc'];
+metaIds.forEach((id) => {
+  const el = document.getElementById(id);
+  el.addEventListener('input', renderPatch);
+  el.addEventListener('change', renderPatch);
+});
+['htmlInput', 'robotsInput', 'llmsInput'].forEach((id) => {
+  document.getElementById(id).addEventListener('input', runAudit);
+});
+
+document.getElementById('runAuditBtn').addEventListener('click', () => {
+  runAudit();
+  const msg = document.getElementById('auditMsg');
+  msg.textContent = 'Audit updated locally!';
+  setTimeout(() => { msg.textContent = ''; }, 1800);
+});
+
+document.getElementById('copyReportBtn').addEventListener('click', async () => {
+  const ok = await copyText(buildMarkdownReport());
+  const msg = document.getElementById('auditMsg');
+  msg.textContent = ok ? 'Copied Markdown report!' : 'Copy blocked — select manually';
+  msg.style.color = ok ? 'var(--green)' : 'var(--amber)';
+  setTimeout(() => { msg.textContent = ''; }, 2400);
+});
+
+document.querySelectorAll('#patchTabs .tab-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    activeTab = btn.dataset.tab;
+    document.querySelectorAll('#patchTabs .tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+    renderPatch();
+  });
+});
+
+document.getElementById('copyPatchBtn').addEventListener('click', async () => {
+  const ok = await copyText(generatePatch(activeTab));
+  const msg = document.getElementById('patchMsg');
+  msg.textContent = ok ? 'Copied patch!' : 'Copy blocked — select manually';
+  msg.style.color = ok ? 'var(--green)' : 'var(--amber)';
+  setTimeout(() => { msg.textContent = ''; }, 2200);
+});
+
+document.getElementById('downloadPatchBtn').addEventListener('click', () => {
+  const metaMap = {
+    ucp: ['ucp-manifest.json', 'application/json;charset=utf-8'],
+    jsonld: ['product-schema-jsonld.html', 'text/html;charset=utf-8'],
+    llms: ['llms.txt', 'text/plain;charset=utf-8'],
+    robots: ['robots.txt', 'text/plain;charset=utf-8']
+  };
+  const [fname, mime] = metaMap[activeTab] || ['patch.txt', 'text/plain;charset=utf-8'];
+  downloadFile(fname, generatePatch(activeTab), mime);
+  const msg = document.getElementById('patchMsg');
+  msg.textContent = 'Downloaded ' + fname + '!';
+  msg.style.color = 'var(--green)';
+  setTimeout(() => { msg.textContent = ''; }, 2200);
+});
+
+// Initialize with typical Shopify store sample
+loadSample('partial');
+</script>
+</body>
+</html>
