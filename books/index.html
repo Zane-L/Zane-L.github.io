@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northstar Digital Press — Printable Logic Mysteries, Kids Detective, Coloring &amp; Large-Print Books</title>
+  <meta name="description" content="Try 2 free playable 3×3 logic-grid mystery demos in your browser, then browse 9 print-ready PDF editions from Northstar Digital Press: adult &amp; kids logic mysteries, cozy coloring, and 18.5pt+ Large-Print 4-in-1 books.">
+  <link rel="canonical" href="https://zane-l.github.io/books/">
+  <meta property="og:title" content="Northstar Digital Press — Play 2 Free Logic Mysteries &amp; Browse 9 Print-Ready Editions">
+  <meta property="og:description" content="Interactive 3×3 logic-grid demos verified by our pure-logic solver, plus 9 instant-download US Letter printable books from $9.99 (and a 660-page 5-Book Mega Bundle at $29.99).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zane-l.github.io/books/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Northstar Digital Press — Interactive Logic Mysteries &amp; Printable Bookshelf">
+  <meta name="twitter:description" content="Play 2 real 3×3 mystery grids right in your browser (adult &amp; kids 8–12). Zero sign-up, instant PDF editions from $9.99.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Northstar Digital Press Bookshelf",
+    "url": "https://zane-l.github.io/books/",
+    "description": "Playable 3×3 logic-grid mystery demos and 9 instant-download US Letter (8.5×11 in) printable puzzle, detective, coloring, and Large-Print 4-in-1 books.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Northstar Digital Press",
+      "url": "https://zane-l.github.io/books/"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --navy: #0F2238;
+      --navy-deep: #091524;
+      --forest: #163C35;
+      --forest-mid: #1E5248;
+      --gold: #C68B2C;
+      --gold-bright: #E2AE52;
+      --gold-soft: #FBF1DC;
+      --ivory: #FAF6EE;
+      --parchment: #F1E9D9;
+      --paper: #FFFFFF;
+      --ink: #1C2633;
+      --muted: #526072;
+      --border: #DDD2BC;
+      --border-strong: #C8B899;
+      --ok-bg: #E8F6EF;
+      --ok-ink: #145A3B;
+      --ok-border: #86C8A9;
+      --err-bg: #FCEEEE;
+      --err-ink: #8E2525;
+      --err-border: #E5A5A5;
+      --shadow-sm: 0 2px 10px rgba(15, 34, 56, 0.06);
+      --shadow-md: 0 12px 30px rgba(15, 34, 56, 0.10);
+      --shadow-lg: 0 20px 44px rgba(15, 34, 56, 0.16);
+      --radius: 14px;
+      --serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--ivory);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--forest-mid); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Announcement Ribbon */
+    .ribbon {
+      background: var(--navy-deep);
+      color: #EBD8B1;
+      font-size: 0.84rem;
+      padding: 8px 16px;
+      text-align: center;
+      border-bottom: 1px solid rgba(226, 174, 82, 0.28);
+    }
+    .ribbon a {
+      color: var(--gold-bright);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 34, 56, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(226, 174, 82, 0.25);
+    }
+    .nav-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: #FAF6EE;
+      text-decoration: none !important;
+    }
+    .brand-crest {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: var(--navy-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: 1.15rem;
+      box-shadow: 0 2px 10px rgba(226, 174, 82, 0.3);
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .brand-sub {
+      font-size: 0.7rem;
+      color: #C9B998;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .nav-links a { color: #E8E1D1; }
+    .nav-links a:hover { color: var(--gold-bright); text-decoration: none; }
+    .nav-pill {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: var(--navy-deep) !important;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+    .nav-pill:hover { filter: brightness(1.06); }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 82% 20%, rgba(226, 174, 82, 0.16), transparent 44%),
+        radial-gradient(circle at 14% 85%, rgba(30, 82, 72, 0.55), transparent 52%),
+        linear-gradient(155deg, var(--navy) 0%, #102A38 56%, var(--forest) 100%);
+      color: #FAF6EE;
+      padding: 58px 0 50px;
+      border-bottom: 3px solid var(--gold);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.75fr);
+      gap: 34px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: rgba(226, 174, 82, 0.12);
+      border: 1px solid rgba(226, 174, 82, 0.42);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.05rem, 3.8vw, 3.15rem);
+      line-height: 1.15;
+      margin: 0 0 16px;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+    }
+    .hero-lead {
+      font-size: 1.08rem;
+      color: #DFD8C8;
+      margin: 0 0 26px;
+      max-width: 650px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      text-decoration: none !important;
+      font-family: inherit;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: var(--navy-deep);
+      box-shadow: 0 6px 18px rgba(198, 139, 44, 0.30);
+    }
+    .btn-gold:hover { filter: brightness(1.06); color: var(--navy-deep); }
+    .btn-forest {
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+    .btn-forest:hover { background: var(--forest-mid); color: #FFFFFF; }
+    .btn-navy {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+    .btn-navy:hover { background: #1A3656; color: #FFFFFF; }
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(235, 224, 200, 0.38);
+      color: #FAF6EE;
+    }
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--gold-bright);
+      color: #FFFFFF;
+    }
+    .btn-outline {
+      background: #FFFFFF;
+      border-color: var(--border-strong);
+      color: var(--navy);
+    }
+    .btn-outline:hover {
+      border-color: var(--forest-mid);
+      color: var(--forest-mid);
+    }
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 0.84rem;
+      border-radius: 7px;
+    }
+
+    .hero-stats {
+      background: rgba(9, 21, 36, 0.56);
+      border: 1px solid rgba(226, 174, 82, 0.32);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      box-shadow: var(--shadow-lg);
+    }
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.1;
+    }
+    .stat-lbl {
+      font-size: 0.8rem;
+      color: #CFC6B4;
+      margin-top: 3px;
+    }
+
+    /* Sections */
+    .section { padding: 58px 0; }
+    .section-parchment {
+      background: var(--parchment);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head {
+      max-width: 780px;
+      margin-bottom: 28px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 7px;
+    }
+    .section-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+      color: var(--navy);
+      margin: 0 0 10px;
+      line-height: 1.22;
+    }
+    .section-head p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 1.01rem;
+    }
+
+    /* Demo Switcher Tabs */
+    .demo-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .demo-tab {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      color: var(--navy);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.91rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+    .demo-tab:hover { border-color: var(--gold); }
+    .demo-tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FAF6EE;
+      box-shadow: var(--shadow-sm);
+    }
+    .demo-tab .tab-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+      background: var(--gold-soft);
+      color: #825612;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+    .demo-tab.active .tab-badge {
+      background: var(--gold-bright);
+      color: var(--navy-deep);
+    }
+
+    /* Playable Case Card */
+    .demo-card {
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      display: none;
+    }
+    .demo-card.active { display: block; }
+    .demo-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--navy);
+      margin-bottom: 22px;
+    }
+    .demo-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .meta-tag {
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: var(--navy);
+      color: var(--gold-bright);
+    }
+    .meta-tag.alt {
+      background: var(--gold-soft);
+      color: #7D5411;
+      border: 1px solid #E5CE9A;
+    }
+    .meta-tag.kids {
+      background: var(--forest);
+      color: #E3F6EE;
+    }
+    .demo-header h3 {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      margin: 0;
+      color: var(--navy);
+    }
+    .demo-story {
+      margin: 6px 0 0;
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 0.95rem;
+    }
+    .demo-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Classic L-Shaped 3×3 Logic Grid */
+    .grid-wrap {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .logic-grid-table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      background: #FFFFFF;
+      min-width: 440px;
+    }
+    .logic-grid-table th,
+    .logic-grid-table td {
+      padding: 0;
+    }
+    .lg-cat-top {
+      background: var(--navy);
+      color: #FAF6EE;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 4px;
+      border: 2px solid var(--navy);
+    }
+    .lg-cat-top.block-sep {
+      border-left: 2.5px solid var(--navy);
+    }
+    .lg-item-top {
+      background: #F6F1E6;
+      border: 1px solid #C8BFA8;
+      border-bottom: 2px solid var(--navy);
+      width: 58px;
+      height: 100px;
+      vertical-align: bottom;
+      padding: 6px 2px;
+      position: relative;
+    }
+    .lg-item-top.block-start { border-left: 2.5px solid var(--navy); }
+    .lg-item-top.block-end { border-right: 2.5px solid var(--navy); }
+    .lg-rot {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.1;
+      margin: 0 auto;
+      white-space: nowrap;
+      max-height: 88px;
+    }
+    .lg-cat-left {
+      background: var(--forest);
+      color: #F4F9F7;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      width: 28px;
+      border: 2px solid var(--navy);
+      text-align: center;
+      vertical-align: middle;
+    }
+    .lg-cat-left span {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      display: inline-block;
+      padding: 6px 0;
+    }
+    .lg-item-left {
+      background: #F6F1E6;
+      border: 1px solid #C8BFA8;
+      border-right: 2px solid var(--navy);
+      padding: 0 10px;
+      text-align: right;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      height: 52px;
+    }
+    .lg-item-left.block-top { border-top: 2.5px solid var(--navy); }
+    .lg-item-left.block-bottom { border-bottom: 2.5px solid var(--navy); }
+    .lg-cell-td {
+      border: 1px solid #C8BFA8;
+      width: 58px;
+      height: 52px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .lg-cell-td.block-left { border-left: 2.5px solid var(--navy); }
+    .lg-cell-td.block-right { border-right: 2.5px solid var(--navy); }
+    .lg-cell-td.block-top { border-top: 2.5px solid var(--navy); }
+    .lg-cell-td.block-bottom { border-bottom: 2.5px solid var(--navy); }
+    .lg-btn {
+      width: 100%;
+      height: 100%;
+      min-height: 50px;
+      border: 0;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1;
+      color: transparent;
+      transition: background 0.1s ease, color 0.1s ease;
+      font-family: var(--sans);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lg-btn:hover { background: #F5EEDB; }
+    .lg-btn:focus-visible {
+      outline: 2.5px solid var(--gold);
+      outline-offset: -2.5px;
+      z-index: 2;
+      position: relative;
+    }
+    .lg-btn[data-state="x"] {
+      background: #F6F4F0;
+      color: #944A4A;
+    }
+    .lg-btn[data-state="ok"] {
+      background: #E2F3EA;
+      color: #12613F;
+    }
+    .lg-btn.cell-error {
+      box-shadow: inset 0 0 0 2.5px #C24141;
+      background: #FCECEC;
+    }
+    .lg-key-box {
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+      background: #FAF7F0;
+      border: 1.5px dashed var(--border-strong);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .lg-key-box strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .lg-key-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .key-sym-x { color: #944A4A; font-weight: 900; font-size: 1rem; width: 16px; text-align: center; }
+    .key-sym-ok { color: #12613F; font-weight: 900; font-size: 1rem; width: 16px; text-align: center; }
+
+    .grid-tip {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Clues & Controls Column */
+    .clues-panel h4 {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      color: var(--navy);
+      margin: 0 0 10px;
+    }
+    .clue-list {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .clue-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: #FAF7F0;
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--navy);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.93rem;
+    }
+    .clue-num {
+      flex: 0 0 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--gold-bright);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .demo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .hint-box {
+      display: none;
+      background: var(--gold-soft);
+      border: 1px solid #E2C382;
+      border-left: 4px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      color: #5C3D0A;
+      margin-bottom: 14px;
+    }
+    .hint-box.open { display: block; }
+    .hint-box strong { color: #4A3006; }
+
+    .result-box {
+      display: none;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      margin-top: 8px;
+    }
+    .result-box.show { display: block; }
+    .result-box.ok {
+      background: var(--ok-bg);
+      border: 1.5px solid var(--ok-border);
+      color: var(--ok-ink);
+    }
+    .result-box.err {
+      background: var(--err-bg);
+      border: 1.5px solid var(--err-border);
+      color: var(--err-ink);
+    }
+    .result-box h5 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      font-family: var(--serif);
+    }
+    .solved-summary {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 12px;
+      font-size: 0.85rem;
+      background: #FFFFFF;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .solved-summary th,
+    .solved-summary td {
+      border: 1px solid #B7DEC9;
+      padding: 6px 9px;
+      text-align: left;
+      color: var(--ink);
+    }
+    .solved-summary th {
+      background: #D5EFE1;
+      color: var(--ok-ink);
+      font-weight: 800;
+    }
+    .demo-buy-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    /* Filter Bar + 9-Book Matrix */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      align-items: center;
+    }
+    .filter-btn {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      color: var(--navy);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.87rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.13s ease;
+    }
+    .filter-btn:hover { border-color: var(--forest-mid); color: var(--forest-mid); }
+    .filter-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #FFFFFF;
+    }
+    .filter-count {
+      margin-left: auto;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .book-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 20px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .book-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold);
+    }
+    .book-card.featured {
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, #FFFDF7 0%, #FFFFFF 100%);
+      box-shadow: 0 10px 28px rgba(198, 139, 44, 0.16);
+    }
+    .book-card.hidden { display: none; }
+
+    .book-spine-bar {
+      height: 5px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--navy), var(--forest));
+      margin-bottom: 2px;
+    }
+    .book-card.featured .book-spine-bar {
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright), var(--gold));
+      height: 6px;
+    }
+    .book-card[data-accent="kids"] .book-spine-bar {
+      background: linear-gradient(90deg, var(--forest), #2F7A65);
+    }
+    .book-card[data-accent="coloring"] .book-spine-bar {
+      background: linear-gradient(90deg, #8B5E3C, #C68B2C);
+    }
+
+    .book-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .book-cat-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--forest);
+      background: #E8F2EE;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .book-badge-value {
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: var(--navy-deep);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .book-card h3 {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      line-height: 1.28;
+      margin: 0;
+      color: var(--navy);
+    }
+    .book-specs {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+    }
+    .book-desc {
+      font-size: 0.9rem;
+      color: #3B495B;
+      margin: 0;
+      flex: 1;
+    }
+    .book-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .book-price {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .book-price-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .book-price-strike {
+      font-size: 0.85rem;
+      color: #8A93A0;
+      text-decoration: line-through;
+    }
+    .book-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .book-actions .btn-primary-buy {
+      flex: 1;
+      min-width: 130px;
+    }
+
+    /* Companion strip */
+    .companion-strip {
+      background: var(--navy);
+      color: #FAF6EE;
+      border-radius: 16px;
+      padding: 28px 30px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) auto;
+      gap: 20px;
+      align-items: center;
+      border: 1px solid rgba(226, 174, 82, 0.35);
+      box-shadow: var(--shadow-md);
+    }
+    .companion-strip h3 {
+      font-family: var(--serif);
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      color: #FFFFFF;
+    }
+    .companion-strip p {
+      margin: 0;
+      color: #D6CEBC;
+      font-size: 0.93rem;
+    }
+    .companion-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Trust / Print Specs row */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .spec-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .spec-card strong {
+      display: block;
+      font-family: var(--serif);
+      color: var(--navy);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .spec-card span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy-deep);
+      color: #BFC9D6;
+      padding: 40px 0 32px;
+      font-size: 0.88rem;
+      border-top: 3px solid var(--gold);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 26px;
+      margin-bottom: 24px;
+    }
+    .footer-grid h4 {
+      color: var(--gold-bright);
+      font-family: var(--serif);
+      font-size: 0.98rem;
+      margin: 0 0 10px;
+    }
+    .footer-grid ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .footer-grid a { color: #DCE3EC; }
+    .footer-grid a:hover { color: var(--gold-bright); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.81rem;
+      color: #93A2B5;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .demo-body { grid-template-columns: 1fr; }
+      .books-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .specs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .companion-strip { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 40px 0 36px; }
+      .demo-card { padding: 18px 14px; }
+      .books-grid { grid-template-columns: 1fr; }
+      .specs-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .logic-grid-table { min-width: 390px; }
+      .lg-item-top, .lg-cell-td { width: 48px; }
+      .lg-cell-td, .lg-item-left { height: 46px; }
+      .lg-btn { min-height: 44px; font-size: 1.2rem; }
+      .lg-item-left { font-size: 0.76rem; padding: 0 7px; }
+      .filter-count { width: 100%; margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ribbon">
+    Play 2 complete 3&times;3 mystery grids free below &mdash; or save 40% with our
+    <a href="https://payhip.com/b/mFO9D?utm_source=zane-site&amp;utm_medium=books-hub&amp;utm_campaign=mega-bundle" target="_blank" rel="noopener noreferrer">660-Page 5-Book Large Print Mega Bundle ($29.99)</a>.
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/books/">
+        <span class="brand-crest" aria-hidden="true">N</span>
+        <span class="brand-text">
+          <span class="brand-name">Northstar Digital Press</span>
+          <span class="brand-sub">Logic Mysteries &middot; Coloring &middot; Large Print</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#live-demos">Try 2 Free Mysteries</a>
+        <a href="#catalog">9-Book Shelf</a>
+        <a href="#companions">Reader Companions</a>
+        <a href="/puzzlemint/">PuzzleMint Workbench</a>
+        <a href="https://payhip.com/b/mFO9D?utm_source=zane-site&amp;utm_medium=books-hub&amp;utm_campaign=mega-bundle" target="_blank" rel="noopener noreferrer" class="nav-pill">Mega Bundle $29.99 &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Northstar Digital Press &middot; US Letter 8.5&times;11 PDF Editions</span>
+          <h1>Play Two Logic Mysteries Free Before You Buy the Full Book.</h1>
+          <p class="hero-lead">
+            Every edition is built for comfortable paper solving &mdash; solver-checked logic grids with unique solutions and no guessing, cozy café coloring scenes, and spacious 18.5pt&ndash;28pt Large-Print 4-in-1 puzzle books. Instant digital PDF downloads, ready to print at home.
+          </p>
+          <div class="hero-actions">
+            <a href="#live-demos" class="btn btn-gold">Play 2 Free 3&times;3 Demos &darr;</a>
+            <a href="#catalog" class="btn btn-ghost-light">Browse All 9 Books</a>
+            <a href="#companions" class="btn btn-ghost-light">Reader Companion &amp; Errata</a>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="Catalog highlights">
+          <div>
+            <div class="stat-num">9</div>
+            <div class="stat-lbl">Instant-download PDF editions &amp; bundle</div>
+          </div>
+          <div>
+            <div class="stat-num">75 + 56</div>
+            <div class="stat-lbl">Verified adult &amp; kids detective cases</div>
+          </div>
+          <div>
+            <div class="stat-num">600</div>
+            <div class="stat-lbl">Large-Print puzzles in the 5-book bundle</div>
+          </div>
+          <div>
+            <div class="stat-num">$9.99</div>
+            <div class="stat-lbl">Per full book &middot; $29.99 Mega Bundle</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 3x3 Demos -->
+    <section class="section" id="live-demos">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Interactive Playable Demos &middot; Straight From Case 01</span>
+          <h2>Solve Two Real 3&times;3 Cases Right in Your Browser</h2>
+          <p>
+            Click any cell to cycle <strong>blank &rarr; &#10007; (ruled out) &rarr; &#10003; (confirmed)</strong>. Every grid below comes verbatim from our published Case 01 manuscripts &mdash; uniquely solvable by pure deduction with zero guessing.
+          </p>
+        </div>
+
+        <div class="demo-tabs" role="tablist" aria-label="Choose a playable logic mystery demo">
+          <button type="button" class="demo-tab active" role="tab" aria-selected="true" data-demo-target="adult">
+            Demo 1 &middot; The Misplaced Folio <span class="tab-badge">Adult</span>
+          </button>
+          <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo-target="kids">
+            Demo 2 &middot; Last Bell, Wrong Backpack <span class="tab-badge">Kids 8&ndash;12</span>
+          </button>
+        </div>
+
+        <!-- Demo 1: Adult (Slipcase Dossiers C01) -->
+        <article class="demo-card active" id="demo-adult" data-demo-panel="adult" aria-label="Adult demo puzzle: The Misplaced Folio">
+          <div class="demo-header">
+            <div>
+              <div class="demo-meta-row">
+                <span class="meta-tag">Case 01 &middot; 3&times;3 Grid</span>
+                <span class="meta-tag alt">The Slipcase Dossiers &middot; Adult Cozy Mystery</span>
+              </div>
+              <h3>The Misplaced Folio</h3>
+              <p class="demo-story">
+                Nadia Okafor paused between mail routes, Dev Patel arrived swearing his overdue fine was already settled, and Maren Solberg left a faint smudge of rye flour across the blotter. Match each patron to the volume they signed out and the hour they stepped inside.
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-body">
+            <div>
+              <div class="grid-wrap" id="grid-adult"></div>
+              <p class="grid-tip">Tap or click a box: <strong>1st click = &#10007;</strong> &middot; <strong>2nd click = &#10003;</strong> &middot; <strong>3rd click = clear</strong></p>
+            </div>
+            <div class="clues-panel">
+              <h4>Clues (3)</h4>
+              <ol class="clue-list">
+                <li class="clue-item"><span class="clue-num">1</span><span>Maren Solberg signed in earlier than the patron who borrowed the Star Atlas.</span></li>
+                <li class="clue-item"><span class="clue-num">2</span><span>The Bread Almanac was signed out at 12:00 PM.</span></li>
+                <li class="clue-item"><span class="clue-num">3</span><span>The Postal Ledger left the counter exactly one hour before Nadia Okafor arrived.</span></li>
+              </ol>
+
+              <div class="demo-controls">
+                <button type="button" class="btn btn-forest btn-sm" data-action="check" data-demo="adult">Check Solution</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="hint" data-demo="adult" aria-expanded="false">Show Tier 1 Hint</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="reset" data-demo="adult">Reset Grid</button>
+              </div>
+
+              <div class="hint-box" id="hint-adult" role="region" aria-label="Tier 1 Hint for The Misplaced Folio">
+                <strong>Tier 1 Gentle Nudge:</strong> Watch the 12:00 PM slot in Clue 2 first. Notice that neither Maren nor the Postal Ledger can sit at noon&mdash;because someone else always has to follow them. Ask yourself who is left to claim the Bread Almanac.
+              </div>
+
+              <div class="result-box" id="result-adult" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Demo 2: Kids 8–12 (Binder-Clip Bureau C01) -->
+        <article class="demo-card" id="demo-kids" data-demo-panel="kids" aria-label="Kids demo puzzle: Last Bell, Wrong Backpack">
+          <div class="demo-header">
+            <div>
+              <div class="demo-meta-row">
+                <span class="meta-tag kids">Case 01 &middot; 3&times;3 Grid</span>
+                <span class="meta-tag alt">The Binder-Clip Bureau &middot; Ages 8&ndash;12</span>
+              </div>
+              <h3>Last Bell, Wrong Backpack</h3>
+              <p class="demo-story">
+                <strong>School Lobby &middot; Friday 3:05 PM.</strong> The last bell before spring break rang, and three identical green canvas packs got bumped off the bench. Sort out who grabbed which pack before the bus leaves.
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-body">
+            <div>
+              <div class="grid-wrap" id="grid-kids"></div>
+              <p class="grid-tip">Tap or click a box: <strong>1st click = &#10007;</strong> &middot; <strong>2nd click = &#10003;</strong> &middot; <strong>3rd click = clear</strong></p>
+            </div>
+            <div class="clues-panel">
+              <h4>Clues (4)</h4>
+              <ol class="clue-list">
+                <li class="clue-item"><span class="clue-num">1</span><span>Only Bus Pin or Sticker Roll can match Door End.</span></li>
+                <li class="clue-item"><span class="clue-num">2</span><span>Neither Door End nor Middle belongs with Bus Pin.</span></li>
+                <li class="clue-item"><span class="clue-num">3</span><span>Sticker Roll skips both Nadia and Hattie.</span></li>
+                <li class="clue-item"><span class="clue-num">4</span><span>Cross off Nadia and Gabe for Bus Pin.</span></li>
+              </ol>
+
+              <div class="demo-controls">
+                <button type="button" class="btn btn-forest btn-sm" data-action="check" data-demo="kids">Check Solution</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="hint" data-demo="kids" aria-expanded="false">Show Tier 1 Hint</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="reset" data-demo="kids">Reset Grid</button>
+              </div>
+
+              <div class="hint-box" id="hint-kids" role="region" aria-label="Tier 1 Hint for Last Bell, Wrong Backpack">
+                <strong>Tier 1 Gentle Nudge:</strong> Open with Clue 2: cross out bad matches for Bus Pin before hunting for checkmarks.
+              </div>
+
+              <div class="result-box" id="result-kids" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Full 9-Book Catalog Matrix -->
+    <section class="section section-parchment" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Instant US Letter PDF Catalog &middot; 8 Books + 1 Mega Bundle</span>
+          <h2>Browse the Complete Northstar Digital Press Bookshelf</h2>
+          <p>
+            Choose a category below to filter. Every single edition is formatted for clean 8.5&times;11 inch home or print-shop printing with instant digital delivery via Payhip (and Ko-fi mirrors on our two flagship mystery casebooks).
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter books by category">
+          <button type="button" class="filter-btn active" data-filter="all">All (9)</button>
+          <button type="button" class="filter-btn" data-filter="logic">Logic Mysteries</button>
+          <button type="button" class="filter-btn" data-filter="kids">Kids 8&ndash;12</button>
+          <button type="button" class="filter-btn" data-filter="coloring">Coloring</button>
+          <button type="button" class="filter-btn" data-filter="large-print">Large Print 4-in-1</button>
+          <span class="filter-count" id="catalogCount">Showing 9 of 9 editions</span>
+        </div>
+
+        <div class="books-grid" id="booksGrid">
+          <!-- 1. Best Value Mega Bundle (mFO9D) -->
+          <article class="book-card featured" data-cats="large-print">
+            <div class="book-spine-bar"></div>
+            <div class="book-top-meta">
+              <span class="book-cat-pill">Large Print 4-in-1</span>
+              <span class="book-badge-value">&#9733; Best Value &middot; Save 40%</span>
+            </div>
+            <h3>Complete 5-Book Large Print Mega Bundle</h3>
+            <div class="book-specs">
+              <span>660 pages</span>
+              <span>&bull;</span>
+              <span>600 verified puzzles</span>
+              <span>&bull;</span>
+              <span>18.5pt&ndash;28pt</span>
+            </div>
+            <p class="book-desc">
+              All five 132-page 4-in-1 Deluxe Large-Print volumes in one instant download: Memory &amp; Brain Vitality, Off-Shift Nurse, Gardeners Cozy, Cat Lovers, and Cozy Life &amp; Travel.
+            </p>
+            <div class="book-price-row">
+              <span class="book-price">$29.99</span>
+              <span class="book-price-strike">$49.95</span>
+              <span class="book-price-note">5 full PDFs</span>
+            </div>
+            <div class="book-actions">
+              <a class="btn btn-gold btn-sm btn-primary-buy" href="https://payhip.com/b/mFO9D?utm_source=zane-site&amp;utm_medium=books-hub&amp;utm_campaign=mega-bundle" target="_blank" rel="noopener noreferrer">Buy Bundle on Payhip &rarr;</a>
+            </div>
+          </article>
+
+          <!-- 2. The Slipcase Dossiers (SGa3q) -->
+          <article class="book-card" data-cats="logic" data-accent="logic">
+            <div class="book-spine-bar"></div>
+            <div class="book-top-meta">
+              <span class="book-cat-pill">Logic Mysteries</span>
+              <span class="book-badge-value" style="background:var(--navy);color:var(--gold-bright);">Live Demo #1</span>
+            </div>
+            <h3>The Slipcase Dossiers: The Bookshop Cases</h3>
+            <div class="book-specs">
+              <span>75 cases</span>
+              <span>&bull;</span>
+              <span>3&times;3 to 4&times;4 grids</span>
+              <span>&bull;</span>
+              <span>Pure deduction</span>
+            </div>
+            <p class="book-desc">
+              Cozy Vermont bookshop logic-grid mysteries with call-number slips, receipt artifacts, 2-tier gentle hints, and Clue-#-cited step-by-step proof keys.
+            </p>
+            <div class="book-price-row">
+              <span class="book-price">$9.99</span>
+              <span class="book-price-note">Full printable PDF</span>
+            </div>
+            <div class="book-actions">
+              <a class="btn btn-navy btn-sm btn-primary-buy" href="https://payhip.com/b/SGa3q?utm_source=zane-site&amp;utm_medium=books-hub&amp;utm_campaign=slipcase-vol1" target="_blank" rel="noopener noreferrer">Payhip $9.99 &rarr;</a>
+              <a class="btn btn-outline btn-sm" href="https://ko-fi.com/s/a136745ec6?utm_source=zane-site&amp;utm_medium=books-hub&amp;utm_campaign=slipcase-vol1" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+            </div>
+          </article>
+
+          <!-- 3. The Binder-Clip Bureau (TPYe0) -->
+          <article class="book-card" data-cats="logic kids" data-accent="kids">
+            <div class="book-spine-bar"></div>
+            <div class="book-top-meta">
+              <span class="book-cat-pill">Kids 8&ndash;12 &middot; Logic</span>
+              <span class="book-badge-value" style="background:var(--forest);color:#E3F6EE;">Live Demo #2</span>
+            </div>
+            <h3>The Binder-Clip Bureau: The Spring-Break Casebook</h3>
+            <div class="book-specs">
+              <span>56 cases</span>
+              <span>&bull;</span>
+              <span>Ages 8&ndash;12</span>
+              <span>&bull;</span>
+              <span>18mm+ cells</span>
+            </div>
+            <p class="book-desc">
+              Kid-friendly detective logic mysteries set across spring break &mdash; roomy pencil grids, playful wrap-up notes, par times, and zero-guess step-by-step proofs.
+            </p>
+            <div class="book-price-row">
+              <span class="book-price">$9.99</span>
+              <span class="book-price-note">Full printable PDF</span>
+            </div>
+            <div class="book-actions">
+              <a class="btn btn-forest btn-sm btn-primary-buy" href="https://payhip.com/b/TPYe0?utm_source=zane-site&amp;utm_medium=books-hub&amp;utm_campaign=binder-clip-vol1" target="_blank" rel="noopener noreferrer">Payhip $9.99 &rarr;</a>
+              <a class="btn btn-outline btn-sm" href="https://ko-fi.com/s/8ac3044507?utm_source=zane-site&amp;utm_medium=books-hub&amp;utm_campaign=binder-clip-vol1" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+            </div>
+          </article>
+
+          <!-- 4. Cozy Corner Café & Bookshop Coloring Book (0vWxH) -->
+          <article class="book-card" data-cats="coloring" data-accent="coloring">
+            <div class="book-spine-bar"></div>
+            <div class="book-top-meta">
+              <span class="book-cat-pill">Coloring</span>
+            </div>
+            <h3>Cozy Corner Café &amp; Bookshop Coloring Book</h3>
+            <div class="book-specs">
+              <span>58 pages</span>
+              <span>&bull;</span>
+              <span>8.5&times;11 US Letter</span>
+              <span>&bull;</span>
+              <span>Single-sided layout</span>
+            </div>
+            <p class="book-desc">
+              Warm espresso nooks, rain-streaked reading windows, stacked shelves, and pastry counters drawn for relaxing marker, pencil, or gel-pen sessions at home.
+            </p>
+            <div class="book-price-row">
+              <span class="book-price">$9.99</span>
+              <span class="book-price-note">58p printable PDF</span>
+            </div>
+            <div class="book-actions">
+              <a class="btn btn-navy btn-sm btn-primary-buy" href="https://payhip.com/b/0vWxH?utm_source=zane-site&amp;utm_medium=books-hub&amp;utm_campaign=cozy-coloring" target="_blank" rel="noopener noreferrer">Buy on Payhip &rarr;</a>
+            </div>
+          </article>
+
+          <!-- 5. Daily Memory & Brain Vitality 4-in-1 (5p8gc) -->
+          <article class="book-card" data-cats="large-print">
+            <div class="book-spine-bar"></div>
+            <div class="book-top-meta">
+              <span class="book-cat-pill">Large Print 4-in-1</span>
+            </div>
+            <h3>Daily Memory &amp; Brain Vitality 4-in-1</h3>
+            <div class="book-specs">
+              <span>132 pages</span>
+              <span>&bull;</span>
+              <span>120 puzzles</span>
+              <span>&bull;</span>
+              <span>18.5pt&ndash;28pt</span>
+            </div>
+            <p class="book-desc">
+              Gentle daily workout pairing Word Searches, 28pt Sudoku, Word Scrambles, and Missing-Vowel Quotes designed for eye comfort and confidence.
+            </p>
+            <div class="book-price-row">
+              <span class="book-price">$9.99</span>
+              <span class="book-price-note">132p PDF (or in Bundle)</span>
+            </div>
+            <div class="book-actions">
+              <a class="btn btn-navy btn-sm btn-primary-buy" href="https://payhip.com/b/5p8gc?utm_source=zane-site&amp;utm_medium=books-hub&amp;utm_campaign=memory-vitality" target="_blank" rel="noopener noreferrer">Buy on Payhip &rarr;</a>
+            </div>
+          </article>
+
+          <!-- 6. Off-Shift Nurse Relaxation 4-in-1 (M9jvU) -->
+          <article class="book-card" data-cats="large-print">
+            <div class="book-spine-bar"></div>
+            <div class="book-top-meta">
+              <span class="book-cat-pill">Large Print 4-in-1</span>
+            </div>
+            <h3>Off-Shift Nurse Relaxation 4-in-1</h3>
+            <div class="book-specs">
+              <span>132 pages</span>
+              <span>&bull;</span>
+              <span>120 puzzles</span>
+              <span>&bull;</span>
+              <span>18.5pt&ndash;28pt</span>
+            </div>
+            <p class="book-desc">
+              Screen-free wind-down edition crafted for nurses and caregivers after long shifts &mdash; warm themes, oversized type, and full answer keys in the back.
+            </p>
+            <div class="book-price-row">
+              <span class="book-price">$9.99</span>
+              <span class="book-price-note">132p PDF (or in Bundle)</span>
+            </div>
+            <div class="book-actions">
+              <a class="btn btn-navy btn-sm btn-primary-buy" href="https://payhip.com/b/M9jvU?utm_source=zane-site&amp;utm_medium=books-hub&amp;utm_campaign=nurse-relax" target="_blank" rel="noopener noreferrer">Buy on Payhip &rarr;</a>
+            </div>
+          </article>
+
+          <!-- 7. Gardeners Cozy 4-in-1 (Cad3X) -->
+          <article class="book-card" data-cats="large-print">
+            <div class="book-spine-bar"></div>
+            <div class="book-top-meta">
+              <span class="book-cat-pill">Large Print 4-in-1</span>
+            </div>
+            <h3>Gardeners Cozy 4-in-1</h3>
+            <div class="book-specs">
+              <span>132 pages</span>
+              <span>&bull;</span>
+              <span>120 puzzles</span>
+              <span>&bull;</span>
+              <span>18.5pt&ndash;28pt</span>
+            </div>
+            <p class="book-desc">
+              Heirloom herbs, potting sheds, greenhouse mornings, and cottage blooms woven into four classic Large-Print brain games for rainy porch afternoons.
+            </p>
+            <div class="book-price-row">
+              <span class="book-price">$9.99</span>
+              <span class="book-price-note">132p PDF (or in Bundle)</span>
+            </div>
+            <div class="book-actions">
+              <a class="btn btn-navy btn-sm btn-primary-buy" href="https://payhip.com/b/Cad3X?utm_source=zane-site&amp;utm_medium=books-hub&amp;utm_campaign=gardeners-cozy" target="_blank" rel="noopener noreferrer">Buy on Payhip &rarr;</a>
+            </div>
+          </article>
+
+          <!-- 8. Purr-fect Cat Lovers 4-in-1 (sQ4Zg) -->
+          <article class="book-card" data-cats="large-print">
+            <div class="book-spine-bar"></div>
+            <div class="book-top-meta">
+              <span class="book-cat-pill">Large Print 4-in-1</span>
+            </div>
+            <h3>Purr-fect Cat Lovers 4-in-1</h3>
+            <div class="book-specs">
+              <span>132 pages</span>
+              <span>&bull;</span>
+              <span>120 puzzles</span>
+              <span>&bull;</span>
+              <span>18.5pt&ndash;28pt</span>
+            </div>
+            <p class="book-desc">
+              Sunny windowsills, whiskers, catnaps, and quirky feline trivia inside a spacious gift-ready 132-page Large-Print Word Search, Sudoku &amp; word-game edition.
+            </p>
+            <div class="book-price-row">
+              <span class="book-price">$9.99</span>
+              <span class="book-price-note">132p PDF (or in Bundle)</span>
+            </div>
+            <div class="book-actions">
+              <a class="btn btn-navy btn-sm btn-primary-buy" href="https://payhip.com/b/sQ4Zg?utm_source=zane-site&amp;utm_medium=books-hub&amp;utm_campaign=cat-lovers" target="_blank" rel="noopener noreferrer">Buy on Payhip &rarr;</a>
+            </div>
+          </article>
+
+          <!-- 9. Cozy Life & Travel 4-in-1 (ql6PN) -->
+          <article class="book-card" data-cats="large-print">
+            <div class="book-spine-bar"></div>
+            <div class="book-top-meta">
+              <span class="book-cat-pill">Large Print 4-in-1</span>
+            </div>
+            <h3>Cozy Life &amp; Travel 4-in-1</h3>
+            <div class="book-specs">
+              <span>132 pages</span>
+              <span>&bull;</span>
+              <span>120 puzzles</span>
+              <span>&bull;</span>
+              <span>18.5pt&ndash;28pt</span>
+            </div>
+            <p class="book-desc">
+              Scenic rail routes, seaside cafés, cabins, and slow-travel memories built for carry-on bags, cruises, road trips, and quiet coffee breaks.
+            </p>
+            <div class="book-price-row">
+              <span class="book-price">$9.99</span>
+              <span class="book-price-note">132p PDF (or in Bundle)</span>
+            </div>
+            <div class="book-actions">
+              <a class="btn btn-navy btn-sm btn-primary-buy" href="https://payhip.com/b/ql6PN?utm_source=zane-site&amp;utm_medium=books-hub&amp;utm_campaign=cozy-travel" target="_blank" rel="noopener noreferrer">Buy on Payhip &rarr;</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="specs-grid" aria-label="Production quality specifications">
+          <div class="spec-card">
+            <strong>Solver-Verified Logic</strong>
+            <span>Every mystery case passes independent exact backtracking (1 solution) and zero-guess propagation checks.</span>
+          </div>
+          <div class="spec-card">
+            <strong>True 18.5pt&ndash;28pt Large Print</strong>
+            <span>All 4-in-1 editions use roomy US Letter 8.5&times;11 grids built for effortless eye comfort on paper.</span>
+          </div>
+          <div class="spec-card">
+            <strong>Instant Print-at-Home PDF</strong>
+            <span>Print the full book or just the next two puzzles for tonight&rsquo;s coffee, flight, or classroom table.</span>
+          </div>
+          <div class="spec-card">
+            <strong>Clean Anti-Spoiler Keys</strong>
+            <span>Gentle Tier 1 nudges, Tier 2 anchors, and Clue-#-cited step-by-step proofs stay cleanly separated.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free Reader Companion Strip -->
+    <section class="section" id="companions">
+      <div class="container">
+        <div class="companion-strip">
+          <div>
+            <h3>Already Own a Printed Copy? Free Reader Companion &amp; Errata</h3>
+            <p>
+              Our QR-linked companion sites are completely ad-free and offer case-by-case Tier 1 gentle nudges, printable scratch sheets, and live errata notices for both mystery casebooks.
+            </p>
+          </div>
+          <div class="companion-links">
+            <a class="btn btn-gold btn-sm" href="/slipcase-dossiers/">Slipcase Dossiers Companion &rarr;</a>
+            <a class="btn btn-ghost-light btn-sm" href="/binder-clip-bureau/">Binder-Clip Bureau Companion &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Northstar Digital Press</h4>
+          <p style="margin:0 0 8px; max-width:360px;">
+            Print-ready logic mystery casebooks, cozy coloring volumes, and 18.5pt&ndash;28pt Large-Print 4-in-1 editions engineered for clean US Letter paper solving.
+          </p>
+          <p style="margin:0;">Support: <a href="mailto:lzw6006@gmail.com">lzw6006@gmail.com</a></p>
+        </div>
+        <div>
+          <h4>Explore Zane Site</h4>
+          <ul>
+            <li><a href="/puzzlemint/">PuzzleMint Workbench</a></li>
+            <li><a href="/tools/">Free Browser Tools</a></li>
+            <li><a href="/sourcing/">Sourcing Desk</a></li>
+            <li><a href="/">Engineering Notes Home</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Free Reader Companion &amp; Errata</h4>
+          <ul>
+            <li><a href="/slipcase-dossiers/">The Slipcase Dossiers Companion</a></li>
+            <li><a href="/binder-clip-bureau/">The Binder-Clip Bureau Companion</a></li>
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms &amp; Refunds</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Northstar Digital Press &middot; Zane L.</span>
+        <span>All demo puzzles loaded directly from verified Case 01 manuscripts. Zero tracking cookies.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Authentic Case 01 data from slipcase_dossiers_studio & junior_detective_studio */
+      var DEMOS = {
+        adult: {
+          title: "The Misplaced Folio",
+          categories: [
+            { label: "Patron", items: ["Nadia Okafor", "Dev Patel", "Maren Solberg"], short: ["Nadia", "Dev", "Maren"] },
+            { label: "Volume", items: ["Star Atlas", "Bread Almanac", "Postal Ledger"], short: ["Star Atlas", "Bread Almanac", "Postal Ledger"] },
+            { label: "Hour", items: ["10:00 AM", "11:00 AM", "12:00 PM"], short: ["10:00 AM", "11:00 AM", "12:00 PM"] }
+          ],
+          /* Canonical match triples: [cat0Idx, cat1Idx, cat2Idx] */
+          solutionTriples: [
+            [0, 0, 1], /* Nadia Okafor = Star Atlas = 11:00 AM */
+            [1, 1, 2], /* Dev Patel = Bread Almanac = 12:00 PM */
+            [2, 2, 0]  /* Maren Solberg = Postal Ledger = 10:00 AM */
+          ],
+          payhipUrl: "https://payhip.com/b/SGa3q?utm_source=zane-site&utm_medium=books-demo&utm_campaign=slipcase-vol1",
+          payhipLabel: "Get All 75 Cases (Payhip $9.99) →",
+          kofiUrl: "https://ko-fi.com/s/a136745ec6?utm_source=zane-site&utm_medium=books-demo&utm_campaign=slipcase-vol1",
+          kofiLabel: "Buy on Ko-fi ($9.99)",
+          state: {}
+        },
+        kids: {
+          title: "Last Bell, Wrong Backpack",
+          categories: [
+            { label: "Friend", items: ["Hattie", "Gabe", "Nadia"], short: ["Hattie", "Gabe", "Nadia"] },
+            { label: "Pack Tag", items: ["Brass Key", "Sticker Roll", "Bus Pin"], short: ["Brass Key", "Sticker Roll", "Bus Pin"] },
+            { label: "Bench Spot", items: ["Door End", "Middle", "Window End"], short: ["Door End", "Middle", "Window End"] }
+          ],
+          /* Canonical match triples: [cat0Idx, cat1Idx, cat2Idx] */
+          solutionTriples: [
+            [0, 2, 2], /* Hattie = Bus Pin = Window End */
+            [1, 1, 0], /* Gabe = Sticker Roll = Door End */
+            [2, 0, 1]  /* Nadia = Brass Key = Middle */
+          ],
+          payhipUrl: "https://payhip.com/b/TPYe0?utm_source=zane-site&utm_medium=books-demo&utm_campaign=binder-clip-vol1",
+          payhipLabel: "Get All 56 Kids Cases (Payhip $9.99) →",
+          kofiUrl: "https://ko-fi.com/s/8ac3044507?utm_source=zane-site&utm_medium=books-demo&utm_campaign=binder-clip-vol1",
+          kofiLabel: "Buy on Ko-fi ($9.99)",
+          state: {}
+        }
+      };
+
+      /* Helper: expected boolean for any cell (rCat, rIdx, cCat, cIdx) */
+      function isExpectedTrue(demo, rCat, rIdx, cCat, cIdx) {
+        for (var i = 0; i < demo.solutionTriples.length; i++) {
+          var t = demo.solutionTriples[i];
+          if (t[rCat] === rIdx && t[cCat] === cIdx) return true;
+        }
+        return false;
+      }
+
+      function cellKey(rCat, rIdx, cCat, cIdx) {
+        return rCat + ":" + rIdx + "-" + cCat + ":" + cIdx;
+      }
+
+      function buildLogicGrid(demoId) {
+        var demo = DEMOS[demoId];
+        var container = document.getElementById("grid-" + demoId);
+        if (!container) return;
+
+        var c0 = demo.categories[0];
+        var c1 = demo.categories[1];
+        var c2 = demo.categories[2];
+
+        var html = [];
+        html.push('<table class="logic-grid-table" role="grid" aria-label="' + demo.title + ' 3x3 logic grid">');
+        html.push("<thead>");
+        /* Top Category Band */
+        html.push("<tr>");
+        html.push('<th colspan="2" rowspan="2" aria-hidden="true"></th>');
+        html.push('<th colspan="3" class="lg-cat-top">' + c1.label + "</th>");
+        html.push('<th colspan="3" class="lg-cat-top block-sep">' + c2.label + "</th>");
+        html.push("</tr>");
+        /* Top Item Labels (Vertical) */
+        html.push("<tr>");
+        for (var j = 0; j < 3; j++) {
+          var cls1 = "lg-item-top" + (j === 0 ? " block-start" : "") + (j === 2 ? " block-end" : "");
+          html.push('<th scope="col" class="' + cls1 + '"><div class="lg-rot">' + c1.short[j] + "</div></th>");
+        }
+        for (var k = 0; k < 3; k++) {
+          var cls2 = "lg-item-top" + (k === 0 ? " block-start" : "") + (k === 2 ? " block-end" : "");
+          html.push('<th scope="col" class="' + cls2 + '"><div class="lg-rot">' + c2.short[k] + "</div></th>");
+        }
+        html.push("</tr>");
+        html.push("</thead>");
+        html.push("<tbody>");
+
+        /* Top Row Block: Cat 0 vs Cat 1 (cols 0..2) and Cat 0 vs Cat 2 (cols 3..5) */
+        for (var r = 0; r < 3; r++) {
+          html.push("<tr>");
+          if (r === 0) {
+            html.push('<th rowspan="3" class="lg-cat-left"><span>' + c0.label + "</span></th>");
+          }
+          var rlCls = "lg-item-left" + (r === 0 ? " block-top" : "") + (r === 2 ? " block-bottom" : "");
+          html.push('<th scope="row" class="' + rlCls + '">' + c0.short[r] + "</th>");
+
+          var pairs = [
+            { cCat: 1, catObj: c1 },
+            { cCat: 2, catObj: c2 }
+          ];
+          for (var p = 0; p < pairs.length; p++) {
+            var cCat = pairs[p].cCat;
+            var catObj = pairs[p].catObj;
+            for (var col = 0; col < 3; col++) {
+              var key = cellKey(0, r, cCat, col);
+              var tdCls = "lg-cell-td"
+                + (r === 0 ? " block-top" : "")
+                + (r === 2 ? " block-bottom" : "")
+                + (col === 0 ? " block-left" : "")
+                + (col === 2 ? " block-right" : "");
+              html.push(
+                '<td class="' + tdCls + '">'
+                + '<button type="button" class="lg-btn" data-demo="' + demoId + '" data-key="' + key + '" data-state="" '
+                + 'data-rcat="0" data-ridx="' + r + '" data-ccat="' + cCat + '" data-cidx="' + col + '" '
+                + 'aria-label="' + c0.short[r] + " vs " + catObj.short[col] + ': blank"></button>'
+                + "</td>"
+              );
+            }
+          }
+          html.push("</tr>");
+        }
+
+        /* Bottom Row Block: Cat 2 vs Cat 1 (cols 0..2) + Pencil Key in empty bottom-right quadrant */
+        for (var r2 = 0; r2 < 3; r2++) {
+          html.push("<tr>");
+          if (r2 === 0) {
+            html.push('<th rowspan="3" class="lg-cat-left"><span>' + c2.label + "</span></th>");
+          }
+          var rlCls2 = "lg-item-left" + (r2 === 0 ? " block-top" : "") + (r2 === 2 ? " block-bottom" : "");
+          html.push('<th scope="row" class="' + rlCls2 + '">' + c2.short[r2] + "</th>");
+          for (var col2 = 0; col2 < 3; col2++) {
+            var key2 = cellKey(2, r2, 1, col2);
+            var tdCls2 = "lg-cell-td"
+              + (r2 === 0 ? " block-top" : "")
+              + (r2 === 2 ? " block-bottom" : "")
+              + (col2 === 0 ? " block-left" : "")
+              + (col2 === 2 ? " block-right" : "");
+            html.push(
+              '<td class="' + tdCls2 + '">'
+              + '<button type="button" class="lg-btn" data-demo="' + demoId + '" data-key="' + key2 + '" data-state="" '
+              + 'data-rcat="2" data-ridx="' + r2 + '" data-ccat="1" data-cidx="' + col2 + '" '
+              + 'aria-label="' + c2.short[r2] + " vs " + c1.short[col2] + ': blank"></button>'
+              + "</td>"
+            );
+          }
+          if (r2 === 0) {
+            html.push(
+              '<td colspan="3" rowspan="3" class="lg-key-box">'
+              + "<strong>Pencil Key</strong>"
+              + '<div class="lg-key-line"><span class="key-sym-x">&#10007;</span><span>Ruled out</span></div>'
+              + '<div class="lg-key-line"><span class="key-sym-ok">&#10003;</span><span>Confirmed match</span></div>'
+              + '<div style="margin-top:8px;font-size:0.74rem;line-height:1.35;">Mark 9 &#10003; matches (3 per block), then press <em>Check Solution</em>.</div>'
+              + "</td>"
+            );
+          }
+          html.push("</tr>");
+        }
+
+        html.push("</tbody></table>");
+        container.innerHTML = html.join("");
+
+        /* Attach click handlers */
+        var buttons = container.querySelectorAll(".lg-btn");
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].addEventListener("click", handleCellClick);
+        }
+      }
+
+      function updateButtonVisual(btn, state, demo) {
+        btn.setAttribute("data-state", state);
+        btn.classList.remove("cell-error");
+        if (state === "x") {
+          btn.textContent = "✗";
+        } else if (state === "ok") {
+          btn.textContent = "✓";
+        } else {
+          btn.textContent = "";
+        }
+        var rCat = Number(btn.getAttribute("data-rcat"));
+        var rIdx = Number(btn.getAttribute("data-ridx"));
+        var cCat = Number(btn.getAttribute("data-ccat"));
+        var cIdx = Number(btn.getAttribute("data-cidx"));
+        var stateLabel = state === "x" ? "ruled out" : (state === "ok" ? "confirmed match" : "blank");
+        btn.setAttribute(
+          "aria-label",
+          demo.categories[rCat].short[rIdx] + " vs " + demo.categories[cCat].short[cIdx] + ": " + stateLabel
+        );
+      }
+
+      function handleCellClick(e) {
+        var btn = e.currentTarget;
+        var demoId = btn.getAttribute("data-demo");
+        var key = btn.getAttribute("data-key");
+        var demo = DEMOS[demoId];
+        var cur = demo.state[key] || "";
+        var next = cur === "" ? "x" : (cur === "x" ? "ok" : "");
+        demo.state[key] = next;
+        updateButtonVisual(btn, next, demo);
+      }
+
+      function resetDemo(demoId) {
+        var demo = DEMOS[demoId];
+        demo.state = {};
+        var buttons = document.querySelectorAll('#grid-' + demoId + ' .lg-btn');
+        for (var i = 0; i < buttons.length; i++) {
+          updateButtonVisual(buttons[i], "", demo);
+        }
+        var resBox = document.getElementById("result-" + demoId);
+        if (resBox) {
+          resBox.className = "result-box";
+          resBox.innerHTML = "";
+        }
+      }
+
+      function toggleHint(demoId, triggerBtn) {
+        var box = document.getElementById("hint-" + demoId);
+        if (!box) return;
+        var isOpen = box.classList.toggle("open");
+        triggerBtn.setAttribute("aria-expanded", String(isOpen));
+        triggerBtn.textContent = isOpen ? "Hide Tier 1 Hint" : "Show Tier 1 Hint";
+      }
+
+      function checkDemo(demoId) {
+        var demo = DEMOS[demoId];
+        var buttons = document.querySelectorAll('#grid-' + demoId + ' .lg-btn');
+        var resBox = document.getElementById("result-" + demoId);
+        var correctChecks = 0;
+        var wrongChecks = 0;
+        var wrongCrossouts = 0;
+
+        for (var i = 0; i < buttons.length; i++) {
+          var btn = buttons[i];
+          btn.classList.remove("cell-error");
+          var rCat = Number(btn.getAttribute("data-rcat"));
+          var rIdx = Number(btn.getAttribute("data-ridx"));
+          var cCat = Number(btn.getAttribute("data-ccat"));
+          var cIdx = Number(btn.getAttribute("data-cidx"));
+          var state = demo.state[btn.getAttribute("data-key")] || "";
+          var expected = isExpectedTrue(demo, rCat, rIdx, cCat, cIdx);
+
+          if (state === "ok") {
+            if (expected) {
+              correctChecks++;
+            } else {
+              wrongChecks++;
+              btn.classList.add("cell-error");
+            }
+          } else if (state === "x" && expected) {
+            wrongCrossouts++;
+            btn.classList.add("cell-error");
+          }
+        }
+
+        var totalExpectedChecks = 9;
+        if (wrongChecks === 0 && wrongCrossouts === 0 && correctChecks === totalExpectedChecks) {
+          var rowsHtml = demo.solutionTriples.map(function (t) {
+            return "<tr><td>" + demo.categories[0].items[t[0]] + "</td><td>"
+              + demo.categories[1].items[t[1]] + "</td><td>"
+              + demo.categories[2].items[t[2]] + "</td></tr>";
+          }).join("");
+          resBox.className = "result-box show ok";
+          resBox.innerHTML =
+            "<h5>Solved! Every single match checks out.</h5>"
+            + '<p style="margin:0 0 8px;">Zero guesses needed &mdash; here is your verified Case 01 ledger:</p>'
+            + '<table class="solved-summary"><thead><tr>'
+            + "<th>" + demo.categories[0].label + "</th>"
+            + "<th>" + demo.categories[1].label + "</th>"
+            + "<th>" + demo.categories[2].label + "</th>"
+            + "</tr></thead><tbody>" + rowsHtml + "</tbody></table>"
+            + '<p style="margin:0 0 6px;font-weight:700;">Ready for the full printable casebook?</p>'
+            + '<div class="demo-buy-bar">'
+            + '<a class="btn btn-gold btn-sm" href="' + demo.payhipUrl + '" target="_blank" rel="noopener noreferrer">' + demo.payhipLabel + "</a>"
+            + '<a class="btn btn-outline btn-sm" href="' + demo.kofiUrl + '" target="_blank" rel="noopener noreferrer">' + demo.kofiLabel + "</a>"
+            + "</div>";
+        } else {
+          var parts = [];
+          if (wrongChecks > 0) parts.push(wrongChecks + " incorrect &#10003; mark(s)");
+          if (wrongCrossouts > 0) parts.push(wrongCrossouts + " true match(es) crossed out with &#10007;");
+          var remaining = totalExpectedChecks - correctChecks;
+          var msg = parts.length > 0
+            ? "Look closely at the highlighted cell(s): " + parts.join(" and ") + "."
+            : "No wrong marks yet! You have " + correctChecks + " of 9 &#10003; matches placed (" + remaining + " left across the 3 blocks).";
+          resBox.className = "result-box show err";
+          resBox.innerHTML =
+            "<h5>Not quite solved yet</h5>"
+            + '<p style="margin:0;">' + msg + " Remember: every 3&times;3 sub-grid needs exactly 3 &#10003; marks (one per row and column).</p>";
+        }
+      }
+
+      /* Build both playable grids */
+      buildLogicGrid("adult");
+      buildLogicGrid("kids");
+
+      /* Bind demo action buttons */
+      var actionBtns = document.querySelectorAll("[data-action][data-demo]");
+      for (var a = 0; a < actionBtns.length; a++) {
+        actionBtns[a].addEventListener("click", function (ev) {
+          var btn = ev.currentTarget;
+          var act = btn.getAttribute("data-action");
+          var demoId = btn.getAttribute("data-demo");
+          if (act === "check") checkDemo(demoId);
+          else if (act === "hint") toggleHint(demoId, btn);
+          else if (act === "reset") resetDemo(demoId);
+        });
+      }
+
+      /* Demo tabs */
+      var demoTabs = document.querySelectorAll(".demo-tab");
+      for (var t = 0; t < demoTabs.length; t++) {
+        demoTabs[t].addEventListener("click", function (ev) {
+          var target = ev.currentTarget.getAttribute("data-demo-target");
+          for (var j = 0; j < demoTabs.length; j++) {
+            var active = demoTabs[j].getAttribute("data-demo-target") === target;
+            demoTabs[j].classList.toggle("active", active);
+            demoTabs[j].setAttribute("aria-selected", String(active));
+          }
+          var panels = document.querySelectorAll("[data-demo-panel]");
+          for (var p = 0; p < panels.length; p++) {
+            panels[p].classList.toggle("active", panels[p].getAttribute("data-demo-panel") === target);
+          }
+        });
+      }
+
+      /* Catalog category filter */
+      var filterBtns = document.querySelectorAll(".filter-btn");
+      var bookCards = document.querySelectorAll("#booksGrid .book-card");
+      var countEl = document.getElementById("catalogCount");
+
+      for (var f = 0; f < filterBtns.length; f++) {
+        filterBtns[f].addEventListener("click", function (ev) {
+          var cat = ev.currentTarget.getAttribute("data-filter");
+          for (var j = 0; j < filterBtns.length; j++) {
+            filterBtns[j].classList.toggle("active", filterBtns[j] === ev.currentTarget);
+          }
+          var visible = 0;
+          for (var c = 0; c < bookCards.length; c++) {
+            var cats = (bookCards[c].getAttribute("data-cats") || "").split(/\s+/);
+            var show = (cat === "all") || cats.indexOf(cat) !== -1;
+            bookCards[c].classList.toggle("hidden", !show);
+            if (show) visible++;
+          }
+          if (countEl) {
+            countEl.textContent = "Showing " + visible + " of " + bookCards.length + " editions";
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
