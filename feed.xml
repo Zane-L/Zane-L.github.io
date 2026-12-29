@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://zane-l.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Why Most B2B Scrapers Miss Hidden Emails — and Accidentally Put security@ Into Your Cold-Email List</title>
+      <link>https://zane-l.github.io/posts/decoding-cloudflare-protected-emails-sales-safe-crm.html</link>
+      <guid isPermaLink="true">https://zane-l.github.io/posts/decoding-cloudflare-protected-emails-sales-safe-crm.html</guid>
+      <pubDate>Mon, 28 Dec 2026 08:00:00 GMT</pubDate>
+      <description>How to decode Cloudflare data-cfemail XOR obfuscation in pure Node.js and enforce a Sales-Safe CRM Guard so security@, dpo@, and legal@ traps never reach your cold-email sequencer.</description>
+    </item>
+    <item>
       <title>The Free AI Search (GEO), Unit Economics &amp; MCP Toolkit: 10 Client-Side Utilities + 3 Pure-HTTP Servers</title>
       <link>https://zane-l.github.io/posts/free-ai-search-geo-mcp-toolkit.html</link>
       <guid isPermaLink="true">https://zane-l.github.io/posts/free-ai-search-geo-mcp-toolkit.html</guid>
